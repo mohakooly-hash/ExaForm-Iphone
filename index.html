@@ -10136,10 +10136,98 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
   }
 }
 /* === [MOD-7.6.1 END] === */
+
+/* === [MOD-7.7.1 START] iPhone Crisp Header (Zero Clip/Blur), Edge-to-Edge Viewport & Android OTA Progress Bar === */
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+#app-views-root {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.home-header-wrap,
+.top-header-wrap {
+  padding-top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px)) !important;
+  padding-left: max(12px, env(safe-area-inset-left, 12px)) !important;
+  padding-right: max(12px, env(safe-area-inset-right, 12px)) !important;
+  padding-bottom: 8px !important;
+  overflow: visible !important;
+}
+.top-brand-bar {
+  min-height: 52px !important;
+  padding: 8px 14px !important;
+  overflow: visible !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.em-brand-lockup {
+  overflow: visible !important;
+  padding: 0 2px !important;
+}
+.em-logo-static {
+  overflow: visible !important;
+}
+.home-view-body {
+  padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 18px)) !important;
+}
+/* Android In-App OTA Live Download Progress Bar */
+.ef-upd-progress-wrap {
+  display: none;
+  margin: 0 0 14px;
+  text-align: right;
+}
+.ef-upd-progress-wrap.show {
+  display: block;
+}
+.ef-upd-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary, #64748b);
+  margin-bottom: 6px;
+}
+.ef-upd-progress-pct {
+  font-weight: 800;
+  color: #0F7A52;
+  direction: ltr;
+}
+.ef-upd-progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(15, 122, 82, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+.ef-upd-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0F7A52 0%, #22B87E 100%);
+  transition: width 0.22s ease;
+}
+.ef-upd-progress-fill.indeterminate {
+  width: 38% !important;
+  animation: efUpdSlide 1.15s ease-in-out infinite;
+}
+@keyframes efUpdSlide {
+  0% { transform: translateX(120%); }
+  100% { transform: translateX(-180%); }
+}
+/* === [MOD-7.7.1 END] === */
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ExaForm" />
   <meta name="theme-color" content="#0F7A52" />
   <link rel="manifest" href="./manifest.json" />
@@ -10174,7 +10262,7 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
     <div class="sp-wm-mask"><div class="sp-wm">EXAFORM</div></div>
     <div class="sp-sub-mask"><div class="sp-sub">EXAM PAPER STUDIO</div></div>
   </div>
-  <div class="splash-version-badge">(v7.6)</div>
+  <div class="splash-version-badge">(v7.7)</div>
 </div>
 <!-- === [MOD-1.4.2 END] === -->
 
@@ -10195,7 +10283,7 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -10292,7 +10380,7 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
         </button>
       </div>
     </div>
-    <div class="home-version-corner">(v7.6)</div>
+    <div class="home-version-corner">(v7.7)</div>
   </section>
   <!-- === [MOD-7.1.2 END] === -->
 
@@ -10312,11 +10400,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" id="stage-hub-header-title">المرحلة الابتدائية</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -10440,7 +10528,7 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
         </button>
       </div>
     </div>
-    <div class="home-version-corner">(v7.6)</div>
+    <div class="home-version-corner">(v7.7)</div>
   </section>
   <!-- === [MOD-7.1.3 END] === -->
 
@@ -10460,11 +10548,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -10531,7 +10619,7 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
           </div>
 
           <div class="settings-meta-row" style="justify-content:center;">
-            <span class="settings-meta-chip">الإصدار الحالي: v7.6</span>
+            <span class="settings-meta-chip">الإصدار الحالي: v7.7</span>
             <span class="settings-meta-chip">العزل المرحلي: مفعّل بالكامل</span>
             <span class="settings-meta-chip">الرسوم المتجهية: 186 رسماً</span>
           </div>
@@ -10540,7 +10628,7 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
       <!-- === [MOD-7.4.1 END] === -->
     </div>
     </div>
-    <div class="home-version-corner">(v7.6)</div>
+    <div class="home-version-corner">(v7.7)</div>
   </section>
   <!-- === [MOD-7.1.6 END] === -->
 
@@ -10564,11 +10652,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -11047,11 +11135,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -11507,11 +11595,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -11949,11 +12037,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -12246,11 +12334,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -12530,11 +12618,11 @@ html[data-theme="dark"] .ef-gate-err { color: #fca5a5; }
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v7.6</span>
+                <span class="brand-sub">ExaForm &bull; v7.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v7.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v7.7</span>
               </div>
             </div>
           </div>
@@ -13349,7 +13437,7 @@ MOD-5.0.3: Implemented RTL stationary Emerald logo (right of divider) with clipp
    - v1.4:
      * MOD-1.4.1: Renamed app to ExaForm and embedded official Light/Dark logos + favicon
      * MOD-1.4.2: Integrated exact ExaForm Paper Fold & Compose splash animation (Light & Dark)
-                  with bottom-left version indicator (v7.6) auto-transitioning into Home Hub
+                  with bottom-left version indicator (v7.7) auto-transitioning into Home Hub
 MOD-6.3.1: Version v6.3 bump & cleanup of technical UI strings (browser/JSON/A4/vector jargon).
 MOD-6.3.2: Unified .q-summary-bar in English studio & fixed 0..5 jump-pill colors in Science/Chemistry/Physics.
 MOD-6.3.3: Sorted Math quick symbols, VMB keypads, and VMB equation builders by Iraqi exam frequency.
@@ -35319,7 +35407,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v7.6',
+      appVersion: 'v7.7',
       fields: [
         {
           id: 'whatsapp',
@@ -35956,6 +36044,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     <div class="ef-sys-meta" id="efUpdVerMeta">الإصدار الجديد متاح</div>
     <h3 class="ef-sys-title" id="efUpdTitle">تحديث جديد لتطبيق ExaForm</h3>
     <div class="ef-sys-notes" id="efUpdNotes"></div>
+    <!-- === [MOD-7.7.2 START] Live Android OTA Progress Bar === -->
+    <div class="ef-upd-progress-wrap" id="efUpdProgressWrap">
+      <div class="ef-upd-progress-head">
+        <span id="efUpdProgressText">جاري بدء التنزيل...</span>
+        <span class="ef-upd-progress-pct" id="efUpdProgressPct">0%</span>
+      </div>
+      <div class="ef-upd-progress-track">
+        <div class="ef-upd-progress-fill indeterminate" id="efUpdProgressFill"></div>
+      </div>
+    </div>
+    <!-- === [MOD-7.7.2 END] === -->
     <div class="ef-sys-actions">
       <button type="button" class="ef-sys-btn-primary" id="btnDoAndroidUpdate">تحديث التطبيق الآن</button>
       <button type="button" class="ef-sys-btn-sec" id="btnLaterAndroidUpdate">لاحقاً</button>
@@ -35986,17 +36085,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 <script>
 /*
  * =========================================================================
- * MODIFICATION REGISTRY — ExaForm v7.6 (MOD-7.4.1 to MOD-7.4.5)
+ * MODIFICATION REGISTRY — ExaForm v7.7 (MOD-7.4.1 to MOD-7.4.5)
  * - MOD-7.4.1: KADRO-parity Settings & Organization inside #view-settings styled in ExaForm Emerald Light/Dark identity (Account status, Switch Account, Notification permission control, Android Background Battery Optimization exemption).
  * - MOD-7.4.2: Firebase Realtime Database Account Login Gate & 10s Live Subscription Monitor (/exaformUsers) with SHA-256 salted/raw verification, Arabic-Indic digit normalization, password reveal toggle, heartbeat, and WhatsApp renewal.
  * - MOD-7.4.3: Broadcast Notification Engine (/exaformConfig/broadcast) with bulletproof multi-layer once-only tracking (localStorage + IndexedDB + Cookie + ExaFormNative SharedPreferences + memory Set).
  * - MOD-7.4.4: In-App Android OTA Update Engine (/exaformConfig/appUpdate) calling window.ExaFormNative.downloadAndInstallApk for direct in-app APK download & install without opening the browser, plus hardware Back button double-press exit.
- * - MOD-7.4.5: Version bump v7.3 -> v7.6 across all UI badges, support modal, and PWA/SW registration.
+ * - MOD-7.4.5: Version bump v7.3 -> v7.7 across all UI badges, support modal, and PWA/SW registration.
  * =========================================================================
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const EF_APP_VERSION = '7.6';
+  const EF_APP_VERSION = '7.7';
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -36655,18 +36754,63 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     const ov = document.getElementById('efNotifOverlay');
     if (ov) ov.classList.remove('show');
   });
+  /* === [MOD-7.7.2 START] Live In-App Android OTA Download Progress Handler === */
+  window.__efUpdateDownloadProgress = function (pct, downloadedBytes, totalBytes, status) {
+    const wrap = document.getElementById('efUpdProgressWrap');
+    const fill = document.getElementById('efUpdProgressFill');
+    const txt = document.getElementById('efUpdProgressText');
+    const pctEl = document.getElementById('efUpdProgressPct');
+    if (wrap) wrap.classList.add('show');
+    if (status === 'failed' || pct < 0) {
+      if (fill) { fill.classList.remove('indeterminate'); fill.style.width = '0%'; }
+      if (txt) txt.textContent = 'تعذر إكمال التنزيل، يرجى المحاولة مرة أخرى';
+      if (pctEl) pctEl.textContent = '';
+      if (btnDoUpd) { btnDoUpd.disabled = false; btnDoUpd.textContent = 'إعادة محاولة التحديث'; }
+      return;
+    }
+    if (status === 'installing' || pct >= 100) {
+      if (fill) { fill.classList.remove('indeterminate'); fill.style.width = '100%'; }
+      if (txt) txt.textContent = 'اكتمل التنزيل — جاري فتح شاشة التثبيت...';
+      if (pctEl) pctEl.textContent = '100%';
+      if (btnDoUpd) { btnDoUpd.disabled = false; btnDoUpd.textContent = 'تثبيت التحديث الآن'; }
+      return;
+    }
+    if (totalBytes && totalBytes > 0) {
+      const clamped = Math.max(0, Math.min(99, Math.round(pct)));
+      const dlMb = (downloadedBytes / 1048576).toFixed(1);
+      const totMb = (totalBytes / 1048576).toFixed(1);
+      if (fill) { fill.classList.remove('indeterminate'); fill.style.width = clamped + '%'; }
+      if (txt) txt.textContent = 'جاري تنزيل التحديث (' + dlMb + ' / ' + totMb + ' MB)';
+      if (pctEl) pctEl.textContent = clamped + '%';
+    } else {
+      if (fill) fill.classList.add('indeterminate');
+      const dlMb = downloadedBytes > 0 ? ' (' + (downloadedBytes / 1048576).toFixed(1) + ' MB)' : '';
+      if (txt) txt.textContent = 'جاري تنزيل ملف التحديث...' + dlMb;
+      if (pctEl) pctEl.textContent = '...';
+    }
+  };
+
   if (btnDoUpd) btnDoUpd.addEventListener('click', () => {
     if (!activeUpdateUrl) return;
     try {
       if (window.ExaFormNative && typeof window.ExaFormNative.downloadAndInstallApk === 'function') {
+        const wrap = document.getElementById('efUpdProgressWrap');
+        const fill = document.getElementById('efUpdProgressFill');
+        const txt = document.getElementById('efUpdProgressText');
+        const pctEl = document.getElementById('efUpdProgressPct');
+        if (wrap) wrap.classList.add('show');
+        if (fill) { fill.classList.add('indeterminate'); fill.style.width = '0%'; }
+        if (txt) txt.textContent = 'جاري الاتصال بخادم التحديث...';
+        if (pctEl) pctEl.textContent = '0%';
+        btnDoUpd.disabled = true;
+        btnDoUpd.textContent = 'جاري التنزيل...';
         window.ExaFormNative.downloadAndInstallApk(activeUpdateUrl, activeUpdateVer);
-        btnDoUpd.textContent = 'جاري تنزيل التحديث... تابع شريط الإشعارات';
-        setTimeout(() => { btnDoUpd.textContent = 'تحديث التطبيق الآن'; }, 4000);
         return;
       }
     } catch (_) {}
     window.open(activeUpdateUrl, '_blank');
   });
+  /* === [MOD-7.7.2 END] === */
   if (btnLaterUpd) btnLaterUpd.addEventListener('click', () => {
     if (isUpdateMandatory) return;
     try { sessionStorage.setItem(SS_UPD_DISMISSED_VER, activeUpdateVer); } catch (_) {}
