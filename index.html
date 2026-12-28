@@ -11296,6 +11296,124 @@ body {
 }
 /* === [MOD-8.5.2 END] === */
 
+/* === [MOD-8.6.1 START] Safe-Area Top/Bottom Protection & Height Clamping for All Modals & Floating Sheets (iPhone/Android) === */
+.modal-backdrop,
+#mq-studio-backdrop,
+.vs-backdrop {
+  box-sizing: border-box !important;
+  padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + 10px)) !important;
+  padding-bottom: max(14px, calc(env(safe-area-inset-bottom, 0px) + 10px)) !important;
+  padding-left: max(10px, env(safe-area-inset-left, 10px)) !important;
+  padding-right: max(10px, env(safe-area-inset-right, 10px)) !important;
+  overscroll-behavior: contain !important;
+}
+.modal-backdrop > .picker-modal,
+.modal-backdrop > .qeq-card,
+.modal-backdrop > .vmb-card,
+.modal-backdrop > .sci-diag-card,
+.vs-backdrop > .vs-card {
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+}
+#mq-studio-backdrop .mq-studio-modal {
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 979px) {
+  #mq-studio-backdrop {
+    padding-top: max(12px, calc(env(safe-area-inset-top, 0px) + 8px)) !important;
+    padding-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px)) !important;
+    padding-left: max(8px, env(safe-area-inset-left, 8px)) !important;
+    padding-right: max(8px, env(safe-area-inset-right, 8px)) !important;
+  }
+  #mq-studio-backdrop .mq-studio-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 16px !important;
+  }
+  #mq-studio-backdrop .mq-studio-header {
+    padding: 8px 12px !important;
+    gap: 6px !important;
+  }
+  #mq-studio-backdrop .mq-studio-head-right {
+    gap: 6px !important;
+  }
+  #mq-studio-backdrop .mq-studio-head-pills {
+    gap: 4px !important;
+  }
+  #mq-studio-backdrop .mq-studio-pane-head {
+    padding: 7px 12px !important;
+  }
+}
+@media (max-width: 640px) {
+  .qeq-card {
+    max-height: 100% !important;
+    width: 100% !important;
+  }
+  .vmb-card,
+  .picker-modal,
+  .sci-diag-card {
+    max-height: 100% !important;
+  }
+}
+body.ef-float-open .editor-pane.ef-float-active-pane {
+  max-height: min(84dvh, calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px)) !important;
+}
+/* === [MOD-8.6.1 END] === */
+
+/* === [MOD-8.6.2 START] Unlock Smooth Vertical Scrolling Inside Math Question Studio & All Modal Bodies (iOS WebKit Fix) === */
+.mq-studio-body {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  overflow: hidden !important;
+}
+.mq-studio-builder-pane,
+.mq-studio-preview-pane {
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.mq-studio-builder-scroll,
+.mq-studio-preview-scroll {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+  padding-bottom: 36px !important;
+}
+@media (max-width: 979px) {
+  .mq-studio-body {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+  .mq-studio-builder-pane,
+  .mq-studio-preview-pane {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+.qeq-body,
+.picker-modal .picker-body,
+.vmb-card .picker-body,
+.sci-diag-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
+}
+/* === [MOD-8.6.2 END] === */
+
+
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
   <!-- === [MOD-7.8.1 START] Edge-to-Edge iOS Standalone Status Bar & Dynamic Theme Color === -->
@@ -11393,7 +11511,7 @@ body {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v8.5)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v8.6)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -11436,7 +11554,7 @@ body {
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -11552,11 +11670,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" id="stage-hub-header-title">المرحلة الابتدائية</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -11699,11 +11817,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -11770,7 +11888,7 @@ body {
           </div>
 
           <div class="settings-meta-row" style="justify-content:center;">
-            <span class="settings-meta-chip">الإصدار الحالي: v8.5</span>
+            <span class="settings-meta-chip">الإصدار الحالي: v8.6</span>
             <span class="settings-meta-chip">العزل المرحلي: مفعّل بالكامل</span>
             <span class="settings-meta-chip">الرسوم المتجهية: 186 رسماً</span>
           </div>
@@ -11802,11 +11920,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -12285,11 +12403,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -12745,11 +12863,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -13187,11 +13305,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -13484,11 +13602,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -13768,11 +13886,11 @@ body {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.5</span>
+                <span class="brand-sub">ExaForm &bull; v8.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
               </div>
             </div>
           </div>
@@ -14587,7 +14705,7 @@ MOD-5.0.3: Implemented RTL stationary Emerald logo (right of divider) with clipp
    - v1.4:
      * MOD-1.4.1: Renamed app to ExaForm and embedded official Light/Dark logos + favicon
      * MOD-1.4.2: Integrated exact ExaForm Paper Fold & Compose splash animation (Light & Dark)
-                  with bottom-left version indicator (v8.5) auto-transitioning into Home Hub
+                  with bottom-left version indicator (v8.6) auto-transitioning into Home Hub
 MOD-6.3.1: Version v6.3 bump & cleanup of technical UI strings (browser/JSON/A4/vector jargon).
 MOD-6.3.2: Unified .q-summary-bar in English studio & fixed 0..5 jump-pill colors in Science/Chemistry/Physics.
 MOD-6.3.3: Sorted Math quick symbols, VMB keypads, and VMB equation builders by Iraqi exam frequency.
@@ -16645,17 +16763,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     } catch (e) {}
     breakPoints.sort(function (a, b) { return a - b; });
 
-    /* Serialize paper clone into strict valid XHTML via XMLSerializer */
-    measureClone.style.minHeight = '0px';
-    var xhtmlPaper = '';
-    try {
-      xhtmlPaper = new XMLSerializer().serializeToString(measureClone);
-    } catch (e) {
-      xhtmlPaper = '<div xmlns="http://www.w3.org/1999/xhtml">' + paperEl.innerHTML + '</div>';
-    }
-    document.body.removeChild(tempHost);
-
-    /* Compute clean page slices */
+    /* === [MOD-8.6.3 START] Full-A4 iOS/WebKit SVG foreignObject Scaling Fix & Single-Page Footer Height Preservation === */
+    /* Compute clean page slices first so single-page papers keep full A4 height */
     var slices = [];
     if (totalH <= ph + 16) {
       slices.push({ startY: 0, sliceH: ph, topPad: 0 });
@@ -16681,17 +16790,34 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       }
     }
 
+    /* Serialize paper clone into strict valid XHTML via XMLSerializer */
+    measureClone.style.minHeight = (slices.length === 1 ? ph : 0) + 'px';
+    var xhtmlPaper = '';
+    try {
+      xhtmlPaper = new XMLSerializer().serializeToString(measureClone);
+    } catch (e) {
+      xhtmlPaper = '<div xmlns="http://www.w3.org/1999/xhtml">' + paperEl.innerHTML + '</div>';
+    }
+    document.body.removeChild(tempHost);
+
     var styleText = Array.from(document.querySelectorAll('style')).map(function (s) { return s.textContent; }).join('\n');
+    var exportCleanCss = '.exa-q-bottom-handle,.exa-fig-toolbar,.exa-fig-resize-handle,.ef-page-gap-divider{display:none!important;}' +
+      (slices.length === 1 ? '.exam-paper{min-height:' + ph + 'px!important;}' : '');
+    var ua = (navigator && navigator.userAgent) || '';
+    var isIOSDevice = /iPad|iPhone|iPod/i.test(ua) || (navigator && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isWebKitEngine = isIOSDevice || (/AppleWebKit/i.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/i.test(ua));
+    var svgW = isWebKitEngine ? pw : W;
+    var svgH = isWebKitEngine ? ph : H;
     var results = new Array(slices.length);
     var completed = 0;
     var failed = false;
 
     slices.forEach(function (sl, pIdx) {
       var svgMarkup =
-        '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + pw + ' ' + ph + '">' +
-          '<foreignObject width="100%" height="100%">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="' + svgW + '" height="' + svgH + '" viewBox="0 0 ' + pw + ' ' + ph + '">' +
+          '<foreignObject x="0" y="0" width="' + pw + '" height="' + ph + '">' +
             '<div xmlns="http://www.w3.org/1999/xhtml" dir="' + dir + '" style="width:' + pw + 'px;height:' + ph + 'px;background:#ffffff;color:#000000;box-sizing:border-box;padding-top:' + sl.topPad + 'px;overflow:hidden;' + paperInlineVars + '">' +
-              '<style>' + safeCssForSvgXml(styleText + '\n' + extraStyle) + '</style>' +
+              '<style>' + safeCssForSvgXml(styleText + '\n' + extraStyle + '\n' + exportCleanCss) + '</style>' +
               '<div style="width:' + pw + 'px;height:' + sl.sliceH + 'px;overflow:hidden;position:relative;">' +
                 '<div style="margin-top:-' + sl.startY + 'px;">' + xhtmlPaper + '</div>' +
               '</div>' +
@@ -16709,7 +16835,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           var ctx = canvas.getContext('2d');
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, W, H);
+          ctx.imageSmoothingEnabled = true;
+          if (ctx.imageSmoothingQuality) ctx.imageSmoothingQuality = 'high';
           ctx.drawImage(img, 0, 0, W, H);
+          /* === [MOD-8.6.3 END] === */
 
           if (slices.length > 1) {
             var scale = W / pw;
@@ -36580,7 +36709,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v8.5',
+      appVersion: 'v8.6',
       fields: [
         {
           id: 'whatsapp',
@@ -37258,6 +37387,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 <script>
 /*
  * =========================================================================
+ * MODIFICATION REGISTRY — ExaForm v8.6 (MOD-8.6.1 to MOD-8.6.4):
+ * - MOD-8.6.1: Safe-area top/bottom/side protection & 100% max-height clamping across all modals, dialogs, and mobile floating sheets so no window rises behind iPhone Dynamic Island/status bar.
+ * - MOD-8.6.2: Fixed CSS Grid/Flex scroll lock inside Math Question Studio (.mq-studio-body/.mq-studio-builder-scroll) and all modal bodies (.qeq-body, .picker-body, .sci-diag-body) for smooth iOS/Android vertical scrolling.
+ * - MOD-8.6.3: Fixed iOS/WebKit SVG foreignObject PDF/PNG export shrinkage (matched 794x1123 SVG/foreignObject 1:1 on WebKit + high-quality full-A4 canvas draw + single-page A4 footer preservation + hide resize handles).
+ * - MOD-8.6.4: Strict decimal version bump to v8.6 across UI badges, support modal, EF_APP_VERSION, iOS sw.js cache, and Android package.json.
+ * 
  * MODIFICATION REGISTRY — ExaForm v8.5 (MOD-7.4.1 to MOD-7.4.5)
  * - MOD-7.4.1: KADRO-parity Settings & Organization inside #view-settings styled in ExaForm Emerald Light/Dark identity (Account status, Switch Account, Notification permission control, Android Background Battery Optimization exemption).
  * - MOD-7.4.2: Firebase Realtime Database Account Login Gate & 10s Live Subscription Monitor (/exaformUsers) with SHA-256 salted/raw verification, Arabic-Indic digit normalization, password reveal toggle, heartbeat, and WhatsApp renewal.
@@ -37268,7 +37403,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-7.8.5 START] === */ EF_APP_VERSION = '8.2' /* === [MOD-7.8.5 END] === */;
+  const /* === [MOD-8.6.4 START] === */ EF_APP_VERSION = '8.6' /* === [MOD-8.6.4 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
