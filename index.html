@@ -10701,92 +10701,211 @@ body.ef-fig-dragging .exa-q-bottom-handle * {
 }
 /* === [MOD-8.1.2 END] === */
 
-/* === [MOD-7.9.5 START] Mobile Floating Editor Modal Styles === */
-.ef-pfloat-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1600;
-  background: rgba(6, 10, 18, 0.62);
-  display: none;
-  align-items: flex-end;
+/* === [MOD-8.2.1 START] Preview Toolbar Undo & Redo Controls (All 6 Studios) === */
+.ef-prev-undo-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: 6px;
+}
+.ef-prev-undo-btn {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding: 12px 10px max(12px, env(safe-area-inset-bottom, 0px));
-}
-.ef-pfloat-overlay.open {
-  display: flex;
-}
-.ef-pfloat-sheet {
-  width: 100%;
-  max-width: 640px;
-  max-height: 86dvh;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.25));
   background: var(--surface, #1b202d);
   color: var(--text-primary, #f1f5f9);
-  border: 1px solid var(--border-soft, rgba(255,255,255,0.1));
-  border-radius: 20px;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  animation: efPfloatUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.16s ease, transform 0.14s ease, background-color 0.16s ease;
+}
+.ef-prev-undo-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+.ef-prev-undo-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+@media (max-width: 640px) {
+  .preview-toolbar {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 6px 8px !important;
+  }
+  .ef-prev-undo-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
+/* === [MOD-8.2.1 END] === */
+
+/* === [MOD-8.2.2 START] In-Place Mobile Floating Editor Sheet (Zero Broken Delegation, Zero Button Overlap) === */
+.ef-pfloat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1580;
+  background: rgba(6, 10, 18, 0.64);
+  display: none;
+}
+body.ef-float-open .ef-pfloat-backdrop {
+  display: block;
+}
+body.ef-float-open .editor-pane.ef-float-active-pane {
+  display: flex !important;
+  flex-direction: column !important;
+  position: fixed !important;
+  left: 8px !important;
+  right: 8px !important;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  top: auto !important;
+  width: auto !important;
+  max-width: 640px !important;
+  margin-inline: auto !important;
+  max-height: 84dvh !important;
+  z-index: 1620 !important;
+  background: var(--surface, #1b202d) !important;
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.12)) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.54) !important;
+  overflow: hidden !important;
+  animation: efPfloatUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes efPfloatUp {
-  0% { opacity: 0; transform: translateY(24px) scale(0.98); }
+  0% { opacity: 0; transform: translateY(22px) scale(0.985); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+body.ef-float-open .editor-pane.ef-float-active-pane > .editor-tabs,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-summary-bar,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-jump-bar,
+body.ef-float-open .editor-pane.ef-float-active-pane .add-q-bottom-bar,
+body.ef-float-open .editor-pane.ef-float-active-pane .eng-add-row {
+  display: none !important;
+}
+body.ef-float-open .editor-pane.ef-float-active-pane > .editor-scroll {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 10px !important;
+}
+body.ef-float-open .editor-pane.ef-float-mode-question .ef-float-list-host > *:not(.ef-float-active-card) {
+  display: none !important;
+}
+body.ef-float-open .editor-pane.ef-float-active-pane .ef-float-active-card {
+  margin: 0 !important;
+  box-shadow: none !important;
+  border-width: 1px !important;
+}
+/* Zero Overlap on Narrow Mobile Screens Inside Floating Question Card */
+body.ef-float-open .editor-pane.ef-float-active-pane .q-card-header,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-card-head,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-card-header-left,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-card-header-right,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-card-actions,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-header-row,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-meta-row,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-branch-header,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-item-actions,
+body.ef-float-open .editor-pane.ef-float-active-pane .m-q-head,
+body.ef-float-open .editor-pane.ef-float-active-pane .eng-q-head {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  position: relative !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+body.ef-float-open .editor-pane.ef-float-active-pane .q-editor-card button,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-editor-card select,
+body.ef-float-open .editor-pane.ef-float-active-pane .q-editor-card input {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.ef-pfloat-top-bar {
+  flex-shrink: 0;
+  width: 100%;
+  background: var(--surface-subtle, #23293a);
+  border-bottom: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
 }
 .ef-pfloat-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-soft, rgba(255,255,255,0.08));
-  background: var(--surface-subtle, #23293a);
-  flex-shrink: 0;
+  gap: 8px;
+  padding: 10px 12px;
 }
 .ef-pfloat-title-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   min-width: 0;
 }
 .ef-pfloat-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #EF4444;
   flex-shrink: 0;
 }
 .ef-pfloat-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
+  color: var(--text-primary, #f1f5f9);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.ef-pfloat-head-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.ef-pfloat-mini-btn {
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.14));
+  background: var(--surface, #1b202d);
+  color: var(--text-primary, #f1f5f9);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.ef-pfloat-mini-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
 }
 .ef-pfloat-close-btn {
   border: none;
   background: #EF4444;
   color: #ffffff;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
-  padding: 6px 16px;
-  border-radius: 10px;
+  padding: 5px 14px;
+  border-radius: 9px;
   cursor: pointer;
-  flex-shrink: 0;
 }
 .ef-pfloat-hbar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
-  border-bottom: 1px solid var(--border-soft, rgba(255,255,255,0.08));
+  padding: 7px 12px;
+  border-top: 1px solid var(--border-soft, rgba(255, 255, 255, 0.08));
   background: var(--surface, #1b202d);
-  flex-shrink: 0;
 }
 .ef-pfloat-hlabel {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--text-secondary, #94a3b8);
   white-space: nowrap;
@@ -10799,12 +10918,13 @@ body.ef-fig-dragging .exa-q-bottom-handle * {
 .ef-pfloat-hval {
   font-size: 11px;
   font-weight: 800;
-  min-width: 44px;
+  min-width: 42px;
   text-align: center;
   direction: ltr;
+  color: var(--text-primary, #f1f5f9);
 }
 .ef-pfloat-hreset {
-  border: 1px solid var(--border-soft, rgba(255,255,255,0.14));
+  border: 1px solid var(--border-soft, rgba(255, 255, 255, 0.14));
   background: var(--surface-subtle, #23293a);
   color: var(--text-primary, #f1f5f9);
   font-family: inherit;
@@ -10814,23 +10934,7 @@ body.ef-fig-dragging .exa-q-bottom-handle * {
   border-radius: 8px;
   cursor: pointer;
 }
-.ef-pfloat-body {
-  flex: 1;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  padding: 12px;
-}
-.ef-pfloat-body > .tab-panel,
-.ef-pfloat-body > .editor-panel {
-  display: block !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-}
-.ef-pfloat-body .q-editor-card {
-  margin: 0 !important;
-  box-shadow: none !important;
-}
-/* === [MOD-7.9.5 END] === */
+/* === [MOD-8.2.2 END] === */
 
 /* === [MOD-7.9.6 START] Background Developer Logo Watermark & Single Persistent Tiny Version === */
 .ef-bg-dev-watermark {
@@ -11017,11 +11121,188 @@ html[data-theme="dark"] {
   animation: emColonBlink 1s steps(1, end) infinite !important;
 }
 /* === [MOD-7.9.8 END] === */
+
+/* === [MOD-8.4.1 START] Targeted Dark Mode Contrast Fixes (Preserving Original v8.2 Dark Palette) === */
+html[data-theme="dark"] {
+  /* Gently lift muted/secondary text tokens for crisp readability on #1b202d / #23293a */
+  --text-secondary: #b6c2d6;
+  --text-muted: #94a3b8;
+}
+
+/* Fix low-contrast Prep Track toggle buttons (was 2.69:1 inactive / 3.77:1 active) */
+html[data-theme="dark"] .exa-prep-track-btn {
+  color: #cbd5e1 !important;
+}
+html[data-theme="dark"] .exa-prep-track-btn.active {
+  background: #047857 !important;
+  color: #ffffff !important;
+}
+
+/* Fix low-contrast active stage pill (was 3.85:1 on #9268f0) */
+html[data-theme="dark"] .math-stage-pill.active {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+/* Fix low-contrast item badge text (was 4.23:1 on #1b202d) */
+html[data-theme="dark"] .item-badge {
+  color: #c4b5fd !important;
+}
+
+/* Ensure secondary / collapse / undo / utility buttons in Dark Mode always have crisp readable text */
+html[data-theme="dark"] .btn-q-collapse,
+html[data-theme="dark"] .btn-dist-marks,
+html[data-theme="dark"] .ef-prev-undo-btn,
+html[data-theme="dark"] .ef-pfloat-mini-btn,
+html[data-theme="dark"] .icon-btn:not(.danger) {
+  color: #e2e8f0 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+html[data-theme="dark"] .editor-tab-btn:not(.active),
+html[data-theme="dark"] .mode-pill-btn:not(.active),
+html[data-theme="dark"] .sci-stage-btn:not(.active),
+html[data-theme="dark"] .sci-branch-btn:not(.active),
+html[data-theme="dark"] .subj-grade-pill:not(.active) {
+  color: #cbd5e1 !important;
+}
+/* Ensure native checkboxes/inputs never inherit black text in dark mode */
+html[data-theme="dark"] .editor-pane input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+html[data-theme="dark"] .editor-pane textarea,
+html[data-theme="dark"] .editor-pane select {
+  color: #eef2f9;
+}
+html[data-theme="dark"] .editor-pane input::placeholder,
+html[data-theme="dark"] .editor-pane textarea::placeholder {
+  color: #8b9bb4;
+}
+/* === [MOD-8.4.1 END] === */
+
+/* === [MOD-8.4.2 START] Definitive iPhone Top Camera Safe-Area & Edge-to-Edge Full Bottom Fill === */
+html {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  background-color: var(--bg-page) !important;
+  overflow: hidden !important;
+}
+body {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: var(--bg-page) !important;
+  overflow: hidden !important;
+}
+#app-views-root {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  background-color: var(--bg-page) !important;
+  z-index: auto !important;
+}
+.app-view {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: var(--bg-page) !important;
+}
+.home-header-wrap,
+.top-header-wrap {
+  padding-top: max(10px, calc(env(safe-area-inset-top, 0px) + 8px)) !important;
+  padding-left: max(12px, env(safe-area-inset-left, 12px)) !important;
+  padding-right: max(12px, env(safe-area-inset-right, 12px)) !important;
+  padding-bottom: 8px !important;
+  flex-shrink: 0 !important;
+}
+@media all and (display-mode: standalone) {
+  .home-header-wrap,
+  .top-header-wrap {
+    padding-top: max(12px, calc(env(safe-area-inset-top, 0px) + 10px)) !important;
+  }
+}
+.home-view-body,
+.editor-scroll,
+.preview-stage,
+.preview-scroll {
+  padding-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 20px)) !important;
+}
+/* === [MOD-8.4.2 END] === */
+
+
+/* === [MOD-8.5.1 START] Sleek Compact Question-Height Handle with Invisible Touch Hit-Target === */
+.exa-q-bottom-handle .exa-q-handle-bar {
+  position: relative !important;
+  width: 56px !important;
+  min-width: 56px !important;
+  max-width: 72px !important;
+  height: 5px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 999px !important;
+  cursor: ns-resize !important;
+  transition: width 0.15s ease, height 0.15s ease, background-color 0.15s ease !important;
+}
+.exa-q-bottom-handle:hover .exa-q-handle-bar,
+.is-resizing-q .exa-q-handle-bar {
+  width: 72px !important;
+  height: 6px !important;
+  background: #059669 !important;
+}
+.exa-q-bottom-handle .exa-q-handle-bar::before {
+  content: "";
+  position: absolute;
+  inset: -10px -14px;
+  background: transparent;
+}
+/* === [MOD-8.5.1 END] === */
+
+/* === [MOD-8.5.2 START] Interactive Click-to-Edit Header & Footer Hover Cue on Exam Paper === */
+.exam-paper .paper-header,
+.exam-paper .eng-header-grid,
+.exam-paper .paper-note-row,
+.exam-paper .paper-footer,
+.exam-paper .eng-footer-row,
+.exam-paper .paper-wishes,
+.exam-paper .paper-signature-row {
+  cursor: pointer;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+}
+.exam-paper:not(.exa-exporting) .paper-header:hover,
+.exam-paper:not(.exa-exporting) .eng-header-grid:hover,
+.exam-paper:not(.exa-exporting) .paper-footer:hover,
+.exam-paper:not(.exa-exporting) .eng-footer-row:hover {
+  outline: 1.5px dashed rgba(146, 104, 240, 0.55);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+@media print {
+  .exam-paper .paper-header:hover,
+  .exam-paper .eng-header-grid:hover,
+  .exam-paper .paper-footer:hover,
+  .exam-paper .eng-footer-row:hover {
+    outline: none !important;
+  }
+}
+/* === [MOD-8.5.2 END] === */
+
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
   <!-- === [MOD-7.8.1 START] Edge-to-Edge iOS Standalone Status Bar & Dynamic Theme Color === -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <!-- === [MOD-8.4.2 START] iOS Default Status Bar (Zero Camera/Notch Clip) === -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <!-- === [MOD-8.4.2 END] === -->
   <meta name="apple-mobile-web-app-title" content="ExaForm" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
@@ -11112,29 +11393,31 @@ html[data-theme="dark"] {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v8.1)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v8.5)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
-<!-- === [MOD-7.9.5 START] Mobile Floating Editor Modal for Paper Questions, Header & Footer === -->
-<div id="efPaperFloatModal" class="ef-pfloat-overlay" role="dialog" aria-modal="true" aria-label="محرر الورقة العائم">
-  <div class="ef-pfloat-sheet">
-    <div class="ef-pfloat-head">
-      <div class="ef-pfloat-title-wrap">
-        <span class="ef-pfloat-dot"></span>
-        <h3 id="efPaperFloatTitle" class="ef-pfloat-title">تعديل العنصر</h3>
-      </div>
+<!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
+<div id="efPaperFloatBackdrop" class="ef-pfloat-backdrop" aria-hidden="true"></div>
+<div id="efPaperFloatBar" class="ef-pfloat-top-bar" style="display:none;" role="region" aria-label="شريط تحرير الورقة العائم">
+  <div class="ef-pfloat-head">
+    <div class="ef-pfloat-title-wrap">
+      <span class="ef-pfloat-dot"></span>
+      <h3 id="efPaperFloatTitle" class="ef-pfloat-title">تعديل العنصر</h3>
+    </div>
+    <div class="ef-pfloat-head-acts">
+      <button type="button" id="efPaperFloatUndo" class="ef-pfloat-mini-btn" title="تراجع" disabled>↶ تراجع</button>
+      <button type="button" id="efPaperFloatRedo" class="ef-pfloat-mini-btn" title="إعادة" disabled>↷</button>
       <button type="button" id="efPaperFloatClose" class="ef-pfloat-close-btn">تم</button>
     </div>
-    <div id="efPaperFloatHeightBar" class="ef-pfloat-hbar" style="display:none;">
-      <span class="ef-pfloat-hlabel">ارتفاع السؤال:</span>
-      <input type="range" id="efPaperFloatHRange" min="48" max="620" step="4" value="120" class="ef-pfloat-hrange" />
-      <span id="efPaperFloatHVal" class="ef-pfloat-hval">تلقائي</span>
-      <button type="button" id="efPaperFloatHReset" class="ef-pfloat-hreset">تلقائي</button>
-    </div>
-    <div id="efPaperFloatBody" class="ef-pfloat-body"></div>
+  </div>
+  <div id="efPaperFloatHeightBar" class="ef-pfloat-hbar" style="display:none;">
+    <span class="ef-pfloat-hlabel">ارتفاع السؤال:</span>
+    <input type="range" id="efPaperFloatHRange" min="48" max="620" step="4" value="120" class="ef-pfloat-hrange" />
+    <span id="efPaperFloatHVal" class="ef-pfloat-hval">تلقائي</span>
+    <button type="button" id="efPaperFloatHReset" class="ef-pfloat-hreset">تلقائي</button>
   </div>
 </div>
-<!-- === [MOD-7.9.5 END] === -->
+<!-- === [MOD-8.2.2 END] === -->
 
 <div id="app-views-root">
   <!-- === [MOD-1.4.3 START] ExaForm Home Hub (AXIS Card Grid Architecture) === -->
@@ -11153,7 +11436,7 @@ html[data-theme="dark"] {
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -11269,11 +11552,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" id="stage-hub-header-title">المرحلة الابتدائية</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -11416,11 +11699,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -11487,7 +11770,7 @@ html[data-theme="dark"] {
           </div>
 
           <div class="settings-meta-row" style="justify-content:center;">
-            <span class="settings-meta-chip">الإصدار الحالي: v8.1</span>
+            <span class="settings-meta-chip">الإصدار الحالي: v8.5</span>
             <span class="settings-meta-chip">العزل المرحلي: مفعّل بالكامل</span>
             <span class="settings-meta-chip">الرسوم المتجهية: 186 رسماً</span>
           </div>
@@ -11519,11 +11802,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -12002,11 +12285,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -12462,11 +12745,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -12904,11 +13187,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -13201,11 +13484,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -13485,11 +13768,11 @@ html[data-theme="dark"] {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.1</span>
+                <span class="brand-sub">ExaForm &bull; v8.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.5</span>
               </div>
             </div>
           </div>
@@ -14304,7 +14587,7 @@ MOD-5.0.3: Implemented RTL stationary Emerald logo (right of divider) with clipp
    - v1.4:
      * MOD-1.4.1: Renamed app to ExaForm and embedded official Light/Dark logos + favicon
      * MOD-1.4.2: Integrated exact ExaForm Paper Fold & Compose splash animation (Light & Dark)
-                  with bottom-left version indicator (v8.1) auto-transitioning into Home Hub
+                  with bottom-left version indicator (v8.5) auto-transitioning into Home Hub
 MOD-6.3.1: Version v6.3 bump & cleanup of technical UI strings (browser/JSON/A4/vector jargon).
 MOD-6.3.2: Unified .q-summary-bar in English studio & fixed 0..5 jump-pill colors in Science/Chemistry/Physics.
 MOD-6.3.3: Sorted Math quick symbols, VMB keypads, and VMB equation builders by Iraqi exam frequency.
@@ -36297,7 +36580,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v8.1',
+      appVersion: 'v8.5',
       fields: [
         {
           id: 'whatsapp',
@@ -36975,17 +37258,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 <script>
 /*
  * =========================================================================
- * MODIFICATION REGISTRY — ExaForm v8.1 (MOD-7.4.1 to MOD-7.4.5)
+ * MODIFICATION REGISTRY — ExaForm v8.5 (MOD-7.4.1 to MOD-7.4.5)
  * - MOD-7.4.1: KADRO-parity Settings & Organization inside #view-settings styled in ExaForm Emerald Light/Dark identity (Account status, Switch Account, Notification permission control, Android Background Battery Optimization exemption).
  * - MOD-7.4.2: Firebase Realtime Database Account Login Gate & 10s Live Subscription Monitor (/exaformUsers) with SHA-256 salted/raw verification, Arabic-Indic digit normalization, password reveal toggle, heartbeat, and WhatsApp renewal.
  * - MOD-7.4.3: Broadcast Notification Engine (/exaformConfig/broadcast) with bulletproof multi-layer once-only tracking (localStorage + IndexedDB + Cookie + ExaFormNative SharedPreferences + memory Set).
  * - MOD-7.4.4: In-App Android OTA Update Engine (/exaformConfig/appUpdate) calling window.ExaFormNative.downloadAndInstallApk for direct in-app APK download & install without opening the browser, plus hardware Back button double-press exit.
- * - MOD-7.4.5: Version bump v7.3 -> v8.1 across all UI badges, support modal, and PWA/SW registration.
+ * - MOD-7.4.5: Version bump v7.3 -> v8.5 across all UI badges, support modal, and PWA/SW registration.
  * =========================================================================
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-7.8.5 START] === */ EF_APP_VERSION = '8.1' /* === [MOD-7.8.5 END] === */;
+  const /* === [MOD-7.8.5 START] === */ EF_APP_VERSION = '8.2' /* === [MOD-7.8.5 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -37927,31 +38210,93 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 <!-- === [MOD-7.4.1 - MOD-7.4.5 END] === -->
 
 
-<!-- === [MOD-8.1.3 START] Mobile Paper Floating Editor Modal Controller (Live Re-Render Sync Across All 6 Studios) === -->
+<!-- === [MOD-8.2.1 & MOD-8.2.2 START] Preview Toolbar Undo/Redo + In-Place Mobile Floating Editor Sheet === -->
 <script>
 (function () {
-  var overlay = document.getElementById('efPaperFloatModal');
+  var STUDIO_CFG = {
+    'exam-paper':      { studio: 'basic',     viewId: 'view-basic',     tabAttr: 'data-tab',  undoId: 'btn-basic-undo', redoId: 'btn-basic-redo', listId: 'questions-editor-list',   qSel: '.paper-q-block[data-q-idx]',       qAttr: 'data-q-idx' },
+    'math-exam-paper': { studio: 'math',      viewId: 'view-math',      tabAttr: 'data-mtab', undoId: 'm-btn-undo',     redoId: 'm-btn-redo',     listId: 'm-questions-editor-list', qSel: '.paper-q-block[data-q-idx]',       qAttr: 'data-q-idx' },
+    'eng-exam-paper':  { studio: 'english',   viewId: 'view-english',   tabAttr: 'data-etab', undoId: 'btn-eng-undo',   redoId: 'btn-eng-redo',   listId: 'eng-questions-list',      qSel: '.eng-q-block[data-q-idx]',         qAttr: 'data-q-idx' },
+    'sci-exam-paper':  { studio: 'science',   viewId: 'view-science',   tabAttr: 'data-stab', undoId: 's-btn-undo',     redoId: 's-btn-redo',     listId: 's-questions-editor-list', qSel: '.paper-q-block[data-sci-paper-q]', qAttr: 'data-sci-paper-q' },
+    'chem-exam-paper': { studio: 'chemistry', viewId: 'view-chemistry', tabAttr: 'data-ctab', undoId: 'c-btn-undo',     redoId: 'c-btn-redo',     listId: 'c-questions-list',        qSel: '.paper-q-block[data-cpaperq]',     qAttr: 'data-cpaperq' },
+    'phys-exam-paper': { studio: 'physics',   viewId: 'view-physics',   tabAttr: 'data-ptab', undoId: 'p-btn-undo',     redoId: 'p-btn-redo',     listId: 'p-questions-list',        qSel: '.paper-q-block[data-ppaperq]',     qAttr: 'data-ppaperq' }
+  };
+
+  /* --- MOD-8.2.1: Inject Synced Undo / Redo Buttons into Every Studio's Preview Toolbar --- */
+  function setupPreviewUndoBars() {
+    Object.keys(STUDIO_CFG).forEach(function (paperId) {
+      var cfg = STUDIO_CFG[paperId];
+      var viewEl = document.getElementById(cfg.viewId);
+      if (!viewEl) return;
+      var toolbar = viewEl.querySelector('.preview-toolbar');
+      var realUndo = document.getElementById(cfg.undoId);
+      var realRedo = document.getElementById(cfg.redoId);
+      if (!toolbar || !realUndo || toolbar.querySelector('.ef-prev-undo-group')) return;
+
+      var grp = document.createElement('div');
+      grp.className = 'ef-prev-undo-group';
+
+      var btnU = document.createElement('button');
+      btnU.type = 'button';
+      btnU.className = 'ef-prev-undo-btn';
+      btnU.title = 'تراجع عن آخر تعديل';
+      btnU.textContent = '↶ تراجع';
+      btnU.disabled = !!realUndo.disabled;
+      btnU.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var ru = document.getElementById(cfg.undoId);
+        if (ru && !ru.disabled) ru.click();
+      });
+
+      var btnR = document.createElement('button');
+      btnR.type = 'button';
+      btnR.className = 'ef-prev-undo-btn';
+      btnR.title = 'إعادة';
+      btnR.textContent = '↷ إعادة';
+      btnR.disabled = realRedo ? !!realRedo.disabled : true;
+      btnR.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var rr = document.getElementById(cfg.redoId);
+        if (rr && !rr.disabled) rr.click();
+      });
+
+      grp.appendChild(btnU);
+      grp.appendChild(btnR);
+
+      var leftWrap = toolbar.querySelector('.preview-toolbar-left');
+      if (leftWrap) leftWrap.appendChild(grp);
+      else toolbar.insertBefore(grp, toolbar.firstChild);
+
+      function syncState() {
+        btnU.disabled = !!realUndo.disabled;
+        if (realRedo) btnR.disabled = !!realRedo.disabled;
+        if (activeFloat && activeFloat.cfg === cfg) {
+          if (floatUndoBtn) floatUndoBtn.disabled = !!realUndo.disabled;
+          if (floatRedoBtn && realRedo) floatRedoBtn.disabled = !!realRedo.disabled;
+        }
+      }
+      var mo = new MutationObserver(syncState);
+      mo.observe(realUndo, { attributes: true, attributeFilter: ['disabled'] });
+      if (realRedo) mo.observe(realRedo, { attributes: true, attributeFilter: ['disabled'] });
+    });
+  }
+
+  /* --- MOD-8.2.2: In-Place Mobile Floating Editor Sheet (Zero Reparenting, 100% Working Buttons) --- */
+  var backdrop = document.getElementById('efPaperFloatBackdrop');
+  var floatBar = document.getElementById('efPaperFloatBar');
   var titleEl = document.getElementById('efPaperFloatTitle');
-  var bodyEl = document.getElementById('efPaperFloatBody');
   var closeBtn = document.getElementById('efPaperFloatClose');
+  var floatUndoBtn = document.getElementById('efPaperFloatUndo');
+  var floatRedoBtn = document.getElementById('efPaperFloatRedo');
   var hBar = document.getElementById('efPaperFloatHeightBar');
   var hRange = document.getElementById('efPaperFloatHRange');
   var hVal = document.getElementById('efPaperFloatHVal');
   var hReset = document.getElementById('efPaperFloatHReset');
-  if (!overlay || !bodyEl) return;
 
-  var STUDIO_CFG = {
-    'exam-paper':      { studio: 'basic',     headerId: 'panel-header',   footerId: 'panel-footer',   listId: 'questions-editor-list',   qSel: '.paper-q-block[data-q-idx]',       qAttr: 'data-q-idx' },
-    'math-exam-paper': { studio: 'math',      headerId: 'mpanel-header',  footerId: 'mpanel-footer',  listId: 'm-questions-editor-list', qSel: '.paper-q-block[data-q-idx]',       qAttr: 'data-q-idx' },
-    'eng-exam-paper':  { studio: 'english',   headerId: 'epanel-header',  footerId: 'epanel-footer',  listId: 'eng-questions-list',      qSel: '.eng-q-block[data-q-idx]',         qAttr: 'data-q-idx' },
-    'sci-exam-paper':  { studio: 'science',   headerId: 's-panel-header', footerId: 's-panel-footer', listId: 's-questions-editor-list', qSel: '.paper-q-block[data-sci-paper-q]', qAttr: 'data-sci-paper-q' },
-    'chem-exam-paper': { studio: 'chemistry', headerId: 'c-panel-header', footerId: 'c-panel-footer', listId: 'c-questions-list',        qSel: '.paper-q-block[data-cpaperq]',     qAttr: 'data-cpaperq' },
-    'phys-exam-paper': { studio: 'physics',   headerId: 'p-panel-header', footerId: 'p-panel-footer', listId: 'p-questions-list',        qSel: '.paper-q-block[data-ppaperq]',     qAttr: 'data-ppaperq' }
-  };
-
-  var portalState = null;
+  var activeFloat = null;
   var listObserver = null;
-  var isReattaching = false;
 
   function findQuestionCard(listEl, qIdx) {
     if (!listEl) return null;
@@ -37961,120 +38306,161 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return cards[qIdx] || null;
   }
 
-  function expandCardNode(node) {
-    if (!node || !node.classList) return;
-    if (node.classList.contains('collapsed')) {
-      var btn = node.querySelector('[data-action="toggle-collapse"], .q-collapse-btn, .q-toggle-btn');
+  function expandCardNode(card) {
+    if (!card || !card.classList) return;
+    if (card.classList.contains('collapsed')) {
+      var btn = card.querySelector('[data-action="toggle-collapse"], .q-collapse-btn, .q-toggle-btn');
       if (btn) { try { btn.click(); } catch (_) {} }
-      node.classList.remove('collapsed');
+      card.classList.remove('collapsed');
     }
   }
 
-  function stopObserver() {
-    if (listObserver) {
-      try { listObserver.disconnect(); } catch (_) {}
-      listObserver = null;
+  function activateTab(viewEl, tabAttr, tabVal) {
+    if (!viewEl) return;
+    var btn = viewEl.querySelector('[' + tabAttr + '="' + tabVal + '"]') || viewEl.querySelector('[data-tab="' + tabVal + '"]');
+    if (btn) { try { btn.click(); } catch (_) {} }
+  }
+
+  function markActiveQuestionCard() {
+    if (!activeFloat || activeFloat.mode !== 'question') return;
+    var listEl = document.getElementById(activeFloat.cfg.listId);
+    if (!listEl) return;
+    listEl.classList.add('ef-float-list-host');
+    Array.prototype.forEach.call(listEl.children, function (ch) {
+      ch.classList.remove('ef-float-active-card');
+    });
+    var card = findQuestionCard(listEl, activeFloat.qIdx);
+    if (card) {
+      card.classList.add('ef-float-active-card');
+      expandCardNode(card);
     }
   }
 
   function closePaperFloatModal() {
-    stopObserver();
-    if (!overlay.classList.contains('open')) return;
-    overlay.classList.remove('open');
-    if (portalState && portalState.node && portalState.parent) {
-      try {
-        if (portalState.placeholder && portalState.placeholder.parentNode === portalState.parent) {
-          portalState.parent.insertBefore(portalState.node, portalState.placeholder);
-          portalState.parent.removeChild(portalState.placeholder);
-        } else if (portalState.node.parentNode === bodyEl) {
-          portalState.parent.appendChild(portalState.node);
-        }
-      } catch (err) {}
+    if (listObserver) {
+      try { listObserver.disconnect(); } catch (_) {}
+      listObserver = null;
     }
-    portalState = null;
-    bodyEl.innerHTML = '';
+    if (activeFloat) {
+      var pane = activeFloat.pane;
+      if (pane) {
+        pane.classList.remove('ef-float-active-pane', 'ef-float-mode-question', 'ef-float-mode-panel');
+      }
+      var listEl = document.getElementById(activeFloat.cfg.listId);
+      if (listEl) {
+        listEl.classList.remove('ef-float-list-host');
+        Array.prototype.forEach.call(listEl.children, function (ch) {
+          ch.classList.remove('ef-float-active-card');
+        });
+      }
+      if (floatBar && floatBar.parentNode === pane) {
+        document.body.appendChild(floatBar);
+        floatBar.style.display = 'none';
+      }
+    }
+    document.body.classList.remove('ef-float-open');
     if (hBar) hBar.style.display = 'none';
+    activeFloat = null;
   }
   window.efClosePaperFloatModal = closePaperFloatModal;
 
-  function mountNode(node, parent, qMeta) {
-    var placeholder = document.createComment('ef-portal-placeholder');
-    parent.insertBefore(placeholder, node);
-    var prevScroll = bodyEl.scrollTop;
-    bodyEl.innerHTML = '';
-    bodyEl.appendChild(node);
-    bodyEl.scrollTop = prevScroll;
-    portalState = { node: node, parent: parent, placeholder: placeholder, qMeta: qMeta || null };
-  }
+  function openInPlaceFloat(cfg, mode, titleText, qIdx, blkHeight) {
+    var viewEl = document.getElementById(cfg.viewId);
+    if (!viewEl) return;
+    var pane = viewEl.querySelector('.editor-pane');
+    if (!pane) return;
 
-  function openNodeInFloatModal(node, titleText, qMeta) {
-    if (!node || !node.parentNode) return;
     closePaperFloatModal();
-    titleEl.textContent = titleText;
-    var parent = node.parentNode;
-    mountNode(node, parent, qMeta);
-    expandCardNode(node);
 
-    if (qMeta && qMeta.listEl) {
-      listObserver = new MutationObserver(function () {
-        if (isReattaching || !overlay.classList.contains('open')) return;
-        var fresh = findQuestionCard(qMeta.listEl, qMeta.qIdx);
-        if (fresh && fresh !== portalState.node && fresh.parentNode === qMeta.listEl) {
-          isReattaching = true;
-          try {
-            mountNode(fresh, qMeta.listEl, qMeta);
-            expandCardNode(fresh);
-          } finally {
-            isReattaching = false;
-          }
-        }
-      });
-      listObserver.observe(qMeta.listEl, { childList: true });
+    if (mode === 'header') activateTab(viewEl, cfg.tabAttr, 'header');
+    else if (mode === 'footer') activateTab(viewEl, cfg.tabAttr, 'footer');
+    else activateTab(viewEl, cfg.tabAttr, 'questions');
+
+    activeFloat = { cfg: cfg, pane: pane, mode: mode, qIdx: qIdx };
+    titleEl.textContent = titleText;
+
+    // Dock sticky float bar at top of promoted editor pane
+    if (floatBar) {
+      pane.insertBefore(floatBar, pane.firstChild);
+      floatBar.style.display = 'block';
     }
 
-    if (qMeta && hBar && hRange && hVal) {
-      var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[qMeta.studio];
-      if (qAd && typeof qAd.getH === 'function') {
-        var curH = qAd.getH(qMeta.qIdx);
+    pane.classList.add('ef-float-active-pane');
+    pane.classList.add(mode === 'question' ? 'ef-float-mode-question' : 'ef-float-mode-panel');
+
+    var realUndo = document.getElementById(cfg.undoId);
+    var realRedo = document.getElementById(cfg.redoId);
+    if (floatUndoBtn) floatUndoBtn.disabled = realUndo ? !!realUndo.disabled : true;
+    if (floatRedoBtn) floatRedoBtn.disabled = realRedo ? !!realRedo.disabled : true;
+
+    if (mode === 'question') {
+      markActiveQuestionCard();
+      var listEl = document.getElementById(cfg.listId);
+      if (listEl) {
+        listObserver = new MutationObserver(function () {
+          if (activeFloat && activeFloat.mode === 'question') {
+            markActiveQuestionCard();
+          }
+        });
+        listObserver.observe(listEl, { childList: true });
+      }
+      var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[cfg.studio];
+      if (qAd && typeof qAd.getH === 'function' && hBar && hRange && hVal) {
+        var curH = qAd.getH(qIdx);
         hBar.style.display = 'flex';
-        hRange.value = curH ? String(curH) : String(Math.max(48, Math.min(620, qMeta.blkHeight || 120)));
+        hRange.value = curH ? String(curH) : String(Math.max(48, Math.min(620, blkHeight || 120)));
         hVal.textContent = curH ? (curH + 'px') : 'تلقائي';
-      } else {
+      } else if (hBar) {
         hBar.style.display = 'none';
       }
     } else if (hBar) {
       hBar.style.display = 'none';
     }
-    overlay.classList.add('open');
+
+    document.body.classList.add('ef-float-open');
+    var scrollEl = pane.querySelector(':scope > .editor-scroll');
+    if (scrollEl) scrollEl.scrollTop = 0;
   }
 
+  if (floatUndoBtn) {
+    floatUndoBtn.addEventListener('click', function () {
+      if (!activeFloat) return;
+      var ru = document.getElementById(activeFloat.cfg.undoId);
+      if (ru && !ru.disabled) ru.click();
+    });
+  }
+  if (floatRedoBtn) {
+    floatRedoBtn.addEventListener('click', function () {
+      if (!activeFloat) return;
+      var rr = document.getElementById(activeFloat.cfg.redoId);
+      if (rr && !rr.disabled) rr.click();
+    });
+  }
   if (hRange) {
     hRange.addEventListener('input', function () {
-      if (!portalState || !portalState.qMeta) return;
-      var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[portalState.qMeta.studio];
+      if (!activeFloat || activeFloat.mode !== 'question') return;
+      var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[activeFloat.cfg.studio];
       var v = Number(hRange.value);
       if (qAd && typeof qAd.setH === 'function' && !isNaN(v)) {
-        qAd.setH(portalState.qMeta.qIdx, v);
+        qAd.setH(activeFloat.qIdx, v);
         if (hVal) hVal.textContent = v + 'px';
       }
     });
   }
   if (hReset) {
     hReset.addEventListener('click', function () {
-      if (!portalState || !portalState.qMeta) return;
-      var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[portalState.qMeta.studio];
+      if (!activeFloat || activeFloat.mode !== 'question') return;
+      var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[activeFloat.cfg.studio];
       if (qAd && typeof qAd.setH === 'function') {
-        qAd.setH(portalState.qMeta.qIdx, null);
+        qAd.setH(activeFloat.qIdx, null);
         if (hVal) hVal.textContent = 'تلقائي';
       }
     });
   }
-
   if (closeBtn) closeBtn.addEventListener('click', closePaperFloatModal);
-  overlay.addEventListener('click', function (e) {
-    if (e.target === overlay) closePaperFloatModal();
-  });
+  if (backdrop) backdrop.addEventListener('click', closePaperFloatModal);
 
+  // Clear diagram selection cleanly on outside click
   document.addEventListener('click', function (e) {
     if (!e.target.closest('.exa-fig-interactive')) {
       document.body.classList.remove('ef-fig-dragging');
@@ -38084,6 +38470,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     }
   });
 
+  // Track clean tap vs scroll on exam paper (mobile <= 960px)
   var tapTrack = null;
   document.addEventListener('pointerdown', function (e) {
     if (window.innerWidth > 960) return;
@@ -38093,62 +38480,74 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     tapTrack = { x: e.clientX, y: e.clientY, t: Date.now() };
   }, { passive: true });
 
+  /* === [MOD-8.5.2 START] Click/Tap Header & Footer on Exam Paper (Desktop + Mobile, All 6 Studios) === */
+  var EF_HEADER_SEL = '.paper-header, .eng-header-grid, .eng-header, .paper-note-row, .eng-note-bar';
+  var EF_FOOTER_SEL = '.paper-footer, .eng-footer-row, .eng-footer, .eng-footer-center, .eng-footer-teacher, .paper-wishes, .paper-signature-row, .paper-signature-box, .paper-sign-space';
+
   document.addEventListener('click', function (e) {
-    if (window.innerWidth > 960) return;
     if (document.body.classList.contains('ef-fig-dragging')) return;
     var paper = e.target.closest('#exam-paper, #math-exam-paper, #eng-exam-paper, #sci-exam-paper, #chem-exam-paper, #phys-exam-paper');
     if (!paper) return;
     if (e.target.closest('.exa-fig-interactive, .exa-fig-toolbar, .exa-q-bottom-handle')) return;
-    if (tapTrack) {
+    var cfg = STUDIO_CFG[paper.id];
+    if (!cfg) return;
+
+    var isMobile = window.innerWidth <= 960;
+    if (isMobile && tapTrack) {
       var dx = Math.abs(e.clientX - tapTrack.x);
       var dy = Math.abs(e.clientY - tapTrack.y);
       var dt = Date.now() - tapTrack.t;
       tapTrack = null;
       if (dx > 12 || dy > 12 || dt > 550) return;
     }
-    var cfg = STUDIO_CFG[paper.id];
-    if (!cfg) return;
 
-    if (e.target.closest('.paper-header, .eng-header')) {
-      var hNode = document.getElementById(cfg.headerId);
-      if (hNode) {
-        e.preventDefault();
-        e.stopPropagation();
-        openNodeInFloatModal(hNode, 'تعديل الترويسة');
+    if (e.target.closest(EF_HEADER_SEL)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isMobile) {
+        openInPlaceFloat(cfg, 'header', 'تعديل الترويسة');
+      } else {
+        var viewEl = document.getElementById(cfg.viewId);
+        activateTab(viewEl, cfg.tabAttr, 'header');
+        var sc = viewEl && viewEl.querySelector('.editor-pane > .editor-scroll');
+        if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' });
       }
       return;
     }
-
-    if (e.target.closest('.paper-footer, .eng-footer')) {
-      var fNode = document.getElementById(cfg.footerId);
-      if (fNode) {
-        e.preventDefault();
-        e.stopPropagation();
-        openNodeInFloatModal(fNode, 'تعديل التذييل والملف');
+    if (e.target.closest(EF_FOOTER_SEL)) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (isMobile) {
+        openInPlaceFloat(cfg, 'footer', 'تعديل التذييل والملف');
+      } else {
+        var viewElF = document.getElementById(cfg.viewId);
+        activateTab(viewElF, cfg.tabAttr, 'footer');
+        var scF = viewElF && viewElF.querySelector('.editor-pane > .editor-scroll');
+        if (scF) scF.scrollTo({ top: 0, behavior: 'smooth' });
       }
       return;
     }
-
+    if (!isMobile) return;
+  /* === [MOD-8.5.2 END] === */
     var qBlk = e.target.closest(cfg.qSel);
     if (qBlk) {
       var qIdx = Number(qBlk.getAttribute(cfg.qAttr));
-      var listEl = document.getElementById(cfg.listId);
-      var targetCard = !isNaN(qIdx) ? findQuestionCard(listEl, qIdx) : null;
-      if (targetCard) {
+      if (!isNaN(qIdx)) {
         e.preventDefault();
         e.stopPropagation();
-        openNodeInFloatModal(targetCard, 'تعديل السؤال ' + (qIdx + 1), {
-          studio: cfg.studio,
-          qIdx: qIdx,
-          listEl: listEl,
-          blkHeight: qBlk.offsetHeight || 120
-        });
+        openInPlaceFloat(cfg, 'question', 'تعديل السؤال ' + (qIdx + 1), qIdx, qBlk.offsetHeight || 120);
       }
     }
   }, false);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupPreviewUndoBars);
+  } else {
+    setupPreviewUndoBars();
+  }
 })();
 </script>
-<!-- === [MOD-8.1.3 END] === -->
+<!-- === [MOD-8.2.1 & MOD-8.2.2 END] === -->
 
 </body>
 </html>
