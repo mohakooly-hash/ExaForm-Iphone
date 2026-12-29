@@ -12845,6 +12845,115 @@ body.is-splash-active .ef-global-version-wm {
   }
 }
 /* === [MOD-8.9.10 END] === */
+
+/* === [MOD-9.0.3 START] English Question Card Header Marks Pill === */
+#view-english .q-editor-head .eng-q-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+#view-english .q-editor-head .eng-q-marks-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--surface-subtle, rgba(99, 102, 241, 0.12));
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft, rgba(148, 163, 184, 0.28));
+  white-space: nowrap;
+}
+/* === [MOD-9.0.3 END] === */
+
+/* === [MOD-9.0.5 START] True Background Stacking for Developer Watermark & Version (Never Over Cards or Paper) === */
+#app-views-root {
+  z-index: 2 !important;
+  background: transparent !important;
+}
+.ef-bg-dev-watermark {
+  z-index: 1 !important;
+  opacity: 0.22 !important;
+  pointer-events: none !important;
+}
+html[data-theme="dark"] .ef-bg-dev-watermark {
+  opacity: 0.20 !important;
+}
+.ef-global-version-wm {
+  z-index: 1 !important;
+  opacity: 0.46 !important;
+  pointer-events: none !important;
+}
+body.is-splash-active .ef-global-version-wm {
+  z-index: 2020 !important;
+}
+/* Ensure exam paper preview pane & studio workspaces have clean opaque backing so watermark never bleeds onto paper */
+.preview-pane,
+.exam-paper,
+#eng-exam-paper,
+.glass-card,
+.axis-card,
+.ef-set-card,
+.app-tile {
+  position: relative;
+}
+.preview-pane {
+  background: var(--bg-app, var(--bg, #f3f5fa)) !important;
+}
+html[data-theme="dark"] .preview-pane {
+  background: #12151e !important;
+}
+/* === [MOD-9.0.5 END] === */
+
+/* === [MOD-9.0.6 START] High-Contrast Date Picker Trigger Button (Light & Dark Modes) === */
+.ef-date-pick-btn {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 13px !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #0b1220 !important;
+  border: 1.5px solid rgba(15, 23, 42, 0.24) !important;
+  font-family: 'Cairo', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+.ef-date-pick-btn:hover {
+  border-color: #4f46e5 !important;
+  color: #4338ca !important;
+}
+html[data-theme="dark"] .ef-date-pick-btn {
+  background: #263046 !important;
+  color: #f8fafc !important;
+  border: 1.5px solid rgba(148, 163, 184, 0.36) !important;
+}
+html[data-theme="dark"] .ef-date-pick-btn:hover {
+  background: #313d59 !important;
+  border-color: #818cf8 !important;
+  color: #ffffff !important;
+}
+/* === [MOD-9.0.6 END] === */
+
+/* === [MOD-9.0.7 START] Crisp Hollow Borderless Stage Card Icons Sizing === */
+#view-home #tile-stage-primary .tile-icon-circle svg,
+#view-home #tile-stage-inter .tile-icon-circle svg,
+#view-home #tile-stage-prep .tile-icon-circle svg {
+  width: 78px !important;
+  height: 78px !important;
+}
+@media (max-width: 640px) {
+  #view-home #tile-stage-primary .tile-icon-circle svg,
+  #view-home #tile-stage-inter .tile-icon-circle svg,
+  #view-home #tile-stage-prep .tile-icon-circle svg {
+    width: 68px !important;
+    height: 68px !important;
+  }
+}
+/* === [MOD-9.0.7 END] === */
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
   <!-- === [MOD-7.8.1 START] Edge-to-Edge iOS Standalone Status Bar & Dynamic Theme Color === -->
@@ -12944,7 +13053,7 @@ body.is-splash-active .ef-global-version-wm {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v8.9)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.0)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -12987,7 +13096,7 @@ body.is-splash-active .ef-global-version-wm {
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -13015,20 +13124,15 @@ body.is-splash-active .ef-global-version-wm {
 
     <div class="home-view-body">
       <div class="apps-grid">
-        <!-- === [MOD-8.9.10 START] Redesigned Enlarged Stage Emblems (No Subtitles) === -->
+        <!-- === [MOD-9.0.7 START] Professional Hollow Borderless Stage Icons (No Outer Frame, Pure Line-Art) === -->
         <button type="button" class="app-tile" id="tile-stage-primary">
           <div class="tile-icon-circle tone-mint">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="32" cy="32" r="27" fill="currentColor" fill-opacity="0.09" stroke="none"/>
-              <path d="M10 23c6.5-3.4 14.5-3.4 22 0v26c-7.5-3.4-15.5-3.4-22 0V23z" fill="currentColor" fill-opacity="0.14"/>
-              <path d="M54 23c-6.5-3.4-14.5-3.4-22 0v26c7.5-3.4 15.5-3.4 22 0V23z" fill="currentColor" fill-opacity="0.07"/>
-              <line x1="16" y1="30" x2="25" y2="30"/>
-              <line x1="16" y1="36" x2="25" y2="36"/>
-              <line x1="16" y1="42" x2="22" y2="42"/>
-              <line x1="39" y1="30" x2="48" y2="30"/>
-              <line x1="39" y1="36" x2="48" y2="36"/>
-              <line x1="39" y1="42" x2="45" y2="42"/>
-              <path d="M32 9l2.4 4.8 5.3.8-3.8 3.7.9 5.2L32 21l-4.8 2.5.9-5.2-3.8-3.7 5.3-.8L32 9z" fill="currentColor" fill-opacity="0.22"/>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 21.5C14.5 18 23.5 18 32 22.5V51C23.5 46.8 14.5 46.8 8 50V21.5Z"/>
+              <path d="M56 21.5C49.5 18 40.5 18 32 22.5V51C40.5 46.8 49.5 46.8 56 50V21.5Z"/>
+              <path d="M15 29h10M15 35.5h10M15 42h7"/>
+              <path d="M39 29h10M39 35.5h10M39 42h7"/>
+              <path d="M40.5 9.5l5 5-11 11-5.5 1 1-5.5 10.5-11.5z"/>
             </svg>
           </div>
           <span class="tile-title">المرحلة الابتدائية</span>
@@ -13036,16 +13140,11 @@ body.is-splash-active .ef-global-version-wm {
 
         <button type="button" class="app-tile" id="tile-stage-inter">
           <div class="tile-icon-circle tone-blue">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="32" cy="32" r="27" fill="currentColor" fill-opacity="0.09" stroke="none"/>
-              <rect x="10" y="13" width="44" height="30" rx="5" fill="currentColor" fill-opacity="0.12"/>
-              <line x1="22" y1="52" x2="42" y2="52"/>
-              <line x1="32" y1="43" x2="32" y2="52"/>
-              <circle cx="24" cy="28" r="7.5" fill="currentColor" fill-opacity="0.14"/>
-              <ellipse cx="24" cy="28" rx="7.5" ry="3" transform="rotate(35 24 28)"/>
-              <ellipse cx="24" cy="28" rx="7.5" ry="3" transform="rotate(-35 24 28)"/>
-              <circle cx="24" cy="28" r="1.6" fill="currentColor" stroke="none"/>
-              <path d="M37 22h11M42.5 17v10M37 33h11M37 37h7"/>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="32" cy="32" rx="23" ry="9.5" transform="rotate(30 32 32)"/>
+              <ellipse cx="32" cy="32" rx="23" ry="9.5" transform="rotate(-30 32 32)"/>
+              <ellipse cx="32" cy="32" rx="23" ry="9.5" transform="rotate(90 32 32)"/>
+              <circle cx="32" cy="32" r="4"/>
             </svg>
           </div>
           <span class="tile-title">المرحلة المتوسطة</span>
@@ -13053,19 +13152,16 @@ body.is-splash-active .ef-global-version-wm {
 
         <button type="button" class="app-tile" id="tile-stage-prep">
           <div class="tile-icon-circle tone-amber">
-            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="32" cy="32" r="27" fill="currentColor" fill-opacity="0.09" stroke="none"/>
-              <path d="M32 12L8 23.5 32 35l24-11.5L32 12z" fill="currentColor" fill-opacity="0.18"/>
-              <path d="M17 28.5v13c0 4.5 6.7 8 15 8s15-3.5 15-8v-13" fill="currentColor" fill-opacity="0.09"/>
-              <path d="M53 25v16"/>
-              <circle cx="53" cy="43.5" r="2.6" fill="currentColor"/>
-              <path d="M24 39.5c2.5 1.8 5.2 2.7 8 2.7s5.5-.9 8-2.7"/>
-              <path d="M32 17.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4 1.3-2.7z" fill="currentColor" stroke="none"/>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M32 13L7 25l25 12 25-12L32 13z"/>
+              <path d="M16 29.5v13.5c0 4.8 7.2 8.5 16 8.5s16-3.7 16-8.5V29.5"/>
+              <path d="M55 26v16.5"/>
+              <path d="M52 46a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/>
             </svg>
           </div>
           <span class="tile-title">المرحلة الإعدادية</span>
         </button>
-        <!-- === [MOD-8.9.10 END] === -->
+        <!-- === [MOD-9.0.7 END] === -->
 
         <button type="button" class="app-tile" id="tile-open-settings">
           <div class="tile-icon-circle tone-teal">
@@ -13114,11 +13210,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -13261,11 +13357,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -13331,11 +13427,8 @@ body.is-splash-active .ef-global-version-wm {
             </div>
           </div>
 
-          <div class="settings-meta-row" style="justify-content:center;">
-            <span class="settings-meta-chip">الإصدار الحالي: v8.9</span>
-            <span class="settings-meta-chip">العزل المرحلي: مفعّل بالكامل</span>
-            <span class="settings-meta-chip">الرسوم المتجهية: 186 رسماً</span>
-          </div>
+          <!-- === [MOD-9.0.8 START] Removed 3 Bottom Settings Meta Chips === -->
+          <!-- === [MOD-9.0.8 END] === -->
         </div>
       </div>
       <!-- === [MOD-7.4.1 END] === -->
@@ -13364,11 +13457,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -13866,11 +13959,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -14345,11 +14438,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -14797,11 +14890,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -15113,11 +15206,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -15416,11 +15509,11 @@ body.is-splash-active .ef-global-version-wm {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.9</span>
+                <span class="brand-sub">ExaForm &bull; v9.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
               </div>
             </div>
           </div>
@@ -17575,7 +17668,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         var layoutBar = document.createElement('div');
         layoutBar.className = 'ef-layout-bar';
         var curLay = q.itemsLayout === 'horizontal' ? 'horizontal' : 'vertical';
-        var isChoiceQ = (q.type === 'choice');
+        /* === [MOD-9.0.1 START] Fix Basic Choose-from-Brackets qType Detection === */
+        var isChoiceQ = (q.qType === 'choice' || q.type === 'choice');
+        /* === [MOD-9.0.1 END] === */
         var curPos = q.choicesPos === 'below' ? 'below' : 'inline';
         layoutBar.innerHTML =
           '<span class="ef-layout-bar-lbl">ترتيب النقاط:</span>' +
@@ -17638,8 +17733,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         body.appendChild(inp);
 
         /* === [MOD-8.8.7 START] Per-Item Choose-from-Brackets Input (Basic) === */
-        if (q.type === 'choice') {
+        /* === [MOD-9.0.1 START] Fix Basic Per-Item Bracket Input Detection === */
+        if (q.qType === 'choice' || q.type === 'choice') {
           var chInp = document.createElement('input');
+        /* === [MOD-9.0.1 END] === */
           chInp.type = 'text';
           chInp.className = 'item-input ef-choices-input';
           chInp.placeholder = 'خيارات الأقواس مفصولة بفاصلة (مثال: بغداد، البصرة، أربيل)';
@@ -17896,7 +17993,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           var prefixInline = (!hasTitle && idx === 0) ? '<span class="paper-q-item-marker">' + escHtml(qPrefix) + '</span>' : '';
           var isLastItem = idx === items.length - 1;
           var hasSubs = item.subpoints && item.subpoints.length > 0;
-          var chFormatted = (q.type === 'choice' && item.choices && window.efFormatBracketChoices)
+          /* === [MOD-9.0.1 START] Fix Basic Paper Bracket Choices Detection === */
+          var chFormatted = ((q.qType === 'choice' || q.type === 'choice') && item.choices && window.efFormatBracketChoices)
+          /* === [MOD-9.0.1 END] === */
             ? window.efFormatBracketChoices(fmtTextDigits(item.choices), false) : '';
           var chSpan = chFormatted
             ? '<span class="ef-bracket-choices' + (q.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(chFormatted) + '</span>'
@@ -23876,9 +23975,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         /* === [MOD-4.3.2 & MOD-4.3.3 END] === */
         var ePrevTxt = (q.branches && q.branches[0] && q.branches[0].titleEn) ? q.branches[0].titleEn : 'English Question...';
         /* === [MOD-4.2.3 START] Prominent Collapse/Expand Button & Preview (English) === */
+        /* === [MOD-9.0.3 START] Show Question Total Marks Pill in English Card Header === */
+        var eTotalM = (q.branches || []).reduce(function (acc, br) { return acc + (Number(br.marks) || 0); }, 0);
         var topBar = '<div class="q-editor-head">'
-          + '<span class="q-badge">Q' + (qIdx + 1) + '</span>'
+          + '<div class="eng-q-left"><span class="q-badge">Q' + (qIdx + 1) + '</span>'
+          + '<span class="eng-q-marks-pill" dir="ltr">' + eTotalM + ' M</span></div>'
           + '<div class="q-head-actions">'
+        /* === [MOD-9.0.3 END] === */
           + '<button type="button" class="btn-q-collapse" data-eng-act="toggle-col" data-qi="' + qIdx + '" title="' + (q.collapsed ? 'فتح السؤال' : 'طي السؤال') + '">'
           + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>'
           + '<span>' + (q.collapsed ? 'فتح' : 'طي') + '</span></button>'
@@ -35782,7 +35885,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     var roundSuffix = sciState.round ? (' / ' + escHtml(sciState.round)) : '';
     var sTimeHtml = ((sciState.examTime && sciState.examTime.trim()) ? ('<div class="meta-line">الزمن / ' + escHtml(sciState.examTime) + '</div>') : '')
       /* === [MOD-8.8.5 START] Render Science Exam Date Under Time === */
-      + ((sciState.examDate && sciState.examDate.trim()) ? ('<div class="meta-line">التاريخ / ' + escHtml(sciState.examDate) + '</div>') : '');
+      /* === [MOD-9.0.2 START] Format Science Exam Date Digits === */
+      + ((sciState.examDate && sciState.examDate.trim()) ? ('<div class="meta-line">التاريخ / ' + escHtml(sFmtNum(sciState.examDate)) + '</div>') : '');
+      /* === [MOD-9.0.2 END] === */
       /* === [MOD-8.8.5 END] === */
     paper.innerHTML = '<div class="paper-header">'
       + '<div class="paper-col-right"><div>' + escHtml(sciState.adminLine || 'إدارة') + '</div><div>' + escHtml(sciState.schoolName || 'اسم المدرسة') + '</div></div>'
@@ -35870,12 +35975,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     sciRedoStack = [];
     sciLastSavedSnap = getSciContentSnap(sciState);
     sciSuppressHistory = false;
-    var symBar = document.getElementById('s-quick-symbols-bar');
-    if (symBar) {
-      symBar.innerHTML = getSciQuickSymbols().map(function (sym) {
-        return '<button type="button" class="sci-sym-chip" data-ssym="' + escHtml(sym) + '">' + escHtml(sym) + '</button>';
-      }).join('');
-    }
+    /* === [MOD-9.0.4 START] Removed dead s-quick-symbols-bar reference === */
+    /* === [MOD-9.0.4 END] === */
     syncSciHeaderInputs();
     renderSciQuestionsEditor();
     renderSciPaper();
@@ -37269,7 +37370,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       var roundSuffix = st.round ? (' / ' + escHtml(st.round)) : '';
       var cTimeHtml = ((st.examTime && st.examTime.trim()) ? ('<div class="meta-line">الزمن / ' + escHtml(st.examTime) + '</div>') : '')
         /* === [MOD-8.8.5 START] Render Chem/Phys Exam Date Under Time === */
-        + ((st.examDate && st.examDate.trim()) ? ('<div class="meta-line">التاريخ / ' + escHtml(st.examDate) + '</div>') : '');
+        /* === [MOD-9.0.2 START] Format Chem/Phys Exam Date Digits === */
+        + ((st.examDate && st.examDate.trim()) ? ('<div class="meta-line">التاريخ / ' + escHtml(fmtNum(st.examDate)) + '</div>') : '');
+        /* === [MOD-9.0.2 END] === */
         /* === [MOD-8.8.5 END] === */
       paper.innerHTML = '<div class="paper-header">'
         + '<div class="paper-col-right"><div>' + escHtml(st.adminLine || 'إدارة') + '</div><div>' + escHtml(st.schoolName || 'اسم المدرسة') + '</div></div>'
@@ -38821,7 +38924,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v8.9',
+      appVersion: 'v9.0',
       fields: [
         {
           id: 'whatsapp',
@@ -39524,7 +39627,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-8.9.11 START] === */ EF_APP_VERSION = '8.9' /* === [MOD-8.9.11 END] === */;
+  const /* === [MOD-9.0.9 START] === */ EF_APP_VERSION = '9.0' /* === [MOD-9.0.9 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
