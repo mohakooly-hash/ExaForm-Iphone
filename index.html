@@ -11413,6 +11413,360 @@ body.ef-float-open .editor-pane.ef-float-active-pane {
 }
 /* === [MOD-8.6.2 END] === */
 
+/* === [MOD-8.7.1 START] Unified Modal Z-Index Hierarchy (Child Modals Always Above Parent Studio Modals) === */
+#mq-studio-backdrop {
+  z-index: 2550 !important;
+}
+#picker-modal-backdrop,
+#share-modal-backdrop,
+#shortcuts-modal-backdrop {
+  z-index: 2620 !important;
+}
+#sci-diag-modal-backdrop {
+  z-index: 2680 !important;
+}
+#qeq-modal-backdrop {
+  z-index: 2740 !important;
+}
+#vmb-modal-backdrop {
+  z-index: 2800 !important;
+}
+#confirm-modal-backdrop {
+  z-index: 2900 !important;
+}
+.qeq-popover,
+.vmb-tok-popover {
+  z-index: 99999 !important;
+}
+/* === [MOD-8.7.1 END] === */
+
+/* === [MOD-8.7.2 START] Cross-Platform Modal Layout Integrity (Zero Clipping, Overlap or Irregularity) === */
+.modal-backdrop.open,
+#mq-studio-backdrop.open {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.modal-backdrop > .picker-modal,
+.modal-backdrop > .modal-card,
+.modal-backdrop > .qeq-card,
+.modal-backdrop > .vmb-card,
+.modal-backdrop > .sci-diag-modal,
+.modal-backdrop > .sci-diag-card {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+}
+.qeq-card {
+  width: min(740px, 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.qeq-header {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  padding: 10px 14px !important;
+  min-width: 0 !important;
+}
+.qeq-header > div {
+  min-width: 0 !important;
+  flex-wrap: wrap !important;
+}
+.qeq-header-title {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.qeq-top-zone {
+  flex-shrink: 0 !important;
+  max-height: 44% !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  padding: 8px 12px !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+.qeq-preview-meta {
+  gap: 6px !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+.qeq-live-preview {
+  min-height: 48px !important;
+  max-height: 112px !important;
+  padding: 8px 12px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.qeq-tpl-strip-head {
+  gap: 6px !important;
+  align-items: center !important;
+  min-width: 0 !important;
+}
+.qeq-cat-strip {
+  gap: 4px !important;
+  max-width: 100% !important;
+}
+.qeq-tpl-strip {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 4px 2px 6px !important;
+  max-width: 100% !important;
+}
+.qeq-tpl-chip {
+  flex: 0 0 auto !important;
+  min-width: 84px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+.qeq-body {
+  flex: 1 1 0% !important;
+  min-height: 82px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 10px 12px !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+.qeq-raw-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+.qeq-raw-input {
+  flex: 1 1 180px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.qeq-tokens-flow {
+  min-height: 60px !important;
+  padding: 10px !important;
+  gap: 6px !important;
+  align-items: center !important;
+  align-content: flex-start !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+.qeq-bottom-zone {
+  flex-shrink: 0 !important;
+  padding: 8px 12px 10px !important;
+  gap: 8px !important;
+  border-top: 1px solid var(--border-soft) !important;
+  background: var(--surface) !important;
+  min-width: 0 !important;
+}
+.qeq-extend-row {
+  max-height: 76px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  gap: 6px !important;
+  align-items: center !important;
+}
+.qeq-footer-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.qeq-footer-left,
+.qeq-footer-right {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+.vmb-card {
+  width: min(560px, 100%) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
+  padding: 14px !important;
+  gap: 10px !important;
+}
+.vmb-card > .card-head {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+}
+.vmb-edit-strip,
+.vmb-edit-strip-group,
+.vmb-tpl-mode-bar,
+.vmb-tpl-mode-pills {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+}
+.vmb-tpl-grid {
+  max-height: min(280px, 38dvh) !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 4px 2px !important;
+}
+.vmb-footer {
+  flex-shrink: 0 !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-top: auto !important;
+}
+.picker-modal .picker-header,
+.picker-modal .picker-footer,
+.modal-card .modal-header,
+.modal-card .modal-footer,
+.sci-diag-header,
+.sci-diag-footer {
+  flex-shrink: 0 !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+@media (max-width: 640px) {
+  .qeq-header {
+    padding: 8px 10px !important;
+  }
+  .qeq-top-zone {
+    max-height: 42% !important;
+    padding: 7px 10px !important;
+  }
+  .qeq-body {
+    padding: 8px 10px !important;
+  }
+  .qeq-bottom-zone {
+    padding: 7px 10px 9px !important;
+  }
+  .vmb-card {
+    padding: 11px 10px !important;
+    gap: 8px !important;
+  }
+}
+/* === [MOD-8.7.2 END] === */
+
+/* === [MOD-8.7.3 START] White Paper Background for Ready-Made Equations & Live Previews in Dark Mode === */
+html[data-theme="dark"] .qeq-tpl-chip,
+[data-theme="dark"] .qeq-tpl-chip,
+html[data-theme="dark"] .qeq-live-preview,
+[data-theme="dark"] .qeq-live-preview,
+html[data-theme="dark"] .vmb-tpl-card,
+[data-theme="dark"] .vmb-tpl-card,
+html[data-theme="dark"] .vmb-tpl-chip,
+[data-theme="dark"] .vmb-tpl-chip,
+html[data-theme="dark"] .vmb-preview-box,
+[data-theme="dark"] .vmb-preview-box,
+html[data-theme="dark"] .math-item-preview,
+[data-theme="dark"] .math-item-preview,
+html[data-theme="dark"] .math-mini-preview,
+[data-theme="dark"] .math-mini-preview {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.65) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+}
+html[data-theme="dark"] .qeq-tpl-chip:hover,
+[data-theme="dark"] .qeq-tpl-chip:hover,
+html[data-theme="dark"] .vmb-tpl-card:hover,
+[data-theme="dark"] .vmb-tpl-card:hover,
+html[data-theme="dark"] .vmb-tpl-chip:hover,
+[data-theme="dark"] .vmb-tpl-chip:hover {
+  background: #f8fafc !important;
+  border-color: #6366f1 !important;
+  color: #0f172a !important;
+}
+html[data-theme="dark"] .qeq-tpl-chip.active,
+[data-theme="dark"] .qeq-tpl-chip.active,
+html[data-theme="dark"] .vmb-tpl-card.active,
+[data-theme="dark"] .vmb-tpl-card.active {
+  background: #eef2ff !important;
+  border-color: #5b32b8 !important;
+  color: #0f172a !important;
+}
+html[data-theme="dark"] .qeq-tpl-chip-math,
+[data-theme="dark"] .qeq-tpl-chip-math,
+html[data-theme="dark"] .vmb-tpl-math,
+[data-theme="dark"] .vmb-tpl-math,
+html[data-theme="dark"] .qeq-live-preview .math-frac-num,
+[data-theme="dark"] .qeq-live-preview .math-frac-den,
+html[data-theme="dark"] .qeq-live-preview .math-root-radicand,
+[data-theme="dark"] .qeq-live-preview .math-root-radicand,
+html[data-theme="dark"] .vmb-preview-box .math-frac-num,
+[data-theme="dark"] .vmb-preview-box .math-frac-den,
+html[data-theme="dark"] .vmb-preview-box .math-root-radicand,
+[data-theme="dark"] .vmb-preview-box .math-root-radicand,
+html[data-theme="dark"] .math-item-preview *,
+[data-theme="dark"] .math-item-preview *,
+html[data-theme="dark"] .math-mini-preview *,
+[data-theme="dark"] .math-mini-preview * {
+  color: #0f172a !important;
+}
+html[data-theme="dark"] .qeq-tpl-chip-lbl,
+[data-theme="dark"] .qeq-tpl-chip-lbl,
+html[data-theme="dark"] .vmb-tpl-name,
+[data-theme="dark"] .vmb-tpl-name {
+  color: #334155 !important;
+}
+html[data-theme="dark"] .qeq-tpl-chip svg path,
+html[data-theme="dark"] .qeq-tpl-chip svg line,
+html[data-theme="dark"] .qeq-live-preview svg path,
+html[data-theme="dark"] .qeq-live-preview svg line,
+html[data-theme="dark"] .vmb-tpl-card svg path,
+html[data-theme="dark"] .vmb-tpl-card svg line,
+html[data-theme="dark"] .vmb-preview-box svg path,
+html[data-theme="dark"] .vmb-preview-box svg line,
+html[data-theme="dark"] .math-item-preview svg path,
+html[data-theme="dark"] .math-item-preview svg line {
+  stroke: #0f172a !important;
+}
+html[data-theme="dark"] .qeq-tpl-chip .math-frac-bar,
+html[data-theme="dark"] .qeq-live-preview .math-frac-bar,
+html[data-theme="dark"] .vmb-tpl-card .math-frac-bar,
+html[data-theme="dark"] .vmb-preview-box .math-frac-bar,
+html[data-theme="dark"] .math-item-preview .math-frac-bar {
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+}
+html[data-theme="dark"] .qeq-tpl-chip .math-root-radicand,
+html[data-theme="dark"] .qeq-live-preview .math-root-radicand,
+html[data-theme="dark"] .vmb-tpl-card .math-root-radicand,
+html[data-theme="dark"] .vmb-preview-box .math-root-radicand,
+html[data-theme="dark"] .math-item-preview .math-root-radicand {
+  border-top-color: #0f172a !important;
+}
+html[data-theme="dark"] .qeq-live-preview .qeq-lp-tok,
+html[data-theme="dark"] .vmb-preview-box .vmb-tok {
+  color: #0f172a !important;
+}
+html[data-theme="dark"] .qeq-live-preview .qeq-lp-tok:hover,
+html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
+  background: rgba(99, 102, 241, 0.14) !important;
+  border-color: rgba(99, 102, 241, 0.55) !important;
+}
+/* === [MOD-8.7.3 END] === */
+
+
 
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
@@ -15239,11 +15593,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (loaded) {
       loaded.stage = st;
       if (st === 'prep' && !loaded.prepTrack) loaded.prepTrack = 'sci';
+      /* === [MOD-8.7.4 START] Collapse all Basic questions on load === */
+      if (Array.isArray(loaded.questions)) loaded.questions.forEach(function (q) { if (q) q.collapsed = true; });
+      /* === [MOD-8.7.4 END] === */
       return loaded;
     }
     var sample = st === 'inter' ? getBasicInterSample() : (st === 'prep' ? getBasicPrepSample() : getSampleState());
     sample.stage = st;
     if (st === 'prep' && !sample.prepTrack) sample.prepTrack = 'sci';
+    /* === [MOD-8.7.4 START] Collapse all Basic sample questions === */
+    if (Array.isArray(sample.questions)) sample.questions.forEach(function (q) { if (q) q.collapsed = true; });
+    /* === [MOD-8.7.4 END] === */
     return sample;
   }
   /* === [MOD-7.1.4 END] === */
@@ -18143,11 +18503,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (loaded) {
       loaded.stage = st;
       if (st === 'prep' && !loaded.prepTrack) loaded.prepTrack = 'sci';
+      /* === [MOD-8.7.4 START] Collapse all Math questions on load === */
+      if (Array.isArray(loaded.questions)) loaded.questions.forEach(function (q) { if (q) q.collapsed = true; });
+      /* === [MOD-8.7.4 END] === */
       return loaded;
     }
     var sample = st === 'inter' ? getMathInterSample() : (st === 'prep' ? getMathPrepSample() : getMathPrimarySample());
     sample.stage = st;
     if (st === 'prep' && !sample.prepTrack) sample.prepTrack = 'sci';
+    /* === [MOD-8.7.4 START] Collapse all Math sample questions === */
+    if (Array.isArray(sample.questions)) sample.questions.forEach(function (q) { if (q) q.collapsed = true; });
+    /* === [MOD-8.7.4 END] === */
     return sample;
   }
   /* === [MOD-7.1.4 END] === */
@@ -20902,6 +21268,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         var doLoad = function () {
           pushMathUndoImmediate();
           mathState = st === 'inter' ? getMathInterSample() : st === 'prep' ? getMathPrepSample() : getMathPrimarySample();
+      /* === [MOD-8.7.4 START] Collapse all Math sample questions === */
+      if (Array.isArray(mathState.questions)) mathState.questions.forEach(function (q) { if (q) q.collapsed = true; });
+      /* === [MOD-8.7.4 END] === */
           saveMathState(); syncMathHeaderInputs(); syncMathStageUI(); renderMathQuestionsEditor(); renderMathPaper();
           showToast('تم تحميل نموذج ' + cfg.name);
         };
@@ -21790,11 +22159,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       if (loaded) {
         loaded.stage = st;
         if (st === 'prep' && !loaded.prepTrack) loaded.prepTrack = 'sci';
+        /* === [MOD-8.7.4 START] Collapse all English questions on load === */
+        if (Array.isArray(loaded.questions)) loaded.questions.forEach(function (q) { if (q) q.collapsed = true; });
+        /* === [MOD-8.7.4 END] === */
         return loaded;
       }
       var sample = st === 'inter' ? getEngInterSample() : (st === 'prep' ? getEngPrepSample() : getEngPrimarySample());
       sample.stage = st;
       if (st === 'prep' && !sample.prepTrack) sample.prepTrack = 'sci';
+      /* === [MOD-8.7.4 START] Collapse all English sample questions === */
+      if (Array.isArray(sample.questions)) sample.questions.forEach(function (q) { if (q) q.collapsed = true; });
+      /* === [MOD-8.7.4 END] === */
       return sample;
     }
     /* === [MOD-7.1.4 END] === */
@@ -33464,9 +33839,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       loaded.stage = st;
       var validBranches = (SCI_BRANCHES_BY_STAGE[st] || []).map(function (b) { return b.id; });
       if (validBranches.indexOf(loaded.branch) === -1) loaded.branch = defaultBranch;
+      /* === [MOD-8.7.4 START] Collapse all Science questions on load === */
+      if (Array.isArray(loaded.questions)) loaded.questions.forEach(function (q) { if (q) q.collapsed = true; });
+      /* === [MOD-8.7.4 END] === */
       return loaded;
     }
-    return createSciSample(st, defaultBranch);
+    var sciDef = createSciSample(st, defaultBranch);
+    /* === [MOD-8.7.4 START] Collapse all Science default sample questions === */
+    if (sciDef && Array.isArray(sciDef.questions)) sciDef.questions.forEach(function (q) { if (q) q.collapsed = true; });
+    /* === [MOD-8.7.4 END] === */
+    return sciDef;
   }
   var sciState = loadSciStateForStage('primary');
   /* === [MOD-7.1.4 END] === */
@@ -34097,6 +34479,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       var doLoad = function () {
         pushSciUndoImmediate();
         sciState = createSciSample(sciState.stage, sciState.branch);
+        /* === [MOD-8.7.4 START] Collapse all Science sample questions === */
+        if (Array.isArray(sciState.questions)) sciState.questions.forEach(function (q) { if (q) q.collapsed = true; });
+        /* === [MOD-8.7.4 END] === */
         saveSciState(); syncSciHeaderInputs(); renderSciQuestionsEditor(); renderSciPaper();
         showToast('تم تحميل النموذج الجاهز لمادة ' + sciState.subject);
       };
@@ -34910,7 +35295,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
   function createDedicatedSubjectStudio(cfg) {
     var st = loadSubjState();
-    var activeQIdx = 0;
+    /* === [MOD-8.7.4 START] All Chem/Phys questions start collapsed === */
+    var activeQIdx = -1;
+    /* === [MOD-8.7.4 END] === */
     var zoomLevel = 1;
     var undoStack = [];
     var redoStack = [];
@@ -35406,7 +35793,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           pushUndoImmediate();
           var fresh = cfg.createSample(st.stage, st.gradeId);
           Object.assign(st, fresh);
-          activeQIdx = 0;
+          /* === [MOD-8.7.4 START] Collapse all Chem/Phys sample questions === */
+          activeQIdx = -1;
+          /* === [MOD-8.7.4 END] === */
           saveSubjState(); syncHeaderInputs(); renderQuestionsEditor(); renderPaper();
           showToast('تم تحميل النموذج الجاهز');
         });
@@ -35778,7 +36167,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
               if (parsed && Array.isArray(parsed.questions)) {
                 pushUndoImmediate();
                 Object.assign(st, parsed);
-                activeQIdx = 0;
+                /* === [MOD-8.7.4 START] Collapse all imported Chem/Phys questions === */
+                activeQIdx = -1;
+                /* === [MOD-8.7.4 END] === */
                 saveSubjState(); syncHeaderInputs(); renderQuestionsEditor(); renderPaper();
                 showToast('تم استيراد المسودة بنجاح');
               }
@@ -35798,6 +36189,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       Object.keys(st).forEach(function (k) { delete st[k]; });
       Object.assign(st, nextSt);
       st.stage = ts;
+      /* === [MOD-8.7.4 START] Collapse all Chem/Phys questions on stage open === */
+      activeQIdx = -1;
+      /* === [MOD-8.7.4 END] === */
       undoStack = [];
       redoStack = [];
       lastSnap = contentSnap(st);
@@ -37387,6 +37781,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 <script>
 /*
  * =========================================================================
+ * MODIFICATION REGISTRY — ExaForm v8.7 (MOD-8.7.1 to MOD-8.7.5):
+ * - MOD-8.7.1: Unified modal z-index hierarchy (#qeq-modal-backdrop 2740, #vmb-modal-backdrop 2800, #confirm-modal-backdrop 2900 above #mq-studio-backdrop 2550) plus dynamic MutationObserver foreground stacking so no modal ever opens behind another window.
+ * - MOD-8.7.2: Cross-platform modal layout integrity across Desktop, Android & iPhone (fixed clipping, overlap, flex-wrap, constrained top-zone & smooth scroll in Quick Equation Editor, Visual Math Builder, and all modals).
+ * - MOD-8.7.3: Crisp white paper background (#ffffff) with dark ink & SVG strokes for all ready-made equation templates and live equation previews in Dark Mode.
+ * - MOD-8.7.4: Defaulted all questions to collapsed state across all 6 studios (Basic, Math, English, Science, Chemistry, Physics) and all stages on open, stage switch, or sample load.
+ * - MOD-8.7.5: Strict decimal version bump to v8.7 across UI badges, support modal, EF_APP_VERSION, Android package.json (8.7.0), and iOS Service Worker (exaform-ios-v8-7).
+ *
  * MODIFICATION REGISTRY — ExaForm v8.6 (MOD-8.6.1 to MOD-8.6.4):
  * - MOD-8.6.1: Safe-area top/bottom/side protection & 100% max-height clamping across all modals, dialogs, and mobile floating sheets so no window rises behind iPhone Dynamic Island/status bar.
  * - MOD-8.6.2: Fixed CSS Grid/Flex scroll lock inside Math Question Studio (.mq-studio-body/.mq-studio-builder-scroll) and all modal bodies (.qeq-body, .picker-body, .sci-diag-body) for smooth iOS/Android vertical scrolling.
@@ -37403,7 +37804,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-8.6.4 START] === */ EF_APP_VERSION = '8.6' /* === [MOD-8.6.4 END] === */;
+  const /* === [MOD-8.6.4 START] === */ EF_APP_VERSION = '8.7' /* === [MOD-8.6.4 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -38681,6 +39082,70 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     setupPreviewUndoBars();
   }
 })();
+
+
+/* === [MOD-8.7.1 START] Dynamic Foreground Modal Stacking Guard === */
+(function initExaModalStackingGuard() {
+  var BASE_Z = {
+    'mq-studio-backdrop': 2550,
+    'picker-modal-backdrop': 2620,
+    'share-modal-backdrop': 2620,
+    'shortcuts-modal-backdrop': 2620,
+    'sci-diag-modal-backdrop': 2680,
+    'qeq-modal-backdrop': 2740,
+    'vmb-modal-backdrop': 2800,
+    'confirm-modal-backdrop': 2900
+  };
+  var modalIds = Object.keys(BASE_Z);
+  var zCounter = 3000;
+
+  function bringToFront(el) {
+    if (!el || !el.id) return;
+    if (el.id === 'confirm-modal-backdrop') {
+      el.style.setProperty('z-index', String(Math.max(zCounter + 50, 3500)), 'important');
+      return;
+    }
+    var anyOtherOpen = modalIds.some(function (id) {
+      if (id === el.id) return false;
+      var other = document.getElementById(id);
+      return other && other.classList.contains('open');
+    });
+    if (anyOtherOpen) {
+      zCounter += 10;
+      el.style.setProperty('z-index', String(zCounter), 'important');
+    } else {
+      zCounter = 3000;
+      el.style.removeProperty('z-index');
+    }
+  }
+
+  function setupObserver() {
+    if (typeof MutationObserver === 'undefined') return;
+    modalIds.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var wasOpen = el.classList.contains('open');
+      var obs = new MutationObserver(function () {
+        var isOpen = el.classList.contains('open');
+        if (isOpen && !wasOpen) {
+          bringToFront(el);
+        } else if (!isOpen && wasOpen) {
+          el.style.removeProperty('z-index');
+        }
+        wasOpen = isOpen;
+      });
+      obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupObserver);
+  } else {
+    setupObserver();
+  }
+})();
+/* === [MOD-8.7.1 END] === */
+
 </script>
 <!-- === [MOD-8.2.1 & MOD-8.2.2 END] === -->
 
