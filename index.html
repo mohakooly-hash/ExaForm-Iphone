@@ -12869,44 +12869,42 @@ body.is-splash-active .ef-global-version-wm {
 }
 /* === [MOD-9.0.3 END] === */
 
-/* === [MOD-9.0.5 START] True Background Stacking for Developer Watermark & Version (Never Over Cards or Paper) === */
+/* === [MOD-9.1.1 START] Root-Cause Fix: Restore Native Touch Stacking (z-index: auto) & True Background Watermark on iPhone/Android === */
+html, body {
+  background-color: var(--bg-page) !important;
+}
 #app-views-root {
-  z-index: 2 !important;
+  z-index: auto !important;
   background: transparent !important;
+  background-color: transparent !important;
+}
+.app-view {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 .ef-bg-dev-watermark {
-  z-index: 1 !important;
+  z-index: 0 !important;
   opacity: 0.22 !important;
   pointer-events: none !important;
 }
 html[data-theme="dark"] .ef-bg-dev-watermark {
   opacity: 0.20 !important;
 }
+body.is-splash-active .ef-bg-dev-watermark {
+  opacity: 0 !important;
+}
 .ef-global-version-wm {
-  z-index: 1 !important;
+  z-index: 0 !important;
   opacity: 0.46 !important;
   pointer-events: none !important;
 }
 body.is-splash-active .ef-global-version-wm {
   z-index: 2020 !important;
 }
-/* Ensure exam paper preview pane & studio workspaces have clean opaque backing so watermark never bleeds onto paper */
-.preview-pane,
-.exam-paper,
-#eng-exam-paper,
-.glass-card,
-.axis-card,
-.ef-set-card,
-.app-tile {
-  position: relative;
-}
 .preview-pane {
-  background: var(--bg-app, var(--bg, #f3f5fa)) !important;
+  background-color: var(--bg-page) !important;
 }
-html[data-theme="dark"] .preview-pane {
-  background: #12151e !important;
-}
-/* === [MOD-9.0.5 END] === */
+/* === [MOD-9.1.1 END] === */
 
 /* === [MOD-9.0.6 START] High-Contrast Date Picker Trigger Button (Light & Dark Modes) === */
 .ef-date-pick-btn {
@@ -13053,7 +13051,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.0)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.1)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -13096,7 +13094,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -13210,11 +13208,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -13357,11 +13355,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -13457,11 +13455,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -13959,11 +13957,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -14438,11 +14436,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -14890,11 +14888,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -15206,11 +15204,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -15509,11 +15507,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.0</span>
+                <span class="brand-sub">ExaForm &bull; v9.1</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.0</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
               </div>
             </div>
           </div>
@@ -38924,7 +38922,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v9.0',
+      appVersion: 'v9.1',
       fields: [
         {
           id: 'whatsapp',
@@ -39627,7 +39625,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-9.0.9 START] === */ EF_APP_VERSION = '9.0' /* === [MOD-9.0.9 END] === */;
+  const /* === [MOD-9.1.2 START] === */ EF_APP_VERSION = '9.1' /* === [MOD-9.1.2 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
