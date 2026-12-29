@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#12151e" id="meta-theme-color">
+<meta name="theme-color" content="#f3f5fa" id="meta-theme-color">
 <title>ExaForm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
 <script>
   (function () {
     try {
-      /* === [MOD-7.9.1 START] Default Dark Theme === */ var t = localStorage.getItem('exambuilder_theme') || localStorage.getItem('apphub_theme') || 'dark'; /* === [MOD-7.9.1 END] === */
+      /* === [MOD-8.8.8 START] Default Light Theme === */ var t = localStorage.getItem('exambuilder_theme') || localStorage.getItem('apphub_theme') || 'light'; /* === [MOD-8.8.8 END] === */
       document.documentElement.setAttribute('data-theme', t);
       var m = document.getElementById('meta-theme-color');
       if (m) m.setAttribute('content', t === 'dark' ? '#12151e' : '#f3f5fa');
@@ -8462,6 +8462,700 @@ html[data-theme="dark"] .exa-page-count-pill.is-multi {
 }
 /* === [MOD-6.2.3 END] === */
 
+
+/* === [MOD-8.8.2 START] Ultra-Smooth Topbar Logo/Clock Slide & Proportional Splash Wordmark === */
+.em-slide-panel {
+  transform: translate3d(118%, 0, 0) !important;
+  opacity: 0 !important;
+  transition: transform 1.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+  will-change: transform, opacity !important;
+}
+.em-slide-panel.is-active {
+  transform: translate3d(0, 0, 0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  will-change: transform, opacity !important;
+}
+#splash-screen .sp-wm-mask {
+  margin-top: 18px !important;
+}
+#splash-screen .sp-wm {
+  font-size: clamp(23px, 5.2vw, 34px) !important;
+  letter-spacing: 5.5px !important;
+  padding-left: 5.5px !important;
+}
+#splash-screen .sp-sub-mask {
+  margin-top: 7px !important;
+}
+#splash-screen .sp-sub {
+  font-size: clamp(9.5px, 2vw, 12px) !important;
+  letter-spacing: 3.4px !important;
+  padding-left: 3.4px !important;
+}
+/* === [MOD-8.8.2 END] === */
+
+/* === [MOD-8.8.3 START] Exam Paper Header Height Resize Handle === */
+.exam-paper .paper-header,
+.eng-paper .eng-header-grid {
+  position: relative !important;
+}
+.paper-header.has-custom-height,
+.eng-header-grid.has-custom-height {
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.paper-header:hover > .exa-q-bottom-handle,
+.eng-header-grid:hover > .exa-q-bottom-handle,
+.paper-header.is-resizing-q > .exa-q-bottom-handle,
+.eng-header-grid.is-resizing-q > .exa-q-bottom-handle,
+.paper-header.has-custom-height > .exa-q-bottom-handle,
+.eng-header-grid.has-custom-height > .exa-q-bottom-handle {
+  opacity: 1 !important;
+}
+/* === [MOD-8.8.3 END] === */
+
+/* === [MOD-8.8.4 START] Merged Header & Footer Tab Visual Divider === */
+.ef-hf-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 10px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.11), rgba(239, 68, 68, 0.08));
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 13px;
+}
+html[data-theme="dark"] .ef-hf-section-divider {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.20), rgba(239, 68, 68, 0.14));
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #f8fafc;
+}
+.ef-hf-section-divider .ef-hf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  background: #4f46e5;
+  color: #ffffff;
+}
+/* === [MOD-8.8.4 END] === */
+
+/* === [MOD-8.8.8 START] High-Contrast Buttons & Inputs (Light & Dark Modes) === */
+html[data-theme="light"] .axis-input,
+html[data-theme="light"] .axis-select,
+html[data-theme="light"] .axis-textarea,
+html[data-theme="light"] input[type="text"],
+html[data-theme="light"] input[type="number"],
+html[data-theme="light"] textarea,
+html[data-theme="light"] select,
+html[data-theme="light"] .picker-trigger {
+  color: #0b1220 !important;
+  border-color: rgba(15, 23, 42, 0.26) !important;
+  font-weight: 600;
+}
+html[data-theme="light"] .axis-input::placeholder,
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #475569 !important;
+  opacity: 0.92;
+}
+html[data-theme="light"] .field-label,
+html[data-theme="light"] .field > label,
+html[data-theme="light"] .card-title,
+html[data-theme="light"] .btn-float,
+html[data-theme="light"] .editor-tab-btn,
+html[data-theme="light"] .quick-chip,
+html[data-theme="light"] .q-mini-picker,
+html[data-theme="light"] .q-mini-picker-input,
+html[data-theme="light"] .q-mini-select {
+  color: #0b1220 !important;
+}
+html[data-theme="light"] .btn-float,
+html[data-theme="light"] .quick-chip,
+html[data-theme="light"] .q-mini-picker,
+html[data-theme="light"] .q-mini-picker-input,
+html[data-theme="light"] .q-mini-select {
+  border-color: rgba(15, 23, 42, 0.22) !important;
+}
+html[data-theme="light"] .editor-tab-btn.active {
+  color: #ffffff !important;
+}
+html[data-theme="dark"] .axis-input,
+html[data-theme="dark"] .axis-select,
+html[data-theme="dark"] .axis-textarea,
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="number"],
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] .picker-trigger {
+  color: #f8fafc !important;
+  border-color: rgba(226, 232, 240, 0.24) !important;
+  font-weight: 600;
+}
+html[data-theme="dark"] .axis-input::placeholder,
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #cbd5e1 !important;
+  opacity: 0.85;
+}
+html[data-theme="dark"] .field-label,
+html[data-theme="dark"] .field > label,
+html[data-theme="dark"] .card-title,
+html[data-theme="dark"] .btn-float,
+html[data-theme="dark"] .editor-tab-btn,
+html[data-theme="dark"] .quick-chip,
+html[data-theme="dark"] .q-mini-picker,
+html[data-theme="dark"] .q-mini-picker-input,
+html[data-theme="dark"] .q-mini-select {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] .btn-float,
+html[data-theme="dark"] .quick-chip,
+html[data-theme="dark"] .q-mini-picker,
+html[data-theme="dark"] .q-mini-picker-input,
+html[data-theme="dark"] .q-mini-select {
+  border-color: rgba(226, 232, 240, 0.20) !important;
+}
+/* === [MOD-8.8.8 END] === */
+
+/* === [MOD-8.8.9 START] Single-Line Packed Question Card Header & Ultra-Compact Collapsed Card === */
+.q-editor-card > .q-card-top,
+#view-english .q-editor-card > .q-editor-head {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  padding: 5px 6px !important;
+  min-height: 32px !important;
+  overflow: hidden;
+}
+.q-editor-card .q-num-grade-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.q-editor-card .q-card-actions,
+#view-english .q-editor-card .q-head-actions {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex: 0 0 auto !important;
+}
+.q-editor-card .q-mini-picker,
+.q-editor-card .q-mini-picker-input,
+.q-editor-card .q-mini-select {
+  height: 27px !important;
+  min-height: 27px !important;
+  padding: 0 6px !important;
+  font-size: 11.5px !important;
+  white-space: nowrap !important;
+}
+.q-editor-card .q-mini-picker.type-pill,
+.q-editor-card .q-mini-select {
+  min-width: 0 !important;
+  flex: 1 1 70px !important;
+  max-width: 145px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.q-editor-card .q-mini-picker.type-pill > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.q-editor-card .q-mini-picker-input input {
+  width: 34px !important;
+  padding: 0 2px !important;
+  font-size: 11.5px !important;
+}
+.q-editor-card .btn-q-collapse {
+  height: 27px !important;
+  min-height: 27px !important;
+  padding: 0 7px !important;
+  font-size: 11px !important;
+  gap: 3px !important;
+}
+.q-editor-card .btn-icon-sm {
+  width: 27px !important;
+  height: 27px !important;
+  min-width: 27px !important;
+  padding: 0 !important;
+}
+.q-editor-card.is-collapsed {
+  padding: 4px 6px !important;
+  gap: 2px !important;
+  margin-bottom: 6px !important;
+}
+.q-editor-card.is-collapsed > .q-card-top,
+#view-english .q-editor-card.is-collapsed > .q-editor-head {
+  padding: 1px 2px !important;
+  margin-bottom: 0 !important;
+  min-height: 28px !important;
+}
+.q-editor-card.is-collapsed .q-collapsed-preview {
+  margin-top: 2px !important;
+  padding: 2px 7px !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  min-height: 0 !important;
+}
+/* === [MOD-8.8.9 END] === */
+
+/* === [MOD-8.8.11 START] Slim Stage Hub Top Banner (Stage Name Only) === */
+#view-stage-hub .stage-hub-banner {
+  padding: 9px 16px !important;
+  min-height: 0 !important;
+  margin-bottom: 12px !important;
+  justify-content: center !important;
+}
+#view-stage-hub .stage-hub-banner-info {
+  align-items: center !important;
+  text-align: center !important;
+  gap: 0 !important;
+}
+#view-stage-hub .stage-hub-banner-title {
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+}
+#view-stage-hub #stage-hub-banner-sub,
+#view-stage-hub #stage-hub-banner-badge {
+  display: none !important;
+}
+/* === [MOD-8.8.11 END] === */
+
+/* === [MOD-8.8.5 & MOD-8.8.7 START] Custom Date Picker Modal & Horizontal Items / Brackets Paper Styles === */
+.ef-date-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ef-date-trigger-btn {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(99, 102, 241, 0.30);
+  background: var(--surface, #ffffff);
+  color: var(--ink, #0b1220);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: right;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+html[data-theme="dark"] .ef-date-trigger-btn {
+  background: #1b202d;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.28);
+}
+.ef-date-trigger-btn:hover {
+  border-color: #6366f1;
+}
+#efDatePickerOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 15, 28, 0.56);
+  backdrop-filter: blur(6px);
+  padding: 16px;
+}
+#efDatePickerOverlay.open {
+  display: flex;
+}
+.ef-dp-card {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #0b1220;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  padding: 16px;
+  max-height: 88vh;
+  overflow-y: auto;
+}
+html[data-theme="dark"] .ef-dp-card {
+  background: #1b202d;
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.ef-dp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.ef-dp-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+.ef-dp-preview {
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.10);
+  color: #4338ca;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+html[data-theme="dark"] .ef-dp-preview {
+  background: rgba(99, 102, 241, 0.22);
+  color: #c7d2fe;
+}
+.ef-dp-sec-lbl {
+  font-size: 12px;
+  font-weight: 800;
+  margin: 8px 0 5px;
+  opacity: 0.85;
+}
+.ef-dp-grid {
+  display: grid;
+  gap: 5px;
+}
+.ef-dp-grid.years { grid-template-columns: repeat(4, 1fr); }
+.ef-dp-grid.months { grid-template-columns: repeat(4, 1fr); }
+.ef-dp-grid.days { grid-template-columns: repeat(7, 1fr); }
+.ef-dp-btn {
+  padding: 6px 4px;
+  border-radius: 9px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+html[data-theme="dark"] .ef-dp-btn {
+  border-color: rgba(226, 232, 240, 0.18);
+}
+.ef-dp-btn.active {
+  background: #4f46e5 !important;
+  color: #ffffff !important;
+  border-color: #4f46e5 !important;
+}
+.ef-dp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+.ef-note-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ef-note-toggle-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ef-note-toggle-lbl input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
+.ef-layout-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 6px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.22);
+}
+.ef-layout-toggle button {
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ef-layout-toggle button.active {
+  background: #4f46e5;
+  color: #ffffff !important;
+}
+.paper-q-body.is-horiz-items {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  column-gap: 18px !important;
+  row-gap: 5px !important;
+}
+.paper-q-body.is-horiz-items > .paper-q-item {
+  display: inline-flex !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+}
+.paper-q-body.is-horiz-items > .paper-q-footer-row {
+  display: inline-flex !important;
+  width: 100% !important;
+  justify-content: space-between !important;
+}
+.eng-items-horiz {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  column-gap: 18px !important;
+  row-gap: 4px !important;
+}
+.eng-items-horiz > .eng-item-row {
+  display: inline-flex !important;
+  width: auto !important;
+}
+.paper-brackets-below {
+  display: block;
+  margin-top: 2px;
+  padding-inline-start: 18px;
+  font-weight: 700;
+}
+.paper-brackets-inline {
+  font-weight: 700;
+  margin-inline-start: 6px;
+}
+.ef-brackets-item-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(99, 102, 241, 0.22);
+  background: rgba(99, 102, 241, 0.04);
+  margin-bottom: 6px;
+}
+/* === [MOD-8.8.11 END] === */
+
+/* === [MOD-8.8.5 START] App-Styled Manual Date Picker Modal & Trigger === */
+.ef-date-field-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ef-date-field-row .axis-input,
+.ef-date-field-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  cursor: pointer;
+}
+.ef-date-pick-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 11px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-medium, rgba(148,163,184,0.35));
+  background: var(--surface-card, rgba(255,255,255,0.9));
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ef-date-pick-btn:hover {
+  border-color: var(--accent, #2563eb);
+  color: var(--accent, #2563eb);
+}
+.ef-dp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.ef-dp-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ef-dp-col-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-secondary);
+  text-align: center;
+}
+.ef-dp-list {
+  max-height: 210px;
+  overflow-y: auto;
+  border: 1.5px solid var(--border-medium, rgba(148,163,184,0.3));
+  border-radius: 12px;
+  padding: 5px;
+  background: var(--surface-soft, rgba(148,163,184,0.08));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+.ef-dp-item {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 7px 6px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.ef-dp-item:hover {
+  background: rgba(37, 99, 235, 0.12);
+}
+.ef-dp-item.is-selected {
+  background: #2563eb;
+  color: #ffffff !important;
+  font-weight: 900;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+.ef-dp-preview-bar {
+  text-align: center;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft, rgba(37,99,235,0.08));
+  border: 1.5px solid var(--border-medium, rgba(37,99,235,0.22));
+  font-size: 16px;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: 0.4px;
+}
+/* === [MOD-8.8.5 END] === */
+
+/* === [MOD-8.8.6 START] Opening Note Toggle Row === */
+.ef-note-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ef-note-toggle-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+.ef-note-toggle-lbl input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+/* === [MOD-8.8.6 END] === */
+
+/* === [MOD-8.8.7 START] Horizontal/Vertical Items & Choose-from-Brackets Styles === */
+.ef-layout-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 8px 0;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: var(--surface-soft, rgba(148,163,184,0.1));
+  border: 1px solid var(--border-soft, rgba(148,163,184,0.22));
+}
+.ef-layout-bar-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-secondary);
+}
+.ef-seg-group {
+  display: inline-flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-medium, rgba(148,163,184,0.35));
+}
+.ef-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ef-seg-btn.is-active {
+  background: #2563eb;
+  color: #ffffff !important;
+}
+.paper-q-body.ef-horiz-items {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 6px 22px !important;
+  align-items: baseline !important;
+}
+.paper-q-body.ef-horiz-items > .paper-q-item {
+  width: auto !important;
+  flex: 0 1 auto !important;
+}
+.paper-q-body.ef-horiz-items > .paper-q-footer-row {
+  width: 100% !important;
+}
+.eng-items-list.ef-horiz-items {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 5px 20px !important;
+  align-items: baseline !important;
+}
+.eng-items-list.ef-horiz-items > .eng-item-row {
+  width: auto !important;
+  flex: 0 1 auto !important;
+}
+.ef-bracket-choices {
+  font-weight: 700;
+  margin-inline-start: 6px;
+}
+.ef-bracket-choices.is-below {
+  display: block;
+  margin-inline-start: 0;
+  margin-top: 3px;
+  padding-inline-start: 18px;
+}
+.ef-choices-input {
+  margin-top: 5px !important;
+  font-size: 12.5px !important;
+  border-style: dashed !important;
+}
+/* === [MOD-8.8.7 END] === */
+
 </style>
 <style>
 
@@ -11781,7 +12475,9 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
   <!-- === [MOD-7.8.1 END] === -->
   <!-- === [MOD-7.4.5 END] === -->
 <!-- === [MOD-7.5.2 START] Official 4K-sourced ExaForm Favicon === -->
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<!-- === [MOD-8.8.2 START] Enlarged Monogram-Only Favicon === -->
+<link rel="icon" type="image/png" href="data:image/png;base64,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" />
+<!-- === [MOD-8.8.2 END] === -->
 <!-- === [MOD-7.5.2 END] === -->
 </head>
 <body class="is-splash-active">
@@ -11865,7 +12561,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v8.6)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v8.8)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -11908,7 +12604,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -12023,12 +12719,12 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-brand-divider"></div>
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
-                <span class="brand-name" id="stage-hub-header-title">المرحلة الابتدائية</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -12171,11 +12867,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -12274,11 +12970,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -12356,7 +13052,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <rect x="3" y="3" width="18" height="18" rx="2"/>
             <line x1="3" y1="9" x2="21" y2="9"/>
           </svg>
-          <span>الترويسة</span>
+          <span>الترويسة والتذييل</span>
         </button>
         <button type="button" class="editor-tab-btn" data-tab="questions">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -12369,7 +13065,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
           </svg>
           <span>الأسئلة</span>
         </button>
-        <button type="button" class="editor-tab-btn" data-tab="footer">
+        <button type="button" class="editor-tab-btn" data-tab="footer" style="display:none !important;" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
@@ -12523,6 +13219,15 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 <button type="button" class="quick-chip" data-val="">إخفاء الزمن</button>
               </div>
             </div>
+<!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
+<div class="field-group" style="margin-top:8px;">
+  <label class="field-label" for="inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <div class="ef-date-field-row">
+    <input type="text" class="axis-input" id="inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="inp-date" dir="ltr">
+    <button type="button" class="ef-date-pick-btn" data-ef-dp-open="inp-date">اختر التاريخ</button>
+  </div>
+</div>
+<!-- === [MOD-8.8.5 END] === -->
           </div>
 
           <div class="axis-card">
@@ -12558,57 +13263,16 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="inp-note">نص الملاحظة</label>
+              <!-- === [MOD-8.8.6 START] Opening Note Visibility Toggle === --><div class="ef-note-toggle-row"><label class="ef-note-toggle-lbl"><input type="checkbox" id="inp-note-show" checked><span>إظهار الملاحظة الافتتاحية في الورقة</span></label></div><!-- === [MOD-8.8.6 END] === -->
+<label class="field-label" for="inp-note">نص الملاحظة</label>
               <input type="text" class="axis-input" id="inp-note" placeholder="ملاحظة: الإجابة عن خمسة أسئلة فقط لكل سؤال (20 درجة)">
             </div>
           </div>
-        </div>
+        
+<!-- === [MOD-8.8.4 START] Merged Footer Section inside Header & Footer Tab === -->
+<div class="ef-hf-section-divider"><span class="ef-hf-badge">التذييل</span><span>قسم التذييل والتوقيع أسفل الورقة</span></div>
+<div class="ef-merged-footer-wrap" data-merged-from="panel-footer">
 
-        <!-- TAB 2: QUESTIONS -->
-        <div class="tab-panel" id="panel-questions">
-          <div class="q-summary-bar">
-            <div class="q-stat-pills">
-              <span class="stat-pill blue" id="stat-q-count">6 أسئلة</span>
-              <span class="stat-pill mint" id="stat-total-marks">100 / 100</span>
-              <!-- === [MOD-4.4.5 START] Even Marks Distribution Button (Basic) === -->
-              <button type="button" class="btn-dist-marks" id="btn-basic-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
-              <!-- === [MOD-4.4.5 END] === -->
-            </div>
-            <!-- === [MOD-4.1.7 & MOD-4.1.10 START] Unified Undo + Add Question Actions (Basic) === -->
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button type="button" class="btn-float btn-sm" id="btn-basic-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
-                  <polyline points="9 14 4 9 9 4"/>
-                  <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
-                </svg>
-                <span>تراجع</span>
-              </button>
-              <button type="button" class="btn-float btn-sm" id="btn-basic-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
-                  <polyline points="15 14 20 9 15 4"/>
-                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
-                </svg>
-                <span>إعادة</span>
-              </button>
-              <button type="button" class="btn-float btn-primary btn-sm" id="btn-add-question">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="12" y1="5" x2="12" y2="19"/>
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                </svg>
-                <span>إضافة سؤال</span>
-              </button>
-            </div>
-            <!-- === [MOD-4.1.7 & MOD-4.1.10 END] === -->
-          </div>
-
-          <!-- === [MOD-4.4.1 START] Color-Coded Quick Question Jump Bar (Basic) === -->
-          <div class="q-jump-bar" id="basic-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
-          <!-- === [MOD-4.4.1 END] === -->
-          <div id="questions-editor-list" style="display:flex;flex-direction:column;gap:12px;"></div>
-        </div>
-
-        <!-- TAB 3: FOOTER & SETTINGS -->
-        <div class="tab-panel" id="panel-footer">
           <div class="axis-card">
             <div class="card-head">
               <div class="card-title-wrap">
@@ -12704,7 +13368,58 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
 
             <!-- === [MOD-4.1.8] Moved Load Sample & Reset Paper to Header tab (zero duplication) === -->
           </div>
+        
+</div>
+<!-- === [MOD-8.8.4 END] === -->
+</div>
+
+        <!-- TAB 2: QUESTIONS -->
+        <div class="tab-panel" id="panel-questions">
+          <div class="q-summary-bar">
+            <div class="q-stat-pills">
+              <span class="stat-pill blue" id="stat-q-count">6 أسئلة</span>
+              <span class="stat-pill mint" id="stat-total-marks">100 / 100</span>
+              <!-- === [MOD-4.4.5 START] Even Marks Distribution Button (Basic) === -->
+              <button type="button" class="btn-dist-marks" id="btn-basic-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
+              <!-- === [MOD-4.4.5 END] === -->
+            </div>
+            <!-- === [MOD-4.1.7 & MOD-4.1.10 START] Unified Undo + Add Question Actions (Basic) === -->
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button type="button" class="btn-float btn-sm" id="btn-basic-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                  <polyline points="9 14 4 9 9 4"/>
+                  <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+                </svg>
+                <span>تراجع</span>
+              </button>
+              <button type="button" class="btn-float btn-sm" id="btn-basic-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                  <polyline points="15 14 20 9 15 4"/>
+                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+                </svg>
+                <span>إعادة</span>
+              </button>
+              <button type="button" class="btn-float btn-primary btn-sm" id="btn-add-question">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>إضافة سؤال</span>
+              </button>
+            </div>
+            <!-- === [MOD-4.1.7 & MOD-4.1.10 END] === -->
+          </div>
+
+          <!-- === [MOD-4.4.1 START] Color-Coded Quick Question Jump Bar (Basic) === -->
+          <div class="q-jump-bar" id="basic-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
+          <!-- === [MOD-4.4.1 END] === -->
+          <div id="questions-editor-list" style="display:flex;flex-direction:column;gap:12px;"></div>
         </div>
+
+        <!-- TAB 3: FOOTER & SETTINGS -->
+        <div class="tab-panel" id="panel-footer">
+<!-- merged into panel-header -->
+</div>
       </div>
     </section>
 
@@ -12757,11 +13472,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -12839,7 +13554,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 <rect x="3" y="3" width="18" height="18" rx="2"/>
                 <line x1="3" y1="9" x2="21" y2="9"/>
               </svg>
-              <span>الترويسة</span>
+              <span>الترويسة والتذييل</span>
             </button>
             <button type="button" class="editor-tab-btn" data-mtab="questions">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -12852,7 +13567,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
               </svg>
               <span>أسئلة الرياضيات</span>
             </button>
-            <button type="button" class="editor-tab-btn" data-mtab="footer">
+            <button type="button" class="editor-tab-btn" data-mtab="footer" style="display:none !important;" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                 <circle cx="12" cy="7" r="4"/>
@@ -12998,6 +13713,15 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                     <label class="field-label" for="m-inp-time">الزمن (اختياري)</label>
                     <input type="text" class="axis-input" id="m-inp-time" placeholder="ساعتان">
                     <div class="chips-row" style="margin-top:6px;"><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ساعة واحدة">ساعة واحدة</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ساعة ونصف">ساعة ونصف</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ساعتان">ساعتان</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ثلاث ساعات">ثلاث ساعات</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="">إخفاء الزمن</button></div>
+<!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
+<div class="field-group" style="margin-top:8px;">
+  <label class="field-label" for="m-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <div class="ef-date-field-row">
+    <input type="text" class="axis-input" id="m-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="m-inp-date" dir="ltr">
+    <button type="button" class="ef-date-pick-btn" data-ef-dp-open="m-inp-date">اختر التاريخ</button>
+  </div>
+</div>
+<!-- === [MOD-8.8.5 END] === -->
                   </div>
                 </div>
               </div>
@@ -13035,57 +13759,16 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 </div>
 
                 <div class="field-group">
-                  <label class="field-label" for="m-inp-note">نص الملاحظة</label>
+                  <!-- === [MOD-8.8.6 START] Opening Note Visibility Toggle === --><div class="ef-note-toggle-row"><label class="ef-note-toggle-lbl"><input type="checkbox" id="m-inp-note-show" checked><span>إظهار الملاحظة الافتتاحية في الورقة</span></label></div><!-- === [MOD-8.8.6 END] === -->
+<label class="field-label" for="m-inp-note">نص الملاحظة</label>
                   <input type="text" class="axis-input" id="m-inp-note" placeholder="ملاحظة: الإجابة عن خمسة أسئلة فقط لكل سؤال (20 درجة)">
                 </div>
               </div>
-            </div>
+            
+<!-- === [MOD-8.8.4 START] Merged Footer Section inside Header & Footer Tab === -->
+<div class="ef-hf-section-divider"><span class="ef-hf-badge">التذييل</span><span>قسم التذييل والتوقيع أسفل الورقة</span></div>
+<div class="ef-merged-footer-wrap" data-merged-from="mpanel-footer">
 
-            <!-- MATH TAB 2: QUESTIONS + STAGE-ISOLATED VISUAL MATH TOOLS -->
-            <div class="tab-panel" id="mpanel-questions">
-              <!-- === [MOD-4.2.4 & MOD-4.2.5 START] Unified Compact Top Summary Bar + Direct Add (Top Quick Bar Removed) === -->
-              <div class="q-summary-bar" style="flex-wrap:wrap;gap:5px;">
-                <div class="q-stat-pills">
-                  <span class="stat-pill blue" id="m-stat-q-count">6 أسئلة</span>
-                  <span class="stat-pill mint" id="m-stat-total-marks">100 / 100</span>
-                  <!-- === [MOD-4.4.5 START] Even Marks Distribution Button (Math) === -->
-                  <button type="button" class="btn-dist-marks" id="m-btn-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
-                  <!-- === [MOD-4.4.5 END] === -->
-                </div>
-                <div style="display:flex;align-items:center;gap:5px;">
-                  <button type="button" class="btn-float btn-sm" id="m-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.55;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
-                      <polyline points="9 14 4 9 9 4"/>
-                      <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
-                    </svg>
-                    <span>تراجع</span>
-                  </button>
-                  <button type="button" class="btn-float btn-sm" id="m-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.55;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
-                  <polyline points="15 14 20 9 15 4"/>
-                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
-                </svg>
-                <span>إعادة</span>
-              </button>
-                  <button type="button" class="btn-float btn-primary btn-sm" id="m-btn-add-direct" title="إضافة سؤال مباشر (ويمكنك تحويله لأفرع من رأس السؤال)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="12" y1="5" x2="12" y2="19"/>
-                      <line x1="5" y1="12" x2="19" y2="12"/>
-                    </svg>
-                    <span>إضافة سؤال</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- === [MOD-4.4.1 START] Color-Coded Quick Question Jump Bar (Math) === -->
-              <div class="q-jump-bar" id="math-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
-              <!-- === [MOD-4.4.1 END] === -->
-              <div id="m-questions-editor-list" style="display:flex;flex-direction:column;gap:8px;"></div>
-              <!-- === [MOD-4.2.4 & MOD-4.2.5 END] === -->
-            </div>
-
-            <!-- MATH TAB 3: FOOTER & SETTINGS -->
-            <div class="tab-panel" id="mpanel-footer">
               <div class="axis-card">
                 <div class="card-head">
                   <div class="card-title-wrap">
@@ -13162,7 +13845,58 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
 
                 <!-- === [MOD-4.1.8] Moved Reset Paper button to Header tab (zero duplication) === -->
               </div>
+            
+</div>
+<!-- === [MOD-8.8.4 END] === -->
+</div>
+
+            <!-- MATH TAB 2: QUESTIONS + STAGE-ISOLATED VISUAL MATH TOOLS -->
+            <div class="tab-panel" id="mpanel-questions">
+              <!-- === [MOD-4.2.4 & MOD-4.2.5 START] Unified Compact Top Summary Bar + Direct Add (Top Quick Bar Removed) === -->
+              <div class="q-summary-bar" style="flex-wrap:wrap;gap:5px;">
+                <div class="q-stat-pills">
+                  <span class="stat-pill blue" id="m-stat-q-count">6 أسئلة</span>
+                  <span class="stat-pill mint" id="m-stat-total-marks">100 / 100</span>
+                  <!-- === [MOD-4.4.5 START] Even Marks Distribution Button (Math) === -->
+                  <button type="button" class="btn-dist-marks" id="m-btn-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
+                  <!-- === [MOD-4.4.5 END] === -->
+                </div>
+                <div style="display:flex;align-items:center;gap:5px;">
+                  <button type="button" class="btn-float btn-sm" id="m-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.55;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
+                      <polyline points="9 14 4 9 9 4"/>
+                      <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+                    </svg>
+                    <span>تراجع</span>
+                  </button>
+                  <button type="button" class="btn-float btn-sm" id="m-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.55;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;">
+                  <polyline points="15 14 20 9 15 4"/>
+                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+                </svg>
+                <span>إعادة</span>
+              </button>
+                  <button type="button" class="btn-float btn-primary btn-sm" id="m-btn-add-direct" title="إضافة سؤال مباشر (ويمكنك تحويله لأفرع من رأس السؤال)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="5" x2="12" y2="19"/>
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    <span>إضافة سؤال</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- === [MOD-4.4.1 START] Color-Coded Quick Question Jump Bar (Math) === -->
+              <div class="q-jump-bar" id="math-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
+              <!-- === [MOD-4.4.1 END] === -->
+              <div id="m-questions-editor-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+              <!-- === [MOD-4.2.4 & MOD-4.2.5 END] === -->
             </div>
+
+            <!-- MATH TAB 3: FOOTER & SETTINGS -->
+            <div class="tab-panel" id="mpanel-footer">
+<!-- merged into mpanel-header -->
+</div>
           </div>
         </section>
 
@@ -13217,11 +13951,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -13279,7 +14013,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 <rect x="3" y="3" width="18" height="18" rx="2"/>
                 <line x1="3" y1="9" x2="21" y2="9"/>
               </svg>
-              <span>الترويسة</span>
+              <span>الترويسة والتذييل</span>
             </button>
             <button type="button" class="editor-tab-btn" data-etab="questions">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -13292,7 +14026,7 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
               </svg>
               <span>الأسئلة</span>
             </button>
-            <button type="button" class="editor-tab-btn" data-etab="footer">
+            <button type="button" class="editor-tab-btn" data-etab="footer" style="display:none !important;" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                 <circle cx="12" cy="7" r="4"/>
@@ -13445,13 +14179,14 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                   </div>
                   <div class="field">
                     <label>التاريخ (Date)</label>
-                    <input type="text" id="eng-date" dir="ltr" placeholder="May / 2025">
+                    <!-- === [MOD-8.8.5 START] English Manual Date Picker Trigger === --><div class="ef-date-field-row"><input type="text" id="eng-date" dir="ltr" readonly placeholder="اختر التاريخ" data-ef-dp-open="eng-date" data-ef-dp-en="1"><button type="button" class="ef-date-pick-btn" data-ef-dp-open="eng-date" data-ef-dp-en="1">اختر</button></div><!-- === [MOD-8.8.5 END] === -->
                   </div>
                 </div>
 
                 <div class="field-grid-2" style="margin-top:8px;">
                   <div class="field">
-                    <label>الملاحظة بالإنجليزية (Note)</label>
+                    <!-- === [MOD-8.8.6 START] Opening Note Visibility Toggle === --><div class="ef-note-toggle-row"><label class="ef-note-toggle-lbl"><input type="checkbox" id="eng-note-show" checked><span>إظهار الملاحظة الافتتاحية في الورقة</span></label></div><!-- === [MOD-8.8.6 END] === -->
+<label>الملاحظة بالإنجليزية (Note)</label>
                     <input type="text" id="eng-note-en" dir="ltr" placeholder="Note: Answer all the questions.">
                   </div>
                   <div class="field">
@@ -13460,63 +14195,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                   </div>
                 </div>
               </div>
-            </div>
+            
+<!-- === [MOD-8.8.4 START] Merged Footer Section inside Header & Footer Tab === -->
+<div class="ef-hf-section-divider"><span class="ef-hf-badge">التذييل</span><span>قسم التذييل والتوقيع أسفل الورقة</span></div>
+<div class="ef-merged-footer-wrap" data-merged-from="epanel-footer">
 
-            <!-- ENGLISH TAB 2: QUESTIONS -->
-            <div class="tab-panel" id="epanel-questions">
-              <!-- === [MOD-4.4.3 START] Contextual English Quick-Phrases Bar (Hidden Until Focus or Toggle) === -->
-              <div class="eng-kb-bar is-collapsed-bar" id="eng-kb-bar">
-                <!-- [MOD-4.1.9] removed verbose subtitle -->
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (True / False)">(True / False)</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (Yes / No)">(Yes / No)</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (Choose)">(Choose)</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (Correct)">(Correct)</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (Negative)">(Negative)</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (Question)">(Question)</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (Re-order)">(Re-order)</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" ............ ">.........</button>
-                <button type="button" class="eng-kb-btn" data-eng-ins=" (✓ / ✗)">(✓ / ✗)</button>
-              </div>
-
-              <!-- === [MOD-6.3.2 START] Unified .q-summary-bar Parity for English Studio === -->
-              <div class="q-summary-bar">
-                <div class="q-stat-pills">
-                  <span class="stat-pill blue">الأسئلة: <span id="eng-q-count">0</span></span>
-                  <span class="stat-pill mint" id="eng-total-marks-pill"><strong id="eng-total-marks">0</strong> / 100M</span>
-                  <button type="button" class="btn-dist-marks" id="btn-eng-dist-marks" title="توزيع 100 درجة بالتساوي على الفروع">توزيع بالتساوي</button>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <button type="button" class="btn-float btn-sm btn-eng-kb-toggle" id="btn-eng-kb-toggle" title="إظهار أو إخفاء شريط العبارات الجاهزة">عبارات سريعة</button>
-                  <button type="button" class="btn-float btn-sm" id="btn-eng-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
-                      <polyline points="9 14 4 9 9 4"/>
-                      <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
-                    </svg>
-                    <span>تراجع</span>
-                  </button>
-                  <button type="button" class="btn-float btn-sm" id="btn-eng-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
-                      <polyline points="15 14 20 9 15 4"/>
-                      <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
-                    </svg>
-                    <span>إعادة</span>
-                  </button>
-                  <button type="button" class="btn-float btn-primary btn-sm" id="btn-eng-add-q">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="12" y1="5" x2="12" y2="19"/>
-                      <line x1="5" y1="12" x2="19" y2="12"/>
-                    </svg>
-                    <span>إضافة سؤال</span>
-                  </button>
-                </div>
-              </div>
-              <div class="q-jump-bar" id="eng-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
-              <div id="eng-questions-list" class="questions-editor-list" style="display:flex;flex-direction:column;gap:12px;"></div>
-              <!-- === [MOD-6.3.2 END] === -->
-            </div>
-
-            <!-- ENGLISH TAB 3: FOOTER & FILE SETTINGS -->
-            <div class="tab-panel" id="epanel-footer">
               <!-- Footer & Teacher Card -->
               <div class="glass-card">
                 <div class="card-header">
@@ -13604,7 +14287,68 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 <input type="file" id="eng-inp-import-file" accept=".json" style="display:none;">
               </div>
               <!-- === [MOD-2.9.5 END] === -->
+            
+</div>
+<!-- === [MOD-8.8.4 END] === -->
+</div>
+
+            <!-- ENGLISH TAB 2: QUESTIONS -->
+            <div class="tab-panel" id="epanel-questions">
+              <!-- === [MOD-4.4.3 START] Contextual English Quick-Phrases Bar (Hidden Until Focus or Toggle) === -->
+              <div class="eng-kb-bar is-collapsed-bar" id="eng-kb-bar">
+                <!-- [MOD-4.1.9] removed verbose subtitle -->
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (True / False)">(True / False)</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (Yes / No)">(Yes / No)</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (Choose)">(Choose)</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (Correct)">(Correct)</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (Negative)">(Negative)</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (Question)">(Question)</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (Re-order)">(Re-order)</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" ............ ">.........</button>
+                <button type="button" class="eng-kb-btn" data-eng-ins=" (✓ / ✗)">(✓ / ✗)</button>
+              </div>
+
+              <!-- === [MOD-6.3.2 START] Unified .q-summary-bar Parity for English Studio === -->
+              <div class="q-summary-bar">
+                <div class="q-stat-pills">
+                  <span class="stat-pill blue">الأسئلة: <span id="eng-q-count">0</span></span>
+                  <span class="stat-pill mint" id="eng-total-marks-pill"><strong id="eng-total-marks">0</strong> / 100M</span>
+                  <button type="button" class="btn-dist-marks" id="btn-eng-dist-marks" title="توزيع 100 درجة بالتساوي على الفروع">توزيع بالتساوي</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <button type="button" class="btn-float btn-sm btn-eng-kb-toggle" id="btn-eng-kb-toggle" title="إظهار أو إخفاء شريط العبارات الجاهزة">عبارات سريعة</button>
+                  <button type="button" class="btn-float btn-sm" id="btn-eng-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                      <polyline points="9 14 4 9 9 4"/>
+                      <path d="M20 20v-7a4 4 0 0 0-4-4H4"/>
+                    </svg>
+                    <span>تراجع</span>
+                  </button>
+                  <button type="button" class="btn-float btn-sm" id="btn-eng-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                      <polyline points="15 14 20 9 15 4"/>
+                      <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+                    </svg>
+                    <span>إعادة</span>
+                  </button>
+                  <button type="button" class="btn-float btn-primary btn-sm" id="btn-eng-add-q">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="12" y1="5" x2="12" y2="19"/>
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    <span>إضافة سؤال</span>
+                  </button>
+                </div>
+              </div>
+              <div class="q-jump-bar" id="eng-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
+              <div id="eng-questions-list" class="questions-editor-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+              <!-- === [MOD-6.3.2 END] === -->
             </div>
+
+            <!-- ENGLISH TAB 3: FOOTER & FILE SETTINGS -->
+            <div class="tab-panel" id="epanel-footer">
+<!-- merged into epanel-header -->
+</div>
           </div>
           <!-- === [MOD-3.1.1 END] === -->
         </aside>
@@ -13659,11 +14403,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -13706,9 +14450,9 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
       <main class="workspace">
         <section class="editor-pane" aria-label="محرر أسئلة العلوم">
           <div class="editor-tabs" id="sci-editor-tabs">
-            <button type="button" class="editor-tab-btn active" data-stab="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span>الترويسة</span></button>
+            <button type="button" class="editor-tab-btn active" data-stab="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span>الترويسة والتذييل</span></button>
             <button type="button" class="editor-tab-btn" data-stab="questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>الأسئلة</span></button>
-            <button type="button" class="editor-tab-btn" data-stab="footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>التذييل والملف</span></button>
+            <button type="button" class="editor-tab-btn" data-stab="footer" style="display:none !important;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>التذييل والملف</span></button>
           </div>
 
           <div class="editor-scroll">
@@ -13796,43 +14540,26 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 <div class="field-group" style="margin-top:-4px;">
                   <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="s-inp-time" data-val="ساعة واحدة">ساعة واحدة</button><button type="button" class="quick-chip" data-exa-chip-target="s-inp-time" data-val="ساعة ونصف">ساعة ونصف</button><button type="button" class="quick-chip" data-exa-chip-target="s-inp-time" data-val="ساعتان">ساعتان</button><button type="button" class="quick-chip" data-exa-chip-target="s-inp-time" data-val="ثلاث ساعات">ثلاث ساعات</button><button type="button" class="quick-chip" data-exa-chip-target="s-inp-time" data-val="">إخفاء الزمن</button></div>
                 </div>
+<!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
+<div class="field-group" style="margin-top:8px;">
+  <label class="field-label" for="s-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <div class="ef-date-field-row">
+    <input type="text" class="axis-input" id="s-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="s-inp-date" dir="ltr">
+    <button type="button" class="ef-date-pick-btn" data-ef-dp-open="s-inp-date">اختر التاريخ</button>
+  </div>
+</div>
+<!-- === [MOD-8.8.5 END] === -->
                 <div class="field-group">
-                  <label class="field-label" for="s-inp-note">ملاحظة الإجابة</label>
+                  <!-- === [MOD-8.8.6 START] Opening Note Visibility Toggle === --><div class="ef-note-toggle-row"><label class="ef-note-toggle-lbl"><input type="checkbox" id="s-inp-note-show" checked><span>إظهار الملاحظة الافتتاحية في الورقة</span></label></div><!-- === [MOD-8.8.6 END] === -->
+<label class="field-label" for="s-inp-note">ملاحظة الإجابة</label>
                   <input type="text" class="axis-input" id="s-inp-note" placeholder="ملاحظة: أجب عن جميع الأسئلة (لكل سؤال ٢٠ درجة)">
                 </div>
               </div>
-            </div>
+            
+<!-- === [MOD-8.8.4 START] Merged Footer Section inside Header & Footer Tab === -->
+<div class="ef-hf-section-divider"><span class="ef-hf-badge">التذييل</span><span>قسم التذييل والتوقيع أسفل الورقة</span></div>
+<div class="ef-merged-footer-wrap" data-merged-from="s-panel-footer">
 
-            <div class="tab-panel" id="s-panel-questions">
-              <div class="q-summary-bar">
-                <div class="q-stat-pills">
-                  <span class="stat-pill blue" id="s-stat-q-count">5 أسئلة</span>
-                  <span class="stat-pill mint" id="s-marks-status-pill"><strong id="s-total-marks-val">100</strong> / 100</span>
-                  <button type="button" class="btn-dist-marks" id="s-btn-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <button type="button" class="btn-float btn-sm" id="s-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-                    <span>تراجع</span>
-                  </button>
-                  <button type="button" class="btn-float btn-sm" id="s-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
-                  <polyline points="15 14 20 9 15 4"/>
-                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
-                </svg>
-                <span>إعادة</span>
-              </button>
-                  <button type="button" class="btn-float btn-primary btn-sm" id="s-btn-add-question">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    <span>إضافة سؤال</span>
-                  </button>
-                </div>
-              </div>
-              <div class="q-jump-bar" id="s-q-quick-nav" aria-label="وصول سريع للأسئلة"></div>
-              <div id="s-questions-editor-list" style="display:flex;flex-direction:column;gap:12px;"></div>
-            </div>
-
-            <div class="tab-panel" id="s-panel-footer">
               <div class="axis-card">
                 <div class="card-head">
                   <div class="card-title-wrap">
@@ -13905,7 +14632,43 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 </div>
                 <input type="file" id="s-file-import-json" accept=".json,application/json" style="display:none;">
               </div>
+            
+</div>
+<!-- === [MOD-8.8.4 END] === -->
+</div>
+
+            <div class="tab-panel" id="s-panel-questions">
+              <div class="q-summary-bar">
+                <div class="q-stat-pills">
+                  <span class="stat-pill blue" id="s-stat-q-count">5 أسئلة</span>
+                  <span class="stat-pill mint" id="s-marks-status-pill"><strong id="s-total-marks-val">100</strong> / 100</span>
+                  <button type="button" class="btn-dist-marks" id="s-btn-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="btn-float btn-sm" id="s-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                    <span>تراجع</span>
+                  </button>
+                  <button type="button" class="btn-float btn-sm" id="s-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                  <polyline points="15 14 20 9 15 4"/>
+                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+                </svg>
+                <span>إعادة</span>
+              </button>
+                  <button type="button" class="btn-float btn-primary btn-sm" id="s-btn-add-question">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>إضافة سؤال</span>
+                  </button>
+                </div>
+              </div>
+              <div class="q-jump-bar" id="s-q-quick-nav" aria-label="وصول سريع للأسئلة"></div>
+              <div id="s-questions-editor-list" style="display:flex;flex-direction:column;gap:12px;"></div>
             </div>
+
+            <div class="tab-panel" id="s-panel-footer">
+<!-- merged into s-panel-header -->
+</div>
             <!-- === [MOD-5.0.1 END] === -->
           </div>
         </section>
@@ -13956,11 +14719,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -14000,9 +14763,9 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
       <main class="workspace">
         <section class="editor-pane" aria-label="محرر نموذج الكيمياء">
           <div class="editor-tabs" id="chem-editor-tabs">
-            <button type="button" class="editor-tab-btn active" data-ctab="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span>الترويسة</span></button>
+            <button type="button" class="editor-tab-btn active" data-ctab="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span>الترويسة والتذييل</span></button>
             <button type="button" class="editor-tab-btn" data-ctab="questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>الأسئلة</span></button>
-            <button type="button" class="editor-tab-btn" data-ctab="footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>التذييل والملف</span></button>
+            <button type="button" class="editor-tab-btn" data-ctab="footer" style="display:none !important;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>التذييل والملف</span></button>
           </div>
 
           <div class="editor-scroll">
@@ -14084,43 +14847,26 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 <div class="field-group" style="margin-top:-4px;">
                   <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="c-inp-time" data-val="ساعة واحدة">ساعة واحدة</button><button type="button" class="quick-chip" data-exa-chip-target="c-inp-time" data-val="ساعة ونصف">ساعة ونصف</button><button type="button" class="quick-chip" data-exa-chip-target="c-inp-time" data-val="ساعتان">ساعتان</button><button type="button" class="quick-chip" data-exa-chip-target="c-inp-time" data-val="ثلاث ساعات">ثلاث ساعات</button><button type="button" class="quick-chip" data-exa-chip-target="c-inp-time" data-val="">إخفاء الزمن</button></div>
                 </div>
+<!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
+<div class="field-group" style="margin-top:8px;">
+  <label class="field-label" for="c-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <div class="ef-date-field-row">
+    <input type="text" class="axis-input" id="c-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="c-inp-date" dir="ltr">
+    <button type="button" class="ef-date-pick-btn" data-ef-dp-open="c-inp-date">اختر التاريخ</button>
+  </div>
+</div>
+<!-- === [MOD-8.8.5 END] === -->
                 <div class="field-group">
-                  <label class="field-label" for="c-inp-note">ملاحظة أعلى الورقة</label>
+                  <!-- === [MOD-8.8.6 START] Opening Note Visibility Toggle === --><div class="ef-note-toggle-row"><label class="ef-note-toggle-lbl"><input type="checkbox" id="c-inp-note-show" checked><span>إظهار الملاحظة الافتتاحية في الورقة</span></label></div><!-- === [MOD-8.8.6 END] === -->
+<label class="field-label" for="c-inp-note">ملاحظة أعلى الورقة</label>
                   <input type="text" class="axis-input" id="c-inp-note" placeholder="ملاحظة: أجب عن خمسة أسئلة فقط مع كتابة المعادلات الكيميائية الموزونة أينما وجدت.">
                 </div>
               </div>
-            </div>
+            
+<!-- === [MOD-8.8.4 START] Merged Footer Section inside Header & Footer Tab === -->
+<div class="ef-hf-section-divider"><span class="ef-hf-badge">التذييل</span><span>قسم التذييل والتوقيع أسفل الورقة</span></div>
+<div class="ef-merged-footer-wrap" data-merged-from="c-panel-footer">
 
-            <div class="tab-panel" id="c-panel-questions">
-              <div class="q-summary-bar">
-                <div class="q-stat-pills">
-                  <span class="stat-pill blue" id="c-stat-q-count">5 أسئلة</span>
-                  <span class="stat-pill mint" id="c-grade-sum-bar"><span id="c-grade-sum-text">100 / 100</span></span>
-                  <button type="button" class="btn-dist-marks" id="c-btn-distribute-grades" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <button type="button" class="btn-float btn-sm" id="c-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-                    <span>تراجع</span>
-                  </button>
-                  <button type="button" class="btn-float btn-sm" id="c-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
-                  <polyline points="15 14 20 9 15 4"/>
-                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
-                </svg>
-                <span>إعادة</span>
-              </button>
-                  <button type="button" class="btn-float btn-primary btn-sm" id="c-btn-add-question">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    <span>إضافة سؤال</span>
-                  </button>
-                </div>
-              </div>
-              <div class="q-jump-bar" id="c-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
-              <div id="c-questions-list" style="display:flex;flex-direction:column;gap:12px;"></div>
-            </div>
-
-            <div class="tab-panel" id="c-panel-footer">
               <div class="axis-card">
                 <div class="card-head">
                   <div class="card-title-wrap">
@@ -14188,7 +14934,43 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 </div>
                 <input type="file" id="c-inp-import-json" accept=".json" style="display:none;">
               </div>
+            
+</div>
+<!-- === [MOD-8.8.4 END] === -->
+</div>
+
+            <div class="tab-panel" id="c-panel-questions">
+              <div class="q-summary-bar">
+                <div class="q-stat-pills">
+                  <span class="stat-pill blue" id="c-stat-q-count">5 أسئلة</span>
+                  <span class="stat-pill mint" id="c-grade-sum-bar"><span id="c-grade-sum-text">100 / 100</span></span>
+                  <button type="button" class="btn-dist-marks" id="c-btn-distribute-grades" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="btn-float btn-sm" id="c-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                    <span>تراجع</span>
+                  </button>
+                  <button type="button" class="btn-float btn-sm" id="c-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                  <polyline points="15 14 20 9 15 4"/>
+                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+                </svg>
+                <span>إعادة</span>
+              </button>
+                  <button type="button" class="btn-float btn-primary btn-sm" id="c-btn-add-question">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>إضافة سؤال</span>
+                  </button>
+                </div>
+              </div>
+              <div class="q-jump-bar" id="c-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
+              <div id="c-questions-list" style="display:flex;flex-direction:column;gap:12px;"></div>
             </div>
+
+            <div class="tab-panel" id="c-panel-footer">
+<!-- merged into c-panel-header -->
+</div>
             <!-- === [MOD-5.0.1 END] === -->
           </div>
         </section>
@@ -14240,11 +15022,11 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v8.6</span>
+                <span class="brand-sub">ExaForm &bull; v8.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v8.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v8.8</span>
               </div>
             </div>
           </div>
@@ -14284,9 +15066,9 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
       <main class="workspace">
         <section class="editor-pane" aria-label="محرر نموذج الفيزياء">
           <div class="editor-tabs" id="phys-editor-tabs">
-            <button type="button" class="editor-tab-btn active" data-ptab="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span>الترويسة</span></button>
+            <button type="button" class="editor-tab-btn active" data-ptab="header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg><span>الترويسة والتذييل</span></button>
             <button type="button" class="editor-tab-btn" data-ptab="questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>الأسئلة</span></button>
-            <button type="button" class="editor-tab-btn" data-ptab="footer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>التذييل والملف</span></button>
+            <button type="button" class="editor-tab-btn" data-ptab="footer" style="display:none !important;" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>التذييل والملف</span></button>
           </div>
 
           <div class="editor-scroll">
@@ -14368,43 +15150,26 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 <div class="field-group" style="margin-top:-4px;">
                   <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="p-inp-time" data-val="ساعة واحدة">ساعة واحدة</button><button type="button" class="quick-chip" data-exa-chip-target="p-inp-time" data-val="ساعة ونصف">ساعة ونصف</button><button type="button" class="quick-chip" data-exa-chip-target="p-inp-time" data-val="ساعتان">ساعتان</button><button type="button" class="quick-chip" data-exa-chip-target="p-inp-time" data-val="ثلاث ساعات">ثلاث ساعات</button><button type="button" class="quick-chip" data-exa-chip-target="p-inp-time" data-val="">إخفاء الزمن</button></div>
                 </div>
+<!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
+<div class="field-group" style="margin-top:8px;">
+  <label class="field-label" for="p-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <div class="ef-date-field-row">
+    <input type="text" class="axis-input" id="p-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="p-inp-date" dir="ltr">
+    <button type="button" class="ef-date-pick-btn" data-ef-dp-open="p-inp-date">اختر التاريخ</button>
+  </div>
+</div>
+<!-- === [MOD-8.8.5 END] === -->
                 <div class="field-group">
-                  <label class="field-label" for="p-inp-note">ملاحظة أعلى الورقة</label>
+                  <!-- === [MOD-8.8.6 START] Opening Note Visibility Toggle === --><div class="ef-note-toggle-row"><label class="ef-note-toggle-lbl"><input type="checkbox" id="p-inp-note-show" checked><span>إظهار الملاحظة الافتتاحية في الورقة</span></label></div><!-- === [MOD-8.8.6 END] === -->
+<label class="field-label" for="p-inp-note">ملاحظة أعلى الورقة</label>
                   <input type="text" class="axis-input" id="p-inp-note" placeholder="ملاحظة: أجب عن جميع الأسئلة">
                 </div>
               </div>
-            </div>
+            
+<!-- === [MOD-8.8.4 START] Merged Footer Section inside Header & Footer Tab === -->
+<div class="ef-hf-section-divider"><span class="ef-hf-badge">التذييل</span><span>قسم التذييل والتوقيع أسفل الورقة</span></div>
+<div class="ef-merged-footer-wrap" data-merged-from="p-panel-footer">
 
-            <div class="tab-panel" id="p-panel-questions">
-              <div class="q-summary-bar">
-                <div class="q-stat-pills">
-                  <span class="stat-pill blue" id="p-stat-q-count">5 أسئلة</span>
-                  <span class="stat-pill mint" id="p-grade-sum-bar"><span id="p-grade-sum-text">100 / 100</span></span>
-                  <button type="button" class="btn-dist-marks" id="p-btn-distribute-grades" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
-                </div>
-                <div style="display:flex;align-items:center;gap:6px;">
-                  <button type="button" class="btn-float btn-sm" id="p-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
-                    <span>تراجع</span>
-                  </button>
-                  <button type="button" class="btn-float btn-sm" id="p-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
-                  <polyline points="15 14 20 9 15 4"/>
-                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
-                </svg>
-                <span>إعادة</span>
-              </button>
-                  <button type="button" class="btn-float btn-primary btn-sm" id="p-btn-add-question">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    <span>إضافة سؤال</span>
-                  </button>
-                </div>
-              </div>
-              <div class="q-jump-bar" id="p-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
-              <div id="p-questions-list" style="display:flex;flex-direction:column;gap:12px;"></div>
-            </div>
-
-            <div class="tab-panel" id="p-panel-footer">
               <div class="axis-card">
                 <div class="card-head">
                   <div class="card-title-wrap">
@@ -14472,7 +15237,43 @@ html[data-theme="dark"] .vmb-preview-box .vmb-tok:hover {
                 </div>
                 <input type="file" id="p-inp-import-json" accept=".json" style="display:none;">
               </div>
+            
+</div>
+<!-- === [MOD-8.8.4 END] === -->
+</div>
+
+            <div class="tab-panel" id="p-panel-questions">
+              <div class="q-summary-bar">
+                <div class="q-stat-pills">
+                  <span class="stat-pill blue" id="p-stat-q-count">5 أسئلة</span>
+                  <span class="stat-pill mint" id="p-grade-sum-bar"><span id="p-grade-sum-text">100 / 100</span></span>
+                  <button type="button" class="btn-dist-marks" id="p-btn-distribute-grades" title="توزيع 100 درجة بالتساوي على جميع الأسئلة">توزيع بالتساوي</button>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button type="button" class="btn-float btn-sm" id="p-btn-undo" title="تراجع عن آخر تعديل (Ctrl+Z)" disabled style="opacity:0.5;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                    <span>تراجع</span>
+                  </button>
+                  <button type="button" class="btn-float btn-sm" id="p-btn-redo" title="إعادة آخر تراجع (Ctrl+Y)" disabled style="opacity:0.5;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                  <polyline points="15 14 20 9 15 4"/>
+                  <path d="M4 20v-7a4 4 0 0 1 4-4h12"/>
+                </svg>
+                <span>إعادة</span>
+              </button>
+                  <button type="button" class="btn-float btn-primary btn-sm" id="p-btn-add-question">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span>إضافة سؤال</span>
+                  </button>
+                </div>
+              </div>
+              <div class="q-jump-bar" id="p-q-jump-bar" aria-label="وصول سريع للأسئلة"></div>
+              <div id="p-questions-list" style="display:flex;flex-direction:column;gap:12px;"></div>
             </div>
+
+            <div class="tab-panel" id="p-panel-footer">
+<!-- merged into p-panel-header -->
+</div>
             <!-- === [MOD-5.0.1 END] === -->
           </div>
         </section>
@@ -16040,6 +16841,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     document.getElementById('picker-modal-backdrop').classList.remove('open');
   }
 
+  window.openConfirmModal = openConfirmModal;
   function openConfirmModal(title, msg, onConfirm) {
     document.getElementById('confirm-modal-title').textContent = title;
     document.getElementById('confirm-modal-msg').textContent = msg;
@@ -16075,6 +16877,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     document.getElementById('inp-grade').value = state.gradeClass || '';
     document.getElementById('inp-subject').value = state.subject || '';
     document.getElementById('inp-time').value = state.examTime || '';
+    /* === [MOD-8.8.5 START] Sync Basic Exam Date === */
+    if (document.getElementById('inp-date')) document.getElementById('inp-date').value = state.examDate || '';
+    if (document.getElementById('inp-note-show')) document.getElementById('inp-note-show').checked = (state.showNote !== false);
+    /* === [MOD-8.8.5 END] === */
     document.getElementById('val-req-q').textContent = fmtNum(state.reqQuestionsCount);
     document.getElementById('val-per-q').textContent = fmtNum(state.perQuestionMarks);
     document.getElementById('inp-note').value = state.noteText || '';
@@ -16321,27 +17127,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       });
       actions.appendChild(colBtn);
       /* === [MOD-4.2.3 END] === */
-      /* === [MOD-4.4.6 START] One-Click Duplicate Question Button (Basic) === */
-      var dupBtn = document.createElement('button');
-      dupBtn.type = 'button';
-      dupBtn.className = 'btn-float btn-icon-sm';
-      dupBtn.title = 'تكرار هذا السؤال';
-      dupBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-      dupBtn.addEventListener('click', function () {
-        pushBasicUndoImmediate();
-        var clone = JSON.parse(JSON.stringify(q));
-        clone.id = 'q_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-        clone.collapsed = false;
-        state.questions.forEach(function (x) { if (x) x.collapsed = true; });
-        state.questions.splice(qIdx + 1, 0, clone);
-        state.questions.forEach(function (x, i) { x.num = i + 1; });
-        saveState();
-        renderQuestionsEditor();
-        renderPaper();
-        showToast('تم تكرار السؤال بنجاح');
-      });
-      actions.appendChild(dupBtn);
-      /* === [MOD-4.4.6 END] === */
+      /* === [MOD-8.8.9 START] Duplicate Question Button Removed (Basic) === */
+      /* === [MOD-8.8.9 END] === */
       actions.appendChild(upBtn);
       actions.appendChild(downBtn);
       actions.appendChild(delBtn);
@@ -16379,6 +17166,42 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       });
       card.appendChild(titleInput);
 
+      /* === [MOD-8.8.7 START] Vertical/Horizontal Layout & Bracket Choices Position Bar (Basic) === */
+      if (q.mode !== 'direct') {
+        var layoutBar = document.createElement('div');
+        layoutBar.className = 'ef-layout-bar';
+        var curLay = q.itemsLayout === 'horizontal' ? 'horizontal' : 'vertical';
+        var isChoiceQ = (q.type === 'choice');
+        var curPos = q.choicesPos === 'below' ? 'below' : 'inline';
+        layoutBar.innerHTML =
+          '<span class="ef-layout-bar-lbl">ترتيب النقاط:</span>' +
+          '<div class="ef-seg-group">' +
+            '<button type="button" class="ef-seg-btn' + (curLay === 'vertical' ? ' is-active' : '') + '" data-b-lay="vertical">عمودي</button>' +
+            '<button type="button" class="ef-seg-btn' + (curLay === 'horizontal' ? ' is-active' : '') + '" data-b-lay="horizontal">أفقي</button>' +
+          '</div>' +
+          (isChoiceQ
+            ? '<span class="ef-layout-bar-lbl" style="margin-inline-start:6px;">موضع الأقواس:</span>' +
+              '<div class="ef-seg-group">' +
+                '<button type="button" class="ef-seg-btn' + (curPos === 'inline' ? ' is-active' : '') + '" data-b-cpos="inline">بجانب النقطة</button>' +
+                '<button type="button" class="ef-seg-btn' + (curPos === 'below' ? ' is-active' : '') + '" data-b-cpos="below">تحت النقطة</button>' +
+              '</div>'
+            : '');
+        layoutBar.addEventListener('click', function (ev) {
+          var lb = ev.target.closest('[data-b-lay]');
+          if (lb) {
+            q.itemsLayout = lb.getAttribute('data-b-lay');
+            saveState(); renderQuestionsEditor(); renderPaper();
+            return;
+          }
+          var pb = ev.target.closest('[data-b-cpos]');
+          if (pb) {
+            q.choicesPos = pb.getAttribute('data-b-cpos');
+            saveState(); renderQuestionsEditor(); renderPaper();
+          }
+        });
+        card.appendChild(layoutBar);
+      }
+      /* === [MOD-8.8.7 END] === */
       /* Items List */
       var itemsWrap = document.createElement('div');
       itemsWrap.style.display = 'flex';
@@ -16409,6 +17232,22 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           renderPaper();
         });
         body.appendChild(inp);
+
+        /* === [MOD-8.8.7 START] Per-Item Choose-from-Brackets Input (Basic) === */
+        if (q.type === 'choice') {
+          var chInp = document.createElement('input');
+          chInp.type = 'text';
+          chInp.className = 'item-input ef-choices-input';
+          chInp.placeholder = 'خيارات الأقواس مفصولة بفاصلة (مثال: بغداد، البصرة، أربيل)';
+          chInp.value = item.choices || '';
+          chInp.addEventListener('input', function (e) {
+            item.choices = e.target.value;
+            saveState();
+            renderPaper();
+          });
+          body.appendChild(chInp);
+        }
+        /* === [MOD-8.8.7 END] === */
 
         /* Subpoints inside branch */
         if (item.subpoints && item.subpoints.length > 0) {
@@ -16595,9 +17434,14 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     var yearText = fmtNum(state.yearStart) + ' - ' + fmtNum(state.yearEnd);
     var roundSuffix = state.round ? ' / ' + escHtml(state.round) : '';
 
-    var timeHtml = state.examTime && state.examTime.trim()
+    var timeHtml = (state.examTime && state.examTime.trim()
       ? '<div class="meta-line">الزمن / ' + escHtml(fmtTextDigits(state.examTime)) + '</div>'
-      : '';
+      : '')
+      /* === [MOD-8.8.5 START] Render Basic Exam Date Under Time === */
+      + (state.examDate && state.examDate.trim()
+        ? '<div class="meta-line">التاريخ / ' + escHtml(fmtTextDigits(state.examDate)) + '</div>'
+        : '');
+      /* === [MOD-8.8.5 END] === */
 
     var headerHtml =
       '<div class="paper-header">' +
@@ -16616,9 +17460,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         '</div>' +
       '</div>';
 
-    var noteHtml = state.noteText && state.noteText.trim()
+    /* === [MOD-8.8.6 START] Respect Opening Note Toggle (Basic) === */
+    var noteHtml = (state.showNote !== false && state.noteText && state.noteText.trim())
       ? '<div class="paper-note-row">' + escHtml(fmtTextDigits(state.noteText)) + '</div>'
       : '';
+    /* === [MOD-8.8.6 END] === */
 
     var qHtml = '<div class="paper-questions">';
     state.questions.forEach(function (q, qIdx) {
@@ -16635,8 +17481,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         qHtml += '<div class="paper-q-head"><span class="paper-q-title-text">' + escHtml(qPrefix + fmtTextDigits(q.title)) + '</span></div>';
       }
 
+      /* === [MOD-8.8.7 START] Render Horizontal/Vertical & Bracket Choices (Basic) === */
       if (items.length > 0) {
-        qHtml += '<div class="paper-q-body" style="' + (!hasTitle ? 'padding-right:0;' : '') + '">';
+        var isHorizB = (q.itemsLayout === 'horizontal');
+        qHtml += '<div class="paper-q-body' + (isHorizB ? ' ef-horiz-items' : '') + '" style="' + (!hasTitle ? 'padding-right:0;' : '') + '">';
         items.forEach(function (item, idx) {
           var marker = q.mode === 'branches'
             ? (ARABIC_LETTERS[idx] || fmtNum(idx + 1)) + ' /'
@@ -16644,15 +17492,22 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           var prefixInline = (!hasTitle && idx === 0) ? '<span class="paper-q-item-marker">' + escHtml(qPrefix) + '</span>' : '';
           var isLastItem = idx === items.length - 1;
           var hasSubs = item.subpoints && item.subpoints.length > 0;
+          var chFormatted = (q.type === 'choice' && item.choices && window.efFormatBracketChoices)
+            ? window.efFormatBracketChoices(fmtTextDigits(item.choices), false) : '';
+          var chSpan = chFormatted
+            ? '<span class="ef-bracket-choices' + (q.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(chFormatted) + '</span>'
+            : '';
+          var itemInner = '<div class="paper-q-item">' + prefixInline + '<span class="paper-q-item-marker">' + escHtml(marker) + '</span><span>' + escHtml(fmtTextDigits(item.text)) + chSpan + '</span></div>';
 
-          if (isLastItem && !hasSubs) {
-            qHtml += '<div class="paper-q-footer-row">' +
-              '<div class="paper-q-item">' + prefixInline + '<span class="paper-q-item-marker">' + escHtml(marker) + '</span><span>' + escHtml(fmtTextDigits(item.text)) + '</span></div>' +
-              '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span>' +
-            '</div>';
+          if (isLastItem && !hasSubs && !isHorizB) {
+            qHtml += '<div class="paper-q-footer-row">' + itemInner + '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
           } else {
-            qHtml += '<div class="paper-q-item">' + prefixInline + '<span class="paper-q-item-marker">' + escHtml(marker) + '</span><span>' + escHtml(fmtTextDigits(item.text)) + '</span></div>';
+            qHtml += itemInner;
+            if (isLastItem && !hasSubs && isHorizB) {
+              qHtml += '<div class="paper-q-footer-row"><span></span><span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
+            }
           }
+      /* === [MOD-8.8.7 END] === */
 
           if (hasSubs) {
             qHtml += '<div class="paper-q-sublist">';
@@ -17301,7 +18156,69 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return buildSmartExamFilename(ext);
   }
 
+  /* === [MOD-8.8.1 START] Native Android Export & Share Bridge (PDF / PNG / JSON) === */
+  function exaBlobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var reader = new FileReader();
+        reader.onloadend = function () {
+          var res = String(reader.result || '');
+          var comma = res.indexOf(',');
+          resolve(comma >= 0 ? res.slice(comma + 1) : res);
+        };
+        reader.onerror = function (err) { reject(err); };
+        reader.readAsDataURL(blob);
+      } catch (e) { reject(e); }
+    });
+  }
+
+  function exaNativeSaveOrShare(blob, filename, mimeType, preferShare) {
+    var nat = window.ExaFormNative;
+    if (!nat) return false;
+    var safeMime = mimeType || (blob && blob.type) || 'application/octet-stream';
+    var isImg = safeMime.indexOf('image/') === 0;
+    exaBlobToBase64(blob).then(function (b64) {
+      var ok = false;
+      try {
+        if (preferShare) {
+          if (typeof nat.shareFileBase64 === 'function') {
+            ok = !!nat.shareFileBase64(b64, filename, safeMime, filename.replace(/\.[^.]+$/, ''));
+          } else if (isImg && typeof nat.shareImageBase64 === 'function') {
+            ok = !!nat.shareImageBase64(b64, filename, safeMime, filename.replace(/\.[^.]+$/, ''));
+          }
+          if (!ok && typeof nat.saveFileToDownloads === 'function') {
+            ok = !!nat.saveFileToDownloads(b64, filename, safeMime);
+            if (ok) showToast('تم حفظ الملف في مجلد التنزيلات (Downloads/ExaForm): ' + filename);
+          }
+        } else {
+          if (typeof nat.saveFileToDownloads === 'function') {
+            ok = !!nat.saveFileToDownloads(b64, filename, safeMime);
+            if (ok) showToast('تم حفظ الملف في مجلد التنزيلات (Downloads/ExaForm): ' + filename);
+          } else if (isImg && typeof nat.saveImageToGallery === 'function') {
+            ok = !!nat.saveImageToGallery(b64, filename, safeMime);
+            if (ok) showToast('تم حفظ الصورة في المعرض (Pictures/ExaForm): ' + filename);
+          }
+          if (!ok && typeof nat.shareFileBase64 === 'function') {
+            ok = !!nat.shareFileBase64(b64, filename, safeMime, filename);
+          }
+        }
+      } catch (e) {
+        ok = false;
+      }
+      if (!ok) {
+        showToast('تعذر حفظ الملف على الجهاز، يرجى التأكد من أذونات التخزين.');
+      }
+    }).catch(function () {
+      showToast('تعذر تجهيز الملف للتصدير.');
+    });
+    return true;
+  }
+
   function downloadBlobFallback(blob, filename) {
+    if (window.ExaFormNative) {
+      exaNativeSaveOrShare(blob, filename, (blob && blob.type) || 'application/octet-stream', false);
+      return;
+    }
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
@@ -17313,6 +18230,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
 
   function saveBlobWithFolderPicker(blob, filename, mimeType) {
+    if (window.ExaFormNative) {
+      exaNativeSaveOrShare(blob, filename, mimeType, false);
+      return;
+    }
     var acceptObj = {};
     acceptObj[mimeType || 'application/pdf'] = [mimeType === 'image/png' ? '.png' : '.pdf'];
     if (typeof window.showSaveFilePicker === 'function') {
@@ -17342,6 +18263,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
 
   function shareOrDownloadFile(blob, filename, mimeType) {
+    if (window.ExaFormNative) {
+      exaNativeSaveOrShare(blob, filename, mimeType, true);
+      return;
+    }
     var file;
     try {
       file = new File([blob], filename, { type: mimeType });
@@ -17361,6 +18286,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       saveBlobWithFolderPicker(blob, filename, mimeType);
     }
   }
+  /* === [MOD-8.8.1 END] === */
 
   function openShareModal() {
     var fnEl = document.getElementById('share-auto-filename-val');
@@ -17662,6 +18588,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     bindInput('inp-grade', 'gradeClass');
     bindInput('inp-subject', 'subject');
     bindInput('inp-time', 'examTime');
+    /* === [MOD-8.8.5 START] Bind Basic Exam Date === */
+    bindInput('inp-date', 'examDate');
+    /* === [MOD-8.8.6 START] Bind Basic Note Toggle === */
+    var _bnChk = document.getElementById('inp-note-show');
+    if (_bnChk) _bnChk.addEventListener('change', function () { state.showNote = !!_bnChk.checked; saveState(); renderPaper(); });
+    /* === [MOD-8.8.6 END] === */
+    /* === [MOD-8.8.5 END] === */
     bindInput('inp-note', 'noteText');
     bindInput('inp-wishes', 'wishesText');
     bindInput('inp-teacher-name', 'teacherName');
@@ -18052,7 +18985,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     branches_ar: { id: 'branches_ar', label: 'أفرع عربية (أ، ب، ج)', sub: 'النمط الرسمي للمرحلة الابتدائية', mode: 'branches_ar' },
     branches_en: { id: 'branches_en', label: 'أفرع إنكليزية (A, B, C)', sub: 'النمط الرسمي للمتوسطة والإعدادية', mode: 'branches_en' },
     points_v: { id: 'points_v', label: 'نقاط مرقمة عمودية (1، 2، 3)', sub: 'مسائل أو فقرات مرقمة متتابعة', mode: 'points_v' },
-    points_h: { id: 'points_h', label: 'نقاط مرقمة أفقية (1  2  3)', sub: 'فقرات قصيرة متجاورة أفقياً', mode: 'points_h' }
+    points_h: { id: 'points_h', label: 'نقاط مرقمة أفقية (1  2  3)', sub: 'فقرات قصيرة متجاورة أفقياً', mode: 'points_h' },
+    /* === [MOD-8.8.7 START] Choose-from-Brackets Mode for Math (No True/False) === */
+    brackets: { id: 'brackets', label: 'اختر من بين الأقواس', sub: 'كل نقطة تحتوي على سؤال مع خيارات بين أقواس', mode: 'brackets' }
+    /* === [MOD-8.8.7 END] === */
   };
 
   var MATH_WIDGETS_ALL = {
@@ -18086,7 +19022,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       desc: 'تُعرض فقط أدوات المرحلة الابتدائية (كسور، أعداد كسرية، أقواس، عمليات عمودية، أنماط، أفرع أ/ب)',
       defaultArabicDigits: true,
       defaultBranchMode: 'branches_ar',
-      qModes: ['direct', 'branches_ar', 'points_v', 'points_h'],
+      qModes: ['direct', 'branches_ar', 'points_v', 'points_h', 'brackets'],
       widgets: ['none', 'pattern', 'vertical', 'prob', 'horiz', 'geom'],
       vmbTabs: ['frac', 'mix', 'brk_prim', 'prim'],
       quickBuilders: [
@@ -18130,7 +19066,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       desc: 'تُعرض فقط أدوات المرحلة المتوسطة (كسور جبرية، جذور، أسس، أقواس وقيمة مطلقة، أنظمة معادلات، أفرع A/B)',
       defaultArabicDigits: false,
       defaultBranchMode: 'branches_en',
-      qModes: ['direct', 'branches_en', 'points_v', 'points_h'],
+      qModes: ['direct', 'branches_en', 'points_v', 'points_h', 'brackets'],
       widgets: ['none', 'system', 'horiz', 'geom'],
       vmbTabs: ['frac', 'root', 'pow', 'brk_inter'],
       quickBuilders: [
@@ -18180,7 +19116,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       desc: 'تُعرض فقط أدوات المرحلة الإعدادية (تكاملات، دوال مثلثية ولوغاريتمية، أعداد مركبة، أقواس وفترات، جذور وأسس، أفرع A/B)',
       defaultArabicDigits: false,
       defaultBranchMode: 'branches_en',
-      qModes: ['direct', 'branches_en', 'points_v', 'points_h'],
+      qModes: ['direct', 'branches_en', 'points_v', 'points_h', 'brackets'],
       widgets: ['none', 'horiz', 'geom'],
       vmbTabs: ['frac', 'root', 'int', 'pow', 'brk_prep', 'funcs'],
       quickBuilders: [
@@ -19095,6 +20031,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     document.getElementById('m-inp-grade').value = mathState.gradeClass || '';
     document.getElementById('m-inp-subject').value = mathState.subject || '';
     document.getElementById('m-inp-time').value = mathState.examTime || '';
+    /* === [MOD-8.8.5 START] Sync Math Exam Date === */
+    if (document.getElementById('m-inp-date')) document.getElementById('m-inp-date').value = mathState.examDate || '';
+    if (document.getElementById('m-inp-note-show')) document.getElementById('m-inp-note-show').checked = (mathState.showNote !== false);
+    /* === [MOD-8.8.5 END] === */
     document.getElementById('m-val-req-q').textContent = mFmtNum(mathState.reqQuestionsCount);
     document.getElementById('m-val-per-q').textContent = mFmtNum(mathState.perQuestionMarks);
     document.getElementById('m-inp-note').value = mathState.noteText || '';
@@ -19470,6 +20410,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         : q.mode === 'branches_en' ? 'أفرع (A, B, C)'
         : q.mode === 'branches_ar' ? 'أفرع (أ، ب، ج)'
         : q.mode === 'points_h' ? 'نقاط أفقية'
+        : q.mode === 'brackets' ? 'اختر من بين الأقواس'
         : 'نقاط عمودية';
       var modeBtn = document.createElement('button');
       modeBtn.type = 'button';
@@ -19592,27 +20533,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       actions.appendChild(mColBtn);
       /* === [MOD-4.2.3 END] === */
       actions.appendChild(studioBtn);
-      /* === [MOD-4.4.6 START] One-Click Duplicate Question Button (Math) === */
-      var mDupBtn = document.createElement('button');
-      mDupBtn.type = 'button';
-      mDupBtn.className = 'btn-float btn-icon-sm';
-      mDupBtn.title = 'تكرار هذا السؤال';
-      mDupBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-      mDupBtn.addEventListener('click', function () {
-        pushMathUndoImmediate();
-        var clone = JSON.parse(JSON.stringify(q));
-        clone.id = 'mq_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-        clone.collapsed = false;
-        mathState.questions.forEach(function (x) { if (x) x.collapsed = true; });
-        mathState.questions.splice(qIdx + 1, 0, clone);
-        mathState.questions.forEach(function (x, i) { x.num = i + 1; });
-        saveMathState();
-        renderMathQuestionsEditor();
-        renderMathPaper();
-        showToast('تم تكرار السؤال بنجاح');
-      });
-      actions.appendChild(mDupBtn);
-      /* === [MOD-4.4.6 END] === */
+      /* === [MOD-8.8.9 START] Duplicate Question Button Removed (Math) === */
+      /* === [MOD-8.8.9 END] === */
       actions.appendChild(upBtn);
       actions.appendChild(downBtn);
       actions.appendChild(delBtn);
@@ -19713,6 +20635,44 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         card.appendChild(titleInput);
       }
 
+      /* === [MOD-8.8.7 START] Vertical/Horizontal & Bracket Position Bar (Math) === */
+      if (!isDirectQ) {
+        var mLayBar = document.createElement('div');
+        mLayBar.className = 'ef-layout-bar';
+        var mCurLay = (q.itemsLayout === 'horizontal' || q.mode === 'points_h') ? 'horizontal' : 'vertical';
+        var mCurPos = q.choicesPos === 'below' ? 'below' : 'inline';
+        mLayBar.innerHTML =
+          '<span class="ef-layout-bar-lbl">ترتيب النقاط:</span>' +
+          '<div class="ef-seg-group">' +
+            '<button type="button" class="ef-seg-btn' + (mCurLay === 'vertical' ? ' is-active' : '') + '" data-m-lay="vertical">عمودي</button>' +
+            '<button type="button" class="ef-seg-btn' + (mCurLay === 'horizontal' ? ' is-active' : '') + '" data-m-lay="horizontal">أفقي</button>' +
+          '</div>' +
+          (q.mode === 'brackets'
+            ? '<span class="ef-layout-bar-lbl" style="margin-inline-start:6px;">موضع الأقواس:</span>' +
+              '<div class="ef-seg-group">' +
+                '<button type="button" class="ef-seg-btn' + (mCurPos === 'inline' ? ' is-active' : '') + '" data-m-cpos="inline">بجانب النقطة</button>' +
+                '<button type="button" class="ef-seg-btn' + (mCurPos === 'below' ? ' is-active' : '') + '" data-m-cpos="below">تحت النقطة</button>' +
+              '</div>'
+            : '');
+        mLayBar.addEventListener('click', function (ev) {
+          var lb = ev.target.closest('[data-m-lay]');
+          if (lb) {
+            var v = lb.getAttribute('data-m-lay');
+            q.itemsLayout = v;
+            if (q.mode === 'points_v' && v === 'horizontal') q.mode = 'points_h';
+            else if (q.mode === 'points_h' && v === 'vertical') q.mode = 'points_v';
+            saveMathState(); renderMathQuestionsEditor(); renderMathPaper();
+            return;
+          }
+          var pb = ev.target.closest('[data-m-cpos]');
+          if (pb) {
+            q.choicesPos = pb.getAttribute('data-m-cpos');
+            saveMathState(); renderMathQuestionsEditor(); renderMathPaper();
+          }
+        });
+        card.appendChild(mLayBar);
+      }
+      /* === [MOD-8.8.7 END] === */
       var itemsWrap = document.createElement('div');
       itemsWrap.style.display = 'flex';
       itemsWrap.style.flexDirection = 'column';
@@ -19747,6 +20707,21 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         inp.value = item.text || '';
         inp.addEventListener('focus', function () { lastFocusedMathInput = inp; });
         splitWrap.appendChild(inp);
+        /* === [MOD-8.8.7 START] Per-Item Bracket Choices Input (Math) === */
+        if (q.mode === 'brackets') {
+          var mChInp = document.createElement('input');
+          mChInp.type = 'text';
+          mChInp.className = 'item-input ef-choices-input';
+          mChInp.placeholder = 'خيارات الأقواس مفصولة بفاصلة (مثال: 5، 10، 15)';
+          mChInp.value = item.choices || '';
+          mChInp.addEventListener('input', function (ev) {
+            item.choices = ev.target.value;
+            saveMathState();
+            renderMathPaper();
+          });
+          splitWrap.appendChild(mChInp);
+        }
+        /* === [MOD-8.8.7 END] === */
 
         var exprRow = document.createElement('div');
         exprRow.className = 'math-expr-row';
@@ -20226,8 +21201,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       }
 
       if (items.length > 0) {
-        var bodyStyle = (!hasTitle ? 'padding-right:0;' : '') + (q.mode === 'points_h' ? 'flex-direction:row;flex-wrap:wrap;gap:8px 22px;' : '');
-        html += '<div class="paper-q-body" style="' + bodyStyle + '">';
+        /* === [MOD-8.8.7 START] Math Horizontal/Vertical Layout Support === */
+        var mIsHoriz = (q.mode === 'points_h' || q.itemsLayout === 'horizontal');
+        var bodyStyle = (!hasTitle ? 'padding-right:0;' : '') + (mIsHoriz ? 'flex-direction:row;flex-wrap:wrap;gap:8px 22px;' : '');
+        html += '<div class="paper-q-body' + (mIsHoriz ? ' ef-horiz-items' : '') + '" style="' + bodyStyle + '">';
+        /* === [MOD-8.8.7 END] === */
         items.forEach(function (item, idx) {
           var marker = q.mode === 'branches_en' ? (MATH_EN_LETTERS[idx] || String(idx + 1)) + ')'
             : q.mode === 'branches_ar' ? (ARABIC_LETTERS[idx] || mFmtNum(idx + 1)) + ' /'
@@ -20243,13 +21221,20 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                 : ' ' + _itemMathRaw)
             : '';
           /* === [MOD-4.3.5 END] === */
-          var itemLine = '<div class="paper-q-item">' + prefixInline + '<span class="paper-q-item-marker">' + escHtml(marker) + '</span><span class="paper-q-item-text">' + renderMixedRtlMath(item.text || '', false) + itemMathHtml + '</span></div>';
+          /* === [MOD-8.8.7 START] Render Bracket Choices (Math) === */
+          var mChFmt = (q.mode === 'brackets' && item.choices && window.efFormatBracketChoices)
+            ? window.efFormatBracketChoices(mFmtDigits(item.choices), false) : '';
+          var mChHtml = mChFmt
+            ? '<span class="ef-bracket-choices' + (q.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(mChFmt) + '</span>'
+            : '';
+          var itemLine = '<div class="paper-q-item">' + prefixInline + '<span class="paper-q-item-marker">' + escHtml(marker) + '</span><span class="paper-q-item-text">' + renderMixedRtlMath(item.text || '', false) + itemMathHtml + mChHtml + '</span></div>';
+          /* === [MOD-8.8.7 END] === */
 
-          if (isLast && !widgetHtml && q.mode !== 'points_h') {
+          if (isLast && !widgetHtml && !mIsHoriz) {
             html += '<div class="paper-q-footer-row">' + itemLine + '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
           } else {
             html += itemLine + widgetHtml;
-            if (isLast && (widgetHtml || q.mode === 'points_h')) {
+            if (isLast && (widgetHtml || mIsHoriz)) {
               html += '<div class="paper-q-footer-row" style="width:100%;"><span></span><span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
             }
           }
@@ -20283,6 +21268,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       : mode === 'branches_en' ? 'أفرع (A, B, C)'
       : mode === 'branches_ar' ? 'أفرع (أ، ب، ج)'
       : mode === 'points_h' ? 'نقاط أفقية'
+      : mode === 'brackets' ? 'اختر من بين الأقواس'
       : 'نقاط عمودية';
   }
 
@@ -20981,9 +21967,14 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (mqStudioState.viewMode === 'full') {
       var yearText = mFmtNum(mathState.yearStart) + ' - ' + mFmtNum(mathState.yearEnd);
       var roundSuffix = mathState.round ? ' / ' + escHtml(mathState.round) : '';
-      var timeHtml = mathState.examTime && mathState.examTime.trim()
+      var timeHtml = (mathState.examTime && mathState.examTime.trim()
         ? '<div class="meta-line">الزمن / ' + escHtml(mFmtDigits(mathState.examTime)) + '</div>'
-        : '';
+        : '')
+        /* === [MOD-8.8.5 START] Render Math Exam Date Under Time (Studio) === */
+        + (mathState.examDate && mathState.examDate.trim()
+          ? '<div class="meta-line">التاريخ / ' + escHtml(mFmtDigits(mathState.examDate)) + '</div>'
+          : '');
+        /* === [MOD-8.8.5 END] === */
       var headerHtml =
         '<div class="paper-header">' +
           '<div class="paper-col-right">' +
@@ -21000,9 +21991,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             timeHtml +
           '</div>' +
         '</div>';
-      var noteHtml = mathState.noteText && mathState.noteText.trim()
+      /* === [MOD-8.8.6 START] Respect Opening Note Toggle (Math Studio) === */
+      var noteHtml = (mathState.showNote !== false && mathState.noteText && mathState.noteText.trim())
         ? '<div class="paper-note-row">' + escHtml(mFmtDigits(mathState.noteText)) + '</div>'
         : '';
+      /* === [MOD-8.8.6 END] === */
       var qsHtml = '<div class="paper-questions">';
       mathState.questions.forEach(function (itemQ, idx) {
         qsHtml += renderSingleMathQuestionHtml(itemQ, idx === mqStudioState.qIdx ? 'mq-studio-active-q-highlight' : '');
@@ -21122,9 +22115,14 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     var yearText = mFmtNum(mathState.yearStart) + ' - ' + mFmtNum(mathState.yearEnd);
     var roundSuffix = mathState.round ? ' / ' + escHtml(mathState.round) : '';
-    var timeHtml = mathState.examTime && mathState.examTime.trim()
+    var timeHtml = (mathState.examTime && mathState.examTime.trim()
       ? '<div class="meta-line">الزمن / ' + escHtml(mFmtDigits(mathState.examTime)) + '</div>'
-      : '';
+      : '')
+      /* === [MOD-8.8.5 START] Render Math Exam Date Under Time (Paper) === */
+      + (mathState.examDate && mathState.examDate.trim()
+        ? '<div class="meta-line">التاريخ / ' + escHtml(mFmtDigits(mathState.examDate)) + '</div>'
+        : '');
+      /* === [MOD-8.8.5 END] === */
 
     var headerHtml =
       '<div class="paper-header">' +
@@ -21143,9 +22141,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         '</div>' +
       '</div>';
 
-    var noteHtml = mathState.noteText && mathState.noteText.trim()
+    /* === [MOD-8.8.6 START] Respect Opening Note Toggle (Math Paper) === */
+    var noteHtml = (mathState.showNote !== false && mathState.noteText && mathState.noteText.trim())
       ? '<div class="paper-note-row">' + escHtml(mFmtDigits(mathState.noteText)) + '</div>'
       : '';
+    /* === [MOD-8.8.6 END] === */
 
     var qHtml = '<div class="paper-questions">';
     mathState.questions.forEach(function (q, qIdx) {
@@ -21301,6 +22301,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     mBindInput('m-inp-grade', 'gradeClass');
     mBindInput('m-inp-subject', 'subject');
     mBindInput('m-inp-time', 'examTime');
+    /* === [MOD-8.8.5 START] Bind Math Exam Date === */
+    mBindInput('m-inp-date', 'examDate');
+    /* === [MOD-8.8.6 START] Bind Math Note Toggle === */
+    var _mnChk = document.getElementById('m-inp-note-show');
+    if (_mnChk) _mnChk.addEventListener('change', function () { mathState.showNote = !!_mnChk.checked; saveMathState(); renderMathPaper(); });
+    /* === [MOD-8.8.6 END] === */
+    /* === [MOD-8.8.5 END] === */
     mBindInput('m-inp-note', 'noteText');
     mBindInput('m-inp-wishes', 'wishesText');
     mBindInput('m-inp-teacher-name', 'teacherName');
@@ -21515,6 +22522,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       /* === [MOD-4.2.4 END] === */
       { id: 'passage', label: 'قطعة قراءة + أسئلة (Passage)' },
       { id: 'items', label: 'أسئلة مرقمة (Grammar / Textbook / Story)' },
+      /* === [MOD-8.8.7 START] English True/False & Choose-from-Brackets Types === */
+      { id: 'truefalse', label: 'صح وخطأ (True / False)' },
+      { id: 'brackets', label: 'اختر من بين الأقواس (Choose from Brackets)' },
+      /* === [MOD-8.8.7 END] === */
       { id: 'matching', label: 'مزاوجة قائمتين (List A / List B)' },
       { id: 'wordbox', label: 'صندوق كلمات وفراغات (Word Box)' },
       { id: 'pictures', label: 'صور مع كتابة الكلمة / الحرف الناقص' },
@@ -22233,6 +23244,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         'eng-paper-font': engState.paperFont || 'times',
         'eng-font-size': engState.fontSize || 13
       };
+      /* === [MOD-8.8.6 START] Sync English Note Toggle === */
+      if (document.getElementById('eng-note-show')) document.getElementById('eng-note-show').checked = (engState.showNote !== false);
+      /* === [MOD-8.8.6 END] === */
       Object.keys(map).forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.value = map[id] != null ? map[id] : '';
@@ -22271,13 +23285,27 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           ? '<div class="eng-passage-img-box"><img class="eng-passage-img" src="' + br.passageImg + '" alt="" /></div>'
           : '';
         body += '<div class="eng-passage-wrap"><div class="eng-passage-text">' + escHtml(br.passage || '') + '</div>' + imgPart + '</div>';
-        body += '<div class="eng-items-list">' + (br.items || []).map(function (it, i) {
+        body += '<div class="eng-items-list' + (br.itemsLayout === 'horizontal' ? ' ef-horiz-items' : '') + '">' + (br.items || []).map(function (it, i) {
           return '<div class="eng-item-row"><span class="eng-item-num">' + (i + 1) + '-</span>' + escHtml(it) + '</div>';
         }).join('') + '</div>';
-      } else if (br.type === 'items') {
-        body += '<div class="eng-items-list">' + (br.items || []).map(function (it, i) {
+      /* === [MOD-8.8.7 START] English Horizontal/Vertical, True/False & Brackets Paper Render === */
+      } else if (br.type === 'items' || br.type === 'truefalse' || br.type === 'brackets') {
+        var eHorizCls = br.itemsLayout === 'horizontal' ? ' ef-horiz-items' : '';
+        body += '<div class="eng-items-list' + eHorizCls + '">' + (br.items || []).map(function (it, i) {
+          if (br.type === 'truefalse') {
+            return '<div class="eng-item-row"><span class="eng-item-num">' + (i + 1) + '-</span><span>' + escHtml(it) + ' <strong>( True / False )</strong></span></div>';
+          }
+          if (br.type === 'brackets') {
+            var bParts = String(it || '').split('||');
+            var promptTxt = (bParts[0] || '').trim();
+            var rawCh = (bParts[1] || '').trim();
+            var fmtCh = rawCh && window.efFormatBracketChoices ? window.efFormatBracketChoices(rawCh, true) : '';
+            var chEl = fmtCh ? '<span class="ef-bracket-choices' + (br.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(fmtCh) + '</span>' : '';
+            return '<div class="eng-item-row"><span class="eng-item-num">' + (i + 1) + '-</span><span>' + escHtml(promptTxt) + chEl + '</span></div>';
+          }
           return '<div class="eng-item-row"><span class="eng-item-num">' + (i + 1) + '-</span>' + escHtml(it) + '</div>';
         }).join('') + '</div>';
+      /* === [MOD-8.8.7 END] === */
       } else if (br.type === 'wordbox') {
         var wordsArr = String(br.words || '').split(/[,،|]/).map(function (w) { return w.trim(); }).filter(Boolean);
         if (wordsArr.length) {
@@ -22356,10 +23384,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       paper.style.setProperty('--eng-paper-size', (engState.fontSize || 13) + 'px');
 
       var yearStr = (engState.yearStart || '') + (engState.yearStart && engState.yearEnd ? ' - ' : '') + (engState.yearEnd || '');
+      /* === [MOD-8.8.5 START] Render English Exam Date Under Time === */
       var hdrHtml = '<div class="eng-header-grid">'
         + '<div class="eng-hdr-left">'
         + '<div>' + escHtml(engState.grade || '') + '</div>'
-        + (engState.date ? '<div class="eng-hdr-meta">Date: ' + escHtml(engState.date) + '</div>' : '')
         + '</div>'
         + '<div class="eng-hdr-center">'
         + (engState.bism ? '<div class="eng-hdr-bism">' + escHtml(engState.bism) + '</div>' : '')
@@ -22369,11 +23397,15 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         + '<div class="eng-hdr-right">'
         + '<div>' + escHtml(engState.school || '') + '</div>'
         + (engState.time ? '<div class="eng-hdr-meta">' + escHtml(engState.time) + '</div>' : '')
+        + (engState.date ? '<div class="eng-hdr-meta">Date: ' + escHtml(engState.date) + '</div>' : '')
         + '</div>'
         + '</div>';
+      /* === [MOD-8.8.5 END] === */
 
       var noteHtml = '';
-      if (engState.noteEn || (engState.showAr && engState.noteAr)) {
+      /* === [MOD-8.8.6 START] Respect Opening Note Toggle (English) === */
+      if (engState.showNote !== false && (engState.noteEn || (engState.showAr && engState.noteAr))) {
+      /* === [MOD-8.8.6 END] === */
         noteHtml = '<div class="eng-note-bar">'
           + '<span>' + escHtml(engState.noteEn || '') + '</span>'
           + (engState.showAr && engState.noteAr ? '<span class="eng-note-ar">' + escHtml(engState.noteAr) + '</span>' : '')
@@ -22439,7 +23471,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>'
           + '<span>' + (q.collapsed ? 'فتح' : 'طي') + '</span></button>'
           + '<button type="button" class="btn-float btn-xs" data-eng-act="add-br" data-qi="' + qIdx + '">+ فرع</button>'
-          + '<button type="button" class="btn-float btn-xs" data-eng-act="dup-q" data-qi="' + qIdx + '" title="تكرار السؤال">تكرار</button>'
+          /* === [MOD-8.8.9 START] Duplicate Question Button Removed (English) === */
+          /* === [MOD-8.8.9 END] === */
           + '<button type="button" class="btn-float btn-xs" data-eng-act="up-q" data-qi="' + qIdx + '">↑</button>'
           + '<button type="button" class="btn-float btn-xs" data-eng-act="down-q" data-qi="' + qIdx + '">↓</button>'
           + '<button type="button" class="btn-float btn-xs btn-danger" data-eng-act="del-q" data-qi="' + qIdx + '">حذف</button>'
@@ -22463,9 +23496,31 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
               + '</div>'
               + '<div class="field"><label>أسئلة القطعة (كل سطر نقطة)</label>'
               + '<textarea rows="2" dir="ltr" data-eng-f="items" data-qi="' + qIdx + '" data-bi="' + bIdx + '">' + escHtml((br.items || []).join('\n')) + '</textarea></div>';
-          } else if (br.type === 'items' || br.type === 'spelling' || br.type === 'writing') {
-            specificHtml = '<div class="field"><label>النقاط / البنود (كل سطر نقطة)</label>'
+          /* === [MOD-8.8.7 START] English Editor for True/False, Brackets & Layout Toggle === */
+          } else if (br.type === 'items' || br.type === 'truefalse' || br.type === 'spelling' || br.type === 'writing') {
+            specificHtml = '<div class="ef-layout-bar">'
+              + '<span class="ef-layout-bar-lbl">ترتيب النقاط:</span>'
+              + '<div class="ef-seg-group">'
+              + '<button type="button" class="ef-seg-btn' + (br.itemsLayout !== 'horizontal' ? ' is-active' : '') + '" data-eng-act="set-lay" data-lay="vertical" data-qi="' + qIdx + '" data-bi="' + bIdx + '">عمودي</button>'
+              + '<button type="button" class="ef-seg-btn' + (br.itemsLayout === 'horizontal' ? ' is-active' : '') + '" data-eng-act="set-lay" data-lay="horizontal" data-qi="' + qIdx + '" data-bi="' + bIdx + '">أفقي</button>'
+              + '</div></div>'
+              + '<div class="field"><label>' + (br.type === 'truefalse' ? 'عبارات الصح والخطأ (كل سطر نقطة)' : 'النقاط / البنود (كل سطر نقطة)') + '</label>'
               + '<textarea rows="2" dir="ltr" data-eng-f="items" data-qi="' + qIdx + '" data-bi="' + bIdx + '">' + escHtml((br.items || []).join('\n')) + '</textarea></div>';
+          } else if (br.type === 'brackets') {
+            specificHtml = '<div class="ef-layout-bar">'
+              + '<span class="ef-layout-bar-lbl">ترتيب النقاط:</span>'
+              + '<div class="ef-seg-group">'
+              + '<button type="button" class="ef-seg-btn' + (br.itemsLayout !== 'horizontal' ? ' is-active' : '') + '" data-eng-act="set-lay" data-lay="vertical" data-qi="' + qIdx + '" data-bi="' + bIdx + '">عمودي</button>'
+              + '<button type="button" class="ef-seg-btn' + (br.itemsLayout === 'horizontal' ? ' is-active' : '') + '" data-eng-act="set-lay" data-lay="horizontal" data-qi="' + qIdx + '" data-bi="' + bIdx + '">أفقي</button>'
+              + '</div>'
+              + '<span class="ef-layout-bar-lbl" style="margin-inline-start:6px;">موضع الأقواس:</span>'
+              + '<div class="ef-seg-group">'
+              + '<button type="button" class="ef-seg-btn' + (br.choicesPos !== 'below' ? ' is-active' : '') + '" data-eng-act="set-cpos" data-cpos="inline" data-qi="' + qIdx + '" data-bi="' + bIdx + '">بجانب النقطة</button>'
+              + '<button type="button" class="ef-seg-btn' + (br.choicesPos === 'below' ? ' is-active' : '') + '" data-eng-act="set-cpos" data-cpos="below" data-qi="' + qIdx + '" data-bi="' + bIdx + '">تحت النقطة</button>'
+              + '</div></div>'
+              + '<div class="field"><label>كل سطر: نص النقطة || الخيار1, الخيار2, الخيار3 (مثال: Ali ____ to school. || go, goes, going)</label>'
+              + '<textarea rows="3" dir="ltr" data-eng-f="items" data-qi="' + qIdx + '" data-bi="' + bIdx + '" placeholder="Ali ____ to school. || go, goes, going">' + escHtml((br.items || []).join('\n')) + '</textarea></div>';
+          /* === [MOD-8.8.7 END] === */
           } else if (br.type === 'wordbox') {
             specificHtml = '<div class="field"><label>كلمات الصندوق (مفصولة بفاصلة ,)</label>'
               + '<input type="text" dir="ltr" data-eng-f="words" data-qi="' + qIdx + '" data-bi="' + bIdx + '" value="' + escHtml(br.words || '') + '"></div>'
@@ -22893,6 +23948,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         'eng-teacher': 'teacher',
         'eng-paper-font': 'paperFont'
       };
+      /* === [MOD-8.8.6 START] Bind English Note Toggle === */
+      var _enChk = document.getElementById('eng-note-show');
+      if (_enChk) _enChk.addEventListener('change', function () { engState.showNote = !!_enChk.checked; saveEngState(); renderEngPaper(); });
+      /* === [MOD-8.8.6 END] === */
       Object.keys(headerMap).forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
@@ -23253,6 +24312,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             var br = engState.questions[qi].branches[bi];
             if (!Array.isArray(br.pics)) br.pics = [];
             br.pics.push({ img: '', caption: '............' });
+          /* === [MOD-8.8.7 START] English Layout & Bracket Pos Handlers === */
+          } else if (act === 'set-lay' && engState.questions[qi] && engState.questions[qi].branches[bi]) {
+            engState.questions[qi].branches[bi].itemsLayout = btn.getAttribute('data-lay') || 'vertical';
+          } else if (act === 'set-cpos' && engState.questions[qi] && engState.questions[qi].branches[bi]) {
+            engState.questions[qi].branches[bi].choicesPos = btn.getAttribute('data-cpos') || 'inline';
+          /* === [MOD-8.8.7 END] === */
           }
           saveEngState();
           renderEngQuestionsEditor();
@@ -33506,12 +34571,33 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     ]
   };
 
-  /* === [MOD-7.1.4 START] Stage-Isolated Science Quick Symbols === */
+  /* === [MOD-8.8.10 START] Expanded Science Quick Symbols (Elements, Formulas, Degrees & Units) === */
   var SCI_QUICK_SYMBOLS_BY_STAGE = {
-    primary: ['°C', 'cm', 'mm', 'g', 'kg', '→', '✓', '✗', '%', '°'],
-    inter: ['H₂O', 'CO₂', 'O₂', '°C', 'μm', 'mm', 'cm', 'g', 'kg', '→', '✓', '✗', '%', '°'],
-    prep: ['H₂O', 'CO₂', 'O₂', 'ATP', 'DNA', 'RNA', '°C', 'μm', 'mm', '→', '✓', '✗', '%', '°']
+    primary: [
+      '°C', '°F', 'K', '°', '℃', '℉', '±', 'Δ',
+      'H', 'O', 'C', 'N', 'Na', 'Cl', 'Fe', 'Cu', 'Zn', 'Ca', 'Al', 'Ag', 'Au', 'Hg', 'S', 'P', 'K', 'Mg',
+      'H₂O', 'CO₂', 'O₂', 'NaCl',
+      'mm', 'cm', 'm', 'km', 'g', 'kg', 'L', 'mL', 'N', 's', 'm/s', '→', '↑', '↓', '%', '✓', '✗'
+    ],
+    inter: [
+      '°C', '°F', 'K', '°', '℃', '℉', '±', 'Δ',
+      'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca',
+      'Fe', 'Cu', 'Zn', 'Ag', 'Au', 'Hg', 'Pb', 'Br', 'I', 'Mn', 'Cr', 'Ni', 'Sn', 'Ba',
+      'H₂O', 'CO₂', 'O₂', 'H₂', 'N₂', 'NH₃', 'CH₄', 'HCl', 'H₂SO₄', 'NaOH', 'NaCl', 'CaCO₃',
+      'μm', 'mm', 'cm', 'm', 'g', 'kg', 'mL', 'L', 'm/s', 'm/s²', 'N', 'J', 'W', 'Pa', 'Hz', 'Ω', 'V', 'A', 'pH',
+      '→', '⇌', '↑', '↓', '%', '✓', '✗'
+    ],
+    prep: [
+      '°C', '°F', 'K', '°', '℃', '℉', '±', 'Δ', 'λ', 'μ', 'Ω', 'α', 'β', 'γ',
+      'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar', 'K', 'Ca',
+      'Fe', 'Cu', 'Zn', 'Ag', 'Au', 'Hg', 'Pb', 'Br', 'I', 'Mn', 'Cr', 'Ni', 'Sn', 'Ba', 'U',
+      'H₂O', 'CO₂', 'O₂', 'H₂', 'N₂', 'NH₃', 'CH₄', 'HCl', 'H₂SO₄', 'HNO₃', 'NaOH', 'NaCl', 'CaCO₃', 'C₆H₁₂O₆',
+      'ATP', 'ADP', 'DNA', 'RNA', 'mRNA', 'tRNA', 'pH', 'pOH', 'mol', 'M',
+      'nm', 'μm', 'mm', 'cm', 'g', 'kg', 'mL', 'L', 'm/s', 'm/s²', 'N', 'J', 'W', 'Pa', 'Hz', 'V', 'A',
+      '→', '⇌', '↑', '↓', '%', '✓', '✗'
+    ]
   };
+  /* === [MOD-8.8.10 END] === */
   var SCI_QUICK_SYMBOLS = SCI_QUICK_SYMBOLS_BY_STAGE.primary;
   function getSciQuickSymbols() {
     var st = (sciState && sciState.stage) || window.EXA_ACTIVE_STAGE || 'primary';
@@ -33971,6 +35057,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       's-inp-subject': sciState.subject || '',
       's-sel-round': sciState.round || '',
       's-inp-time': sciState.examTime || '',
+      /* === [MOD-8.8.5 START] Sync Science Exam Date === */
+      's-inp-date': sciState.examDate || '',
+      /* === [MOD-8.8.5 END] === */
       's-inp-note': sciState.noteText || '',
       's-inp-wishes': sciState.wishesText || '',
       's-sel-teacher-role': sciState.teacherRole || 'مدرس المادة',
@@ -33979,6 +35068,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       's-sel-paper-size': String(sciState.paperFontSize || 13)
     };
     Object.keys(map).forEach(function (id) {
+    /* === [MOD-8.8.6 START] Sync Science Note Toggle === */
+    if (document.getElementById('s-inp-note-show')) document.getElementById('s-inp-note-show').checked = (sciState.showNote !== false);
+    /* === [MOD-8.8.6 END] === */
       var el = document.getElementById(id);
       if (el && el.value !== map[id]) el.value = map[id];
     });
@@ -34102,12 +35194,30 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       } else {
         var modeExtra = '';
         var addItemBtnHtml = '';
-        if (q.mode === 'points') {
+        /* === [MOD-8.8.7 START] Science Layout Bar & TF/Brackets Editor === */
+        var sLayBarHtml = (q.mode === 'points' || q.mode === 'tf' || q.mode === 'brackets' || q.mode === 'branches')
+          ? ('<div class="ef-layout-bar"><span class="ef-layout-bar-lbl">ترتيب النقاط:</span><div class="ef-seg-group">'
+            + '<button type="button" class="ef-seg-btn' + (q.itemsLayout !== 'horizontal' ? ' is-active' : '') + '" data-s-lay="' + idx + ':vertical">عمودي</button>'
+            + '<button type="button" class="ef-seg-btn' + (q.itemsLayout === 'horizontal' ? ' is-active' : '') + '" data-s-lay="' + idx + ':horizontal">أفقي</button>'
+            + '</div>'
+            + (q.mode === 'brackets'
+              ? ('<span class="ef-layout-bar-lbl" style="margin-inline-start:6px;">موضع الأقواس:</span><div class="ef-seg-group">'
+                + '<button type="button" class="ef-seg-btn' + (q.choicesPos !== 'below' ? ' is-active' : '') + '" data-s-cpos="' + idx + ':inline">بجانب النقطة</button>'
+                + '<button type="button" class="ef-seg-btn' + (q.choicesPos === 'below' ? ' is-active' : '') + '" data-s-cpos="' + idx + ':below">تحت النقطة</button></div>')
+              : '')
+            + '</div>')
+          : '';
+        if (q.mode === 'points' || q.mode === 'tf' || q.mode === 'brackets') {
+          var sChArr = Array.isArray(q.itemChoices) ? q.itemChoices : [];
+        /* === [MOD-8.8.7 END] === */
           var pts = q.items || [];
           modeExtra = '<div class="sub-list">' + pts.map(function (it, pi) {
             return '<div class="sci-item-card">'
               + '<div class="sci-item-top"><span class="sci-item-badge">' + sFmtNum(pi + 1) + '</span>'
               + '<input type="text" class="axis-input sci-txt-target" data-s-pt="' + idx + ':' + pi + '" value="' + escHtml(it) + '" placeholder="اكتب نص الفقرة هنا..."></div>'
+              + (q.mode === 'brackets'
+                ? ('<input type="text" class="axis-input ef-choices-input" data-s-ptch="' + idx + ':' + pi + '" value="' + escHtml(sChArr[pi] || '') + '" placeholder="خيارات الأقواس مفصولة بفاصلة (مثال: الحديد، النحاس، الذهب)">')
+                : '')
               + '<div class="sci-item-helpers"><div class="sci-item-helpers-left">'
               + '<button type="button" class="sci-mini-chip-btn" data-s-ins-blank="pt:' + idx + ':' + pi + '">+ فراغ</button>'
               + '<button type="button" class="sci-mini-chip-btn" data-s-ins-opts="pt:' + idx + ':' + pi + '">+ أقواس خيارات</button>'
@@ -34152,7 +35262,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           + '<div class="sci-sym-drawer-wrap" data-s-symwrap="' + idx + '" style="margin-bottom:8px;">'
           + '<button type="button" class="sci-sym-drawer-toggle" data-s-symtog="' + idx + '"><span>+ رموز العلوم</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>'
           + '<div class="sci-sym-bar" data-s-symbar="' + idx + '">' + symHtml + '</div></div>'
-          + modeExtra
+          + sLayBarHtml + modeExtra
           + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">'
           + addItemBtnHtml
           + '<button type="button" class="btn-float btn-sm" data-s-open-diag="' + idx + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>' + (q.figure ? 'تغيير الرسم العلمي' : '+ إدراج رسم علمي / صورة') + '</span></button>'
@@ -34169,6 +35279,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         + '<select class="q-mini-select" data-s-mode="' + idx + '" title="نمط السؤال">'
         + '<option value="direct"' + (q.mode === 'direct' ? ' selected' : '') + '>سؤال مباشر / رسم</option>'
         + '<option value="points"' + (q.mode === 'points' ? ' selected' : '') + '>نقاط (تعاريف/فراغات)</option>'
+        /* === [MOD-8.8.7 START] Science True/False & Choose-from-Brackets Options === */
+        + '<option value="tf"' + (q.mode === 'tf' ? ' selected' : '') + '>صح وخطأ</option>'
+        + '<option value="brackets"' + (q.mode === 'brackets' ? ' selected' : '') + '>اختر من بين الأقواس</option>'
+        /* === [MOD-8.8.7 END] === */
         + '<option value="branches"' + (q.mode === 'branches' ? ' selected' : '') + '>أفرع (أ / ب)</option>'
         + '<option value="compare"' + (q.mode === 'compare' ? ' selected' : '') + '>جدول مقارنة</option>'
         + '</select>'
@@ -34177,7 +35291,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         + '<button type="button" class="btn-q-collapse" data-s-toggle="' + idx + '" title="' + (isCol ? 'فتح السؤال' : 'طي السؤال') + '">'
         + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>'
         + '<span>' + (isCol ? 'فتح' : 'طي') + '</span></button>'
-        + '<button type="button" class="btn-float btn-icon-sm" data-s-dup="' + idx + '" title="تكرار السؤال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'
+        /* === [MOD-8.8.9 START] Duplicate Question Button Removed (Science) === */
+        /* === [MOD-8.8.9 END] === */
         + '<button type="button" class="btn-float btn-icon-sm" data-s-up="' + idx + '" title="تحريك لأعلى"' + (idx === 0 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>'
         + '<button type="button" class="btn-float btn-icon-sm" data-s-down="' + idx + '" title="تحريك لأسفل"' + (idx === qs.length - 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>'
         + '<button type="button" class="btn-float btn-pastel-rose btn-icon-sm" data-s-del="' + idx + '" title="حذف السؤال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>'
@@ -34203,17 +35318,24 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       var figBefore = (q.figure && q.figure.align === 'float-left') ? renderSciFigureHtml(q.figure, idx) : '';
       var figAfter = (q.figure && q.figure.align !== 'float-left') ? renderSciFigureHtml(q.figure, idx) : '';
       var body = '';
-      if (q.mode === 'points' && q.items && q.items.length) {
-        body += '<div class="paper-q-body">' + q.items.map(function (it, pi) {
+      /* === [MOD-8.8.7 START] Science Paper Render (Horiz/Vert + TF + Brackets) === */
+      var sHoriz = (q.itemsLayout === 'horizontal');
+      if ((q.mode === 'points' || q.mode === 'tf' || q.mode === 'brackets') && q.items && q.items.length) {
+        body += '<div class="paper-q-body' + (sHoriz ? ' ef-horiz-items' : '') + '">' + q.items.map(function (it, pi) {
           var isLast = (pi === q.items.length - 1) && !figAfter;
-          var itemHtml = '<div class="paper-q-item"><span class="paper-q-item-marker">' + sFmtNum(pi + 1) + '.</span><span>' + escHtml(it) + '</span></div>';
-          if (isLast && gradeTag) {
+          var tail = q.mode === 'tf' ? '  (      )' : '';
+          var chFmt = (q.mode === 'brackets' && q.itemChoices && q.itemChoices[pi] && window.efFormatBracketChoices)
+            ? window.efFormatBracketChoices(q.itemChoices[pi], false) : '';
+          var chSpan = chFmt ? '<span class="ef-bracket-choices' + (q.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(chFmt) + '</span>' : '';
+          var itemHtml = '<div class="paper-q-item"><span class="paper-q-item-marker">' + sFmtNum(pi + 1) + '.</span><span>' + escHtml(it) + tail + chSpan + '</span></div>';
+          if (isLast && gradeTag && !sHoriz) {
             return '<div class="paper-q-footer-row">' + itemHtml + '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
           }
-          return itemHtml;
+          return itemHtml + (isLast && gradeTag && sHoriz ? '<div class="paper-q-footer-row"><span></span><span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>' : '');
         }).join('') + '</div>';
       } else if (q.mode === 'branches' && q.branches && q.branches.length) {
-        body += '<div class="paper-q-body">' + q.branches.map(function (br, bi) {
+        body += '<div class="paper-q-body' + (sHoriz ? ' ef-horiz-items' : '') + '">' + q.branches.map(function (br, bi) {
+      /* === [MOD-8.8.7 END] === */
           var isLast = (bi === q.branches.length - 1) && !figAfter;
           var g = br.grade ? (' <span>(' + sFmtNum(br.grade) + ' درجات)</span>') : '';
           var itemHtml = '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(br.label || 'أ') + ' /</span><span>' + escHtml(br.text || '') + g + '</span></div>';
@@ -34244,13 +35366,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     var yearText = sFmtNum(sciState.yearStart || 2025) + ' - ' + sFmtNum(sciState.yearEnd || 2026);
     var roundSuffix = sciState.round ? (' / ' + escHtml(sciState.round)) : '';
-    var sTimeHtml = (sciState.examTime && sciState.examTime.trim()) ? ('<div class="meta-line">الزمن / ' + escHtml(sciState.examTime) + '</div>') : '';
+    var sTimeHtml = ((sciState.examTime && sciState.examTime.trim()) ? ('<div class="meta-line">الزمن / ' + escHtml(sciState.examTime) + '</div>') : '')
+      /* === [MOD-8.8.5 START] Render Science Exam Date Under Time === */
+      + ((sciState.examDate && sciState.examDate.trim()) ? ('<div class="meta-line">التاريخ / ' + escHtml(sciState.examDate) + '</div>') : '');
+      /* === [MOD-8.8.5 END] === */
     paper.innerHTML = '<div class="paper-header">'
       + '<div class="paper-col-right"><div>' + escHtml(sciState.adminLine || 'إدارة') + '</div><div>' + escHtml(sciState.schoolName || 'اسم المدرسة') + '</div></div>'
       + '<div class="paper-col-center"><div class="paper-exam-title">' + escHtml(sciState.examTitle || 'أسئلة الامتحان') + '</div><div>للعام الدراسي ' + escHtml(yearText) + roundSuffix + '</div></div>'
       + '<div class="paper-col-left"><div class="meta-line">الصف / ' + escHtml(sciState.gradeClass || '........') + '</div><div class="meta-line">المادة / ' + escHtml(sciState.subject || 'العلوم') + '</div>' + sTimeHtml + '</div>'
       + '</div>'
-      + (sciState.noteText ? ('<div class="paper-note-row">' + escHtml(sciState.noteText) + '</div>') : '')
+      + ((sciState.showNote !== false && sciState.noteText) ? ('<div class="paper-note-row">' + escHtml(sciState.noteText) + '</div>') : '')
       + '<div class="paper-questions">' + qsHtml + '</div>'
       + '<div class="paper-footer">'
       + (sciState.wishesText && sciState.wishesText.trim() ? '<div class="paper-wishes">' + escHtml(sciState.wishesText) + '</div>' : '')
@@ -34503,7 +35628,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     /* Header & Footer inputs */
     [
       ['s-inp-admin', 'adminLine'], ['s-inp-school', 'schoolName'], ['s-inp-exam-title', 'examTitle'],
-      ['s-inp-grade', 'gradeClass'], ['s-inp-subject', 'subject'], ['s-inp-time', 'examTime'],
+      ['s-inp-grade', 'gradeClass'], ['s-inp-subject', 'subject'], ['s-inp-time', 'examTime'], ['s-inp-date', 'examDate'],
       ['s-inp-note', 'noteText'], ['s-inp-wishes', 'wishesText'], ['s-inp-teacher-name', 'teacherName']
     ].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
@@ -34512,6 +35637,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         sciState[pair[1]] = el.value;
         saveSciState(); renderSciPaper();
       });
+    /* === [MOD-8.8.6 START] Bind Science Note Toggle === */
+    var _snChk = document.getElementById('s-inp-note-show');
+    if (_snChk) _snChk.addEventListener('change', function () { sciState.showNote = !!_snChk.checked; saveSciState(); renderSciPaper(); });
+    /* === [MOD-8.8.6 END] === */
     });
     document.getElementById('s-sel-round').addEventListener('change', function (e) { sciState.round = e.target.value; saveSciState(); renderSciPaper(); });
     document.getElementById('s-sel-teacher-role').addEventListener('change', function (e) { sciState.teacherRole = e.target.value; saveSciState(); renderSciPaper(); });
@@ -34796,6 +35925,24 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         sciState.questions.forEach(function (q, qi) { q.collapsed = (qi === i) ? !wasCol : true; });
         renderSciQuestionsEditor(); return;
       }
+      /* === [MOD-8.8.7 START] Science Layout & Bracket Position Click Handlers === */
+      if (t.hasAttribute('data-s-lay')) {
+        var lp = t.getAttribute('data-s-lay').split(':');
+        if (sciState.questions[Number(lp[0])]) {
+          sciState.questions[Number(lp[0])].itemsLayout = lp[1];
+          saveSciState(); renderSciQuestionsEditor(); renderSciPaper();
+        }
+        return;
+      }
+      if (t.hasAttribute('data-s-cpos')) {
+        var cp = t.getAttribute('data-s-cpos').split(':');
+        if (sciState.questions[Number(cp[0])]) {
+          sciState.questions[Number(cp[0])].choicesPos = cp[1];
+          saveSciState(); renderSciQuestionsEditor(); renderSciPaper();
+        }
+        return;
+      }
+      /* === [MOD-8.8.7 END] === */
       if (t.hasAttribute('data-s-dup')) {
         var i2 = Number(t.getAttribute('data-s-dup'));
         pushSciUndoImmediate();
@@ -34886,7 +36033,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         pushSciUndoImmediate();
         var q = sciState.questions[idx];
         q.mode = el.value;
-        if (q.mode === 'points' && (!q.items || !q.items.length)) q.items = ['', ''];
+        if ((q.mode === 'points' || q.mode === 'tf' || q.mode === 'brackets') && (!q.items || !q.items.length)) q.items = ['', ''];
+        if (q.mode === 'brackets' && !Array.isArray(q.itemChoices)) q.itemChoices = q.items.map(function () { return ''; });
         if (q.mode === 'branches' && (!q.branches || !q.branches.length)) q.branches = [{ label: 'أ', text: '', grade: 10 }, { label: 'ب', text: '', grade: 10 }];
         if (q.mode === 'compare' && (!q.cmpRows || !q.cmpRows.length)) {
           q.cmpHeadA = q.cmpHeadA || 'الأول'; q.cmpHeadB = q.cmpHeadB || 'الثاني';
@@ -34903,6 +36051,15 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       } else if (el.hasAttribute('data-s-grade')) {
         sciState.questions[Number(el.getAttribute('data-s-grade'))].grade = Number(el.value) || 0;
         updateSciMarksStatus();
+      /* === [MOD-8.8.7 START] Science Bracket Choices Input Handler === */
+      } else if (el.hasAttribute('data-s-ptch')) {
+        var pc = el.getAttribute('data-s-ptch').split(':');
+        var qObj = sciState.questions[Number(pc[0])];
+        if (qObj) {
+          if (!Array.isArray(qObj.itemChoices)) qObj.itemChoices = [];
+          qObj.itemChoices[Number(pc[1])] = el.value;
+        }
+      /* === [MOD-8.8.7 END] === */
       } else if (el.hasAttribute('data-s-pt')) {
         var p = el.getAttribute('data-s-pt').split(':');
         sciState.questions[Number(p[0])].items[Number(p[1])] = el.value;
@@ -35435,7 +36592,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       var map = {
         'inp-admin': st.adminLine, 'inp-school': st.schoolName,
         'inp-exam-title': st.examTitle, 'inp-subject': st.subject,
-        'inp-grade': st.gradeClass, 'inp-time': st.examTime,
+        'inp-grade': st.gradeClass, 'inp-time': st.examTime, 'inp-date': st.examDate || '',
         'inp-round': st.round, 'inp-note': st.noteText,
         'inp-teacher-role': st.teacherRole, 'inp-teacher-name': st.teacherName,
         'inp-wishes': st.wishesText
@@ -35444,6 +36601,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         var el = document.getElementById(cfg.prefix + '-' + k);
         if (el) el.value = map[k] || '';
       });
+      /* === [MOD-8.8.6 START] Sync Chem/Phys Note Toggle === */
+      var _cpnSync = document.getElementById(cfg.prefix + '-inp-note-show');
+      if (_cpnSync) _cpnSync.checked = (st.showNote !== false);
+      /* === [MOD-8.8.6 END] === */
       var fSel = document.getElementById(cfg.prefix + '-sel-paper-font');
       if (fSel) fSel.value = st.paperFont || 'cairo';
       var sSel = document.getElementById(cfg.prefix + '-sel-paper-size');
@@ -35538,6 +36699,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
               return '<div class="sci-item-card">'
                 + '<div class="sci-item-top"><span class="sci-item-badge">' + tag + '</span>'
                 + '<input type="text" class="axis-input" data-' + cfg.prefix + 'item="' + ii + '" data-qi="' + idx + '" value="' + escHtml(it || '') + '" placeholder="اكتب نص الفقرة هنا..."></div>'
+                + (q.type === 'brackets'
+                  ? ('<input type="text" class="axis-input ef-choices-input" data-' + cfg.prefix + 'itemch="' + ii + '" data-qi="' + idx + '" value="' + escHtml((q.itemChoices && q.itemChoices[ii]) || '') + '" placeholder="خيارات الأقواس مفصولة بفاصلة (مثال: مول، غرام، لتر)">')
+                  : '')
                 + '<div class="sci-item-helpers"><div class="sci-item-helpers-left">'
                 + '<button type="button" class="sci-mini-chip-btn" data-' + cfg.prefix + 'insblank="' + ii + '" data-qi="' + idx + '">+ فراغ</button>'
                 + '<button type="button" class="sci-mini-chip-btn" data-' + cfg.prefix + 'insopts="' + ii + '" data-qi="' + idx + '">+ أقواس خيارات</button>'
@@ -35572,6 +36736,19 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             + '<div class="sci-sym-drawer-wrap" data-' + cfg.prefix + 'symwrap="' + idx + '" style="margin-bottom:8px;">'
             + '<button type="button" class="sci-sym-drawer-toggle" data-' + cfg.prefix + 'symtog="' + idx + '"><span>+ ' + escHtml(cfg.symBarLabel) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>'
             + '<div class="sci-sym-bar" data-' + cfg.prefix + 'symbar="' + idx + '">' + symHtml + '</div></div>'
+            /* === [MOD-8.8.7 START] Chem/Phys Layout & Bracket Position Bar === */
+            + ((q.type !== 'compare' && q.type !== 'free')
+              ? ('<div class="ef-layout-bar"><span class="ef-layout-bar-lbl">ترتيب النقاط:</span><div class="ef-seg-group">'
+                + '<button type="button" class="ef-seg-btn' + (q.itemsLayout !== 'horizontal' ? ' is-active' : '') + '" data-' + cfg.prefix + 'qlay="' + idx + ':vertical">عمودي</button>'
+                + '<button type="button" class="ef-seg-btn' + (q.itemsLayout === 'horizontal' ? ' is-active' : '') + '" data-' + cfg.prefix + 'qlay="' + idx + ':horizontal">أفقي</button></div>'
+                + (q.type === 'brackets'
+                  ? ('<span class="ef-layout-bar-lbl" style="margin-inline-start:6px;">موضع الأقواس:</span><div class="ef-seg-group">'
+                    + '<button type="button" class="ef-seg-btn' + (q.choicesPos !== 'below' ? ' is-active' : '') + '" data-' + cfg.prefix + 'qcpos="' + idx + ':inline">بجانب النقطة</button>'
+                    + '<button type="button" class="ef-seg-btn' + (q.choicesPos === 'below' ? ' is-active' : '') + '" data-' + cfg.prefix + 'qcpos="' + idx + ':below">تحت النقطة</button></div>')
+                  : '')
+                + '</div>')
+              : '')
+            /* === [MOD-8.8.7 END] === */
             + itemsEditor
             + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">'
             + addItemBtnHtml
@@ -35590,6 +36767,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           + '<option value="branches"' + (q.type === 'branches' ? ' selected' : '') + '>فروع (أ، ب، ج)</option>'
           + '<option value="bullets"' + (q.type === 'bullets' ? ' selected' : '') + '>نقاط مرقّمة</option>'
           + '<option value="tf"' + (q.type === 'tf' ? ' selected' : '') + '>صح وخطأ</option>'
+          /* === [MOD-8.8.7 START] Chem/Phys Choose-from-Brackets Option === */
+          + '<option value="brackets"' + (q.type === 'brackets' ? ' selected' : '') + '>اختر من بين الأقواس</option>'
+          /* === [MOD-8.8.7 END] === */
           + '<option value="fill"' + (q.type === 'fill' ? ' selected' : '') + '>فراغات</option>'
           + '<option value="compare"' + (q.type === 'compare' ? ' selected' : '') + '>جدول مقارنة</option>'
           + '<option value="free"' + (q.type === 'free' ? ' selected' : '') + '>نص حر / مسألة</option>'
@@ -35599,7 +36779,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           + '<button type="button" class="btn-q-collapse" data-' + cfg.prefix + 'qtoggle="' + idx + '" title="' + (isOpen ? 'طي السؤال' : 'فتح السؤال') + '">'
           + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>'
           + '<span>' + (isOpen ? 'طي' : 'فتح') + '</span></button>'
-          + '<button type="button" class="btn-float btn-icon-sm" data-' + cfg.prefix + 'qdup="' + idx + '" title="تكرار السؤال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'
+          /* === [MOD-8.8.9 START] Duplicate Question Button Removed (Chem/Phys) === */
+          /* === [MOD-8.8.9 END] === */
           + '<button type="button" class="btn-float btn-icon-sm" data-' + cfg.prefix + 'qup="' + idx + '" title="تحريك لأعلى"' + (idx === 0 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>'
           + '<button type="button" class="btn-float btn-icon-sm" data-' + cfg.prefix + 'qdown="' + idx + '" title="تحريك لأسفل"' + (idx === st.questions.length - 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>'
           + '<button type="button" class="btn-float btn-pastel-rose btn-icon-sm" data-' + cfg.prefix + 'qdel="' + idx + '" title="حذف السؤال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>'
@@ -35638,17 +36819,23 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         } else if (q.type === 'free') {
           if (q.freeText) body = '<div class="paper-q-body"><div class="paper-q-free" style="white-space:pre-line;line-height:1.7;">' + fmtSciSub(q.freeText) + '</div></div>';
           if (!figAfter && gradeTag) body += '<div class="paper-q-footer-row"><span></span><span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
+        /* === [MOD-8.8.7 START] Chem/Phys Paper Render (Horiz/Vert + Brackets) === */
         } else if (Array.isArray(q.items) && q.items.length) {
-          body = '<div class="paper-q-body">' + q.items.map(function (it, ii) {
+          var cpHoriz = (q.itemsLayout === 'horizontal');
+          body = '<div class="paper-q-body' + (cpHoriz ? ' ef-horiz-items' : '') + '">' + q.items.map(function (it, ii) {
             var isLast = (ii === q.items.length - 1) && !figAfter;
             var marker = q.type === 'branches' ? (lbls[ii] || String(ii + 1)) + ' /' : (fmtNum(ii + 1) + '.');
             var tail = q.type === 'tf' ? '  (      )' : '';
-            var itemHtml = '<div class="paper-q-item"><span class="paper-q-item-marker">' + marker + '</span><span>' + fmtSciSub(it || '') + tail + '</span></div>';
-            if (isLast && gradeTag) {
+            var cpChFmt = (q.type === 'brackets' && q.itemChoices && q.itemChoices[ii] && window.efFormatBracketChoices)
+              ? window.efFormatBracketChoices(q.itemChoices[ii], false) : '';
+            var cpChSpan = cpChFmt ? '<span class="ef-bracket-choices' + (q.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(cpChFmt) + '</span>' : '';
+            var itemHtml = '<div class="paper-q-item"><span class="paper-q-item-marker">' + marker + '</span><span>' + fmtSciSub(it || '') + tail + cpChSpan + '</span></div>';
+            if (isLast && gradeTag && !cpHoriz) {
               return '<div class="paper-q-footer-row">' + itemHtml + '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
             }
-            return itemHtml;
+            return itemHtml + (isLast && gradeTag && cpHoriz ? '<div class="paper-q-footer-row"><span></span><span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>' : '');
           }).join('') + '</div>';
+        /* === [MOD-8.8.7 END] === */
         } else if (!figAfter && gradeTag) {
           body = '<div class="paper-q-footer-row"><span></span><span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
         }
@@ -35663,13 +36850,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
       var yearText = fmtNum(st.yearStart || 2025) + ' - ' + fmtNum(st.yearEnd || 2026);
       var roundSuffix = st.round ? (' / ' + escHtml(st.round)) : '';
-      var cTimeHtml = (st.examTime && st.examTime.trim()) ? ('<div class="meta-line">الزمن / ' + escHtml(st.examTime) + '</div>') : '';
+      var cTimeHtml = ((st.examTime && st.examTime.trim()) ? ('<div class="meta-line">الزمن / ' + escHtml(st.examTime) + '</div>') : '')
+        /* === [MOD-8.8.5 START] Render Chem/Phys Exam Date Under Time === */
+        + ((st.examDate && st.examDate.trim()) ? ('<div class="meta-line">التاريخ / ' + escHtml(st.examDate) + '</div>') : '');
+        /* === [MOD-8.8.5 END] === */
       paper.innerHTML = '<div class="paper-header">'
         + '<div class="paper-col-right"><div>' + escHtml(st.adminLine || 'إدارة') + '</div><div>' + escHtml(st.schoolName || 'اسم المدرسة') + '</div></div>'
         + '<div class="paper-col-center"><div class="paper-exam-title">' + escHtml(st.examTitle || 'أسئلة الامتحان') + '</div><div>للعام الدراسي ' + escHtml(yearText) + roundSuffix + '</div></div>'
         + '<div class="paper-col-left"><div class="meta-line">الصف / ' + escHtml(st.gradeClass || '........') + '</div><div class="meta-line">المادة / ' + escHtml(st.subject || cfg.defaultSubject) + '</div>' + cTimeHtml + '</div>'
         + '</div>'
-        + (st.noteText ? ('<div class="paper-note-row">' + escHtml(st.noteText) + '</div>') : '')
+        + ((st.showNote !== false && st.noteText) ? ('<div class="paper-note-row">' + escHtml(st.noteText) + '</div>') : '')
         + '<div class="paper-questions">' + qsHtml + '</div>'
         + '<div class="paper-footer">'
         + (st.wishesText && st.wishesText.trim() ? '<div class="paper-wishes">' + escHtml(st.wishesText) + '</div>' : '')
@@ -35815,7 +37005,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       [
         ['inp-admin', 'adminLine'], ['inp-school', 'schoolName'],
         ['inp-exam-title', 'examTitle'], ['inp-subject', 'subject'],
-        ['inp-grade', 'gradeClass'], ['inp-time', 'examTime'],
+        ['inp-grade', 'gradeClass'], ['inp-time', 'examTime'], ['inp-date', 'examDate'],
         ['inp-round', 'round'], ['inp-note', 'noteText'],
         ['inp-teacher-role', 'teacherRole'], ['inp-teacher-name', 'teacherName'],
         ['inp-wishes', 'wishesText']
@@ -35828,6 +37018,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           saveSubjState();
           renderPaper();
         });
+      /* === [MOD-8.8.6 START] Bind Chem/Phys Note Toggle === */
+      var _cpnBind = document.getElementById(cfg.prefix + '-inp-note-show');
+      if (_cpnBind) _cpnBind.addEventListener('change', function () { st.showNote = !!_cpnBind.checked; saveSubjState(); renderPaper(); });
+      /* === [MOD-8.8.6 END] === */
       });
 
       var fSel = document.getElementById(cfg.prefix + '-sel-paper-font');
@@ -35931,6 +37125,26 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             }
             return;
           }
+          /* === [MOD-8.8.7 START] Chem/Phys Layout & Bracket Position Click Handlers === */
+          var layBtn = e.target.closest('[data-' + cfg.prefix + 'qlay]');
+          if (layBtn) {
+            var lp = layBtn.getAttribute('data-' + cfg.prefix + 'qlay').split(':');
+            if (st.questions[Number(lp[0])]) {
+              st.questions[Number(lp[0])].itemsLayout = lp[1];
+              saveSubjState(); renderQuestions(); renderPaper();
+            }
+            return;
+          }
+          var cposBtn = e.target.closest('[data-' + cfg.prefix + 'qcpos]');
+          if (cposBtn) {
+            var cp = cposBtn.getAttribute('data-' + cfg.prefix + 'qcpos').split(':');
+            if (st.questions[Number(cp[0])]) {
+              st.questions[Number(cp[0])].choicesPos = cp[1];
+              saveSubjState(); renderQuestions(); renderPaper();
+            }
+            return;
+          }
+          /* === [MOD-8.8.7 END] === */
           var dupBtn = e.target.closest('[data-' + cfg.prefix + 'qdup]');
           if (dupBtn) {
             e.stopPropagation();
@@ -36042,6 +37256,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           } else if (t.hasAttribute('data-' + cfg.prefix + 'free')) {
             st.questions[Number(t.getAttribute('data-' + cfg.prefix + 'free'))].freeText = t.value;
             scheduleTextUndo(); saveSubjState(); renderPaper();
+          /* === [MOD-8.8.7 START] Chem/Phys Bracket Choices Input Handler === */
+          } else if (t.hasAttribute('data-' + cfg.prefix + 'itemch')) {
+            var qiCh = Number(t.getAttribute('data-qi'));
+            var iiCh = Number(t.getAttribute('data-' + cfg.prefix + 'itemch'));
+            if (st.questions[qiCh]) {
+              if (!Array.isArray(st.questions[qiCh].itemChoices)) st.questions[qiCh].itemChoices = [];
+              st.questions[qiCh].itemChoices[iiCh] = t.value;
+              scheduleTextUndo(); saveSubjState(); renderPaper();
+            }
+          /* === [MOD-8.8.7 END] === */
           } else if (t.hasAttribute('data-' + cfg.prefix + 'item')) {
             var qi = Number(t.getAttribute('data-qi'));
             var ii = Number(t.getAttribute('data-' + cfg.prefix + 'item'));
@@ -36468,10 +37692,51 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return Array.prototype.slice.call(paper.querySelectorAll(':scope > .eng-q-block'));
   }
 
+  /* === [MOD-8.8.3 START] Header Height Resize Handle Support Across All 6 Studios === */
+  function exaGetHdrHKey(studio) {
+    return 'exa_hdr_h_' + studio + '_' + (window.EXA_ACTIVE_STAGE || 'primary');
+  }
+  function exaGetSavedHdrH(studio) {
+    try {
+      var v = Number(localStorage.getItem(exaGetHdrHKey(studio)) || 0);
+      return v >= 46 ? v : null;
+    } catch (_) { return null; }
+  }
+  function exaSetSavedHdrH(studio, val) {
+    try {
+      if (val && val >= 46) localStorage.setItem(exaGetHdrHKey(studio), String(Math.round(val)));
+      else localStorage.removeItem(exaGetHdrHKey(studio));
+    } catch (_) {}
+  }
+  function syncHeaderHandle(paper, studio) {
+    var hdr = paper.querySelector(':scope > .paper-header, :scope > .eng-header-grid');
+    if (!hdr) return;
+    var savedH = exaGetSavedHdrH(studio);
+    if (savedH) {
+      hdr.style.height = savedH + 'px';
+      hdr.classList.add('has-custom-height');
+    } else {
+      hdr.style.height = '';
+      hdr.classList.remove('has-custom-height');
+    }
+    var hnd = hdr.querySelector(':scope > .exa-q-bottom-handle');
+    if (!hnd) {
+      hnd = document.createElement('div');
+      hnd.className = 'exa-q-bottom-handle';
+      hnd.innerHTML = '<span class="exa-q-handle-bar" title="اسحب لتضييق أو توسيع ارتفاع الترويسة"></span>'
+        + '<button type="button" class="exa-q-handle-reset" data-q-hreset="1" title="إرجاع ارتفاع الترويسة التلقائي">↺</button>';
+      hdr.appendChild(hnd);
+    }
+    hnd.setAttribute('data-q-studio', studio);
+    hnd.setAttribute('data-q-idx', 'header');
+  }
+  /* === [MOD-8.8.3 END] === */
+
   function syncQuestionHandles(paper) {
     if (!paper) return;
     var studio = PAPER_STUDIO_MAP[paper.id];
     if (!studio) return;
+    syncHeaderHandle(paper, studio);
     var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[studio];
     var blocks = getQuestionBlocks(paper);
     blocks.forEach(function (blk, idx) {
@@ -36515,7 +37780,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     var hEl = rst.closest('.exa-q-bottom-handle');
     if (!hEl) return;
     var studio = hEl.getAttribute('data-q-studio');
-    var qi = Number(hEl.getAttribute('data-q-idx'));
+    var rawIdx = hEl.getAttribute('data-q-idx');
+    if (rawIdx === 'header') {
+      exaSetSavedHdrH(studio, null);
+      if (hEl.parentElement) {
+        hEl.parentElement.style.height = '';
+        hEl.parentElement.classList.remove('has-custom-height');
+      }
+      return;
+    }
+    var qi = Number(rawIdx);
     var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[studio];
     if (qAd && typeof qAd.setH === 'function') qAd.setH(qi, null);
   });
@@ -36526,7 +37800,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     e.preventDefault();
     e.stopPropagation();
     var studio = hEl.getAttribute('data-q-studio');
-    var qi = Number(hEl.getAttribute('data-q-idx'));
+    var rawIdx = hEl.getAttribute('data-q-idx');
+    if (rawIdx === 'header') {
+      exaSetSavedHdrH(studio, null);
+      if (hEl.parentElement) {
+        hEl.parentElement.style.height = '';
+        hEl.parentElement.classList.remove('has-custom-height');
+      }
+      return;
+    }
+    var qi = Number(rawIdx);
     var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[studio];
     if (qAd && typeof qAd.setH === 'function') qAd.setH(qi, null);
   });
@@ -36542,8 +37825,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (dragState || document.body.classList.contains('ef-fig-dragging')) return;
     if (!e.target.closest('.exa-q-handle-bar')) return;
     var studio = hEl.getAttribute('data-q-studio');
-    var qi = Number(hEl.getAttribute('data-q-idx'));
-    var qAd = window._exaQHeightAdapters && window._exaQHeightAdapters[studio];
+    var rawIdx = hEl.getAttribute('data-q-idx');
+    var isHdr = (rawIdx === 'header');
+    var qi = isHdr ? -1 : Number(rawIdx);
+    var qAd = isHdr ? {
+      setH: function (_i, h) { exaSetSavedHdrH(studio, h); }
+    } : (window._exaQHeightAdapters && window._exaQHeightAdapters[studio]);
     if (!qAd) return;
 
     e.preventDefault();
@@ -37528,10 +38815,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     var banTitle = document.getElementById('stage-hub-banner-title');
     var banSub = document.getElementById('stage-hub-banner-sub');
     var banBadge = document.getElementById('stage-hub-banner-badge');
-    if (hdrTitle) hdrTitle.textContent = meta.name;
+    /* === [MOD-8.8.11 START] Keep Topbar Brand Clean & Show Only Stage Name in Slim Banner === */
+    if (hdrTitle) hdrTitle.textContent = 'ExaForm';
     if (banTitle) banTitle.textContent = meta.name;
-    if (banSub) banSub.textContent = meta.sub;
-    if (banBadge) banBadge.textContent = meta.badge;
+    if (banSub) banSub.textContent = '';
+    if (banBadge) banBadge.textContent = '';
+    /* === [MOD-8.8.11 END] === */
 
     ['basic', 'math', 'english', 'science', 'chemistry', 'physics'].forEach(function (sk) {
       var tile = document.getElementById('tile-open-' + sk);
@@ -37781,12 +39070,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 <script>
 /*
  * =========================================================================
- * MODIFICATION REGISTRY — ExaForm v8.7 (MOD-8.7.1 to MOD-8.7.5):
+ * MODIFICATION REGISTRY — ExaForm v8.8 (MOD-8.7.1 to MOD-8.7.5):
  * - MOD-8.7.1: Unified modal z-index hierarchy (#qeq-modal-backdrop 2740, #vmb-modal-backdrop 2800, #confirm-modal-backdrop 2900 above #mq-studio-backdrop 2550) plus dynamic MutationObserver foreground stacking so no modal ever opens behind another window.
  * - MOD-8.7.2: Cross-platform modal layout integrity across Desktop, Android & iPhone (fixed clipping, overlap, flex-wrap, constrained top-zone & smooth scroll in Quick Equation Editor, Visual Math Builder, and all modals).
  * - MOD-8.7.3: Crisp white paper background (#ffffff) with dark ink & SVG strokes for all ready-made equation templates and live equation previews in Dark Mode.
  * - MOD-8.7.4: Defaulted all questions to collapsed state across all 6 studios (Basic, Math, English, Science, Chemistry, Physics) and all stages on open, stage switch, or sample load.
- * - MOD-8.7.5: Strict decimal version bump to v8.7 across UI badges, support modal, EF_APP_VERSION, Android package.json (8.7.0), and iOS Service Worker (exaform-ios-v8-7).
+ * - MOD-8.7.5: Strict decimal version bump to v8.8 across UI badges, support modal, EF_APP_VERSION, Android package.json (8.8.0), and iOS Service Worker (exaform-ios-v8-7).
  *
  * MODIFICATION REGISTRY — ExaForm v8.6 (MOD-8.6.1 to MOD-8.6.4):
  * - MOD-8.6.1: Safe-area top/bottom/side protection & 100% max-height clamping across all modals, dialogs, and mobile floating sheets so no window rises behind iPhone Dynamic Island/status bar.
@@ -38018,10 +39307,23 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     } catch (_) {}
   }
 
+  /* === [MOD-8.8.11 START] Confirm Before Logout === */
+  function confirmSignOutAndSwitch() {
+    if (typeof window.openConfirmModal === 'function') {
+      window.openConfirmModal(
+        'تأكيد تسجيل الخروج',
+        'هل أنت متأكد من رغبتك في تسجيل الخروج من الحساب الحالي؟',
+        function () { signOutAndSwitchAccount(); }
+      );
+    } else if (window.confirm('هل أنت متأكد من رغبتك في تسجيل الخروج من الحساب الحالي؟')) {
+      signOutAndSwitchAccount();
+    }
+  }
   const btnSwitchAccount = document.getElementById('btnSwitchAccount');
   const btnSubSwitchAcct = document.getElementById('btnSubSwitchAcct');
-  if (btnSwitchAccount) btnSwitchAccount.addEventListener('click', signOutAndSwitchAccount);
-  if (btnSubSwitchAcct) btnSubSwitchAcct.addEventListener('click', signOutAndSwitchAccount);
+  if (btnSwitchAccount) btnSwitchAccount.addEventListener('click', confirmSignOutAndSwitch);
+  if (btnSubSwitchAcct) btnSubSwitchAcct.addEventListener('click', confirmSignOutAndSwitch);
+  /* === [MOD-8.8.11 END] === */
 
   if (btnSubRenewWa) {
     btnSubRenewWa.addEventListener('click', () => {
@@ -39148,6 +40450,198 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
 </script>
 <!-- === [MOD-8.2.1 & MOD-8.2.2 END] === -->
+
+
+<!-- === [MOD-8.8.5 START] App-Styled Manual Date Picker Modal === -->
+<div class="modal-backdrop" id="efDatePickerBackdrop" aria-hidden="true">
+  <div class="modal-card" style="max-width:440px;">
+    <div class="modal-header">
+      <div class="modal-title">اختيار تاريخ الامتحان</div>
+      <button type="button" class="btn-float btn-icon-sm" id="efDpCloseBtn" title="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="ef-dp-preview-bar" id="efDpPreview" dir="ltr">2026 / 01 / 01</div>
+      <div class="ef-dp-grid">
+        <div class="ef-dp-col">
+          <div class="ef-dp-col-label">اليوم</div>
+          <div class="ef-dp-list" id="efDpDays"></div>
+        </div>
+        <div class="ef-dp-col">
+          <div class="ef-dp-col-label">الشهر</div>
+          <div class="ef-dp-list" id="efDpMonths"></div>
+        </div>
+        <div class="ef-dp-col">
+          <div class="ef-dp-col-label">السنة</div>
+          <div class="ef-dp-list" id="efDpYears"></div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-float btn-sm" id="efDpTodayBtn">تاريخ اليوم</button>
+        <button type="button" class="btn-float btn-sm btn-pastel-rose" id="efDpClearBtn">مسح التاريخ</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-float btn-sm" id="efDpCancelBtn">إلغاء</button>
+        <button type="button" class="btn-float btn-primary btn-sm" id="efDpApplyBtn">اعتماد التاريخ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- === [MOD-8.8.5 END] === -->
+
+
+<script>
+/* === [MOD-8.8.5 & MOD-8.8.7 START] Manual Date Picker Controller & Choose-from-Brackets Formatter === */
+(function () {
+  var dpTargetId = null;
+  var dpIsEnglish = false;
+  var dpYear = new Date().getFullYear();
+  var dpMonth = new Date().getMonth() + 1;
+  var dpDay = new Date().getDate();
+
+  var AR_MONTHS = [
+    '1 - كانون الثاني', '2 - شباط', '3 - آذار', '4 - نيسان',
+    '5 - أيار', '6 - حزيران', '7 - تموز', '8 - آب',
+    '9 - أيلول', '10 - تشرين الأول', '11 - تشرين الثاني', '12 - كانون الأول'
+  ];
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+  function normDigits(s) {
+    return String(s || '').replace(/[٠-٩]/g, function (d) { return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)); });
+  }
+
+  function updateDpPreview() {
+    var maxD = daysInMonth(dpYear, dpMonth);
+    if (dpDay > maxD) dpDay = maxD;
+    var pv = document.getElementById('efDpPreview');
+    if (pv) pv.textContent = dpYear + ' / ' + pad2(dpMonth) + ' / ' + pad2(dpDay);
+  }
+
+  function renderDpLists() {
+    var dBox = document.getElementById('efDpDays');
+    var mBox = document.getElementById('efDpMonths');
+    var yBox = document.getElementById('efDpYears');
+    if (!dBox || !mBox || !yBox) return;
+    var maxD = daysInMonth(dpYear, dpMonth);
+    if (dpDay > maxD) dpDay = maxD;
+
+    var dHtml = '';
+    for (var d = 1; d <= maxD; d++) {
+      dHtml += '<button type="button" class="ef-dp-item' + (d === dpDay ? ' is-selected' : '') + '" data-dp-d="' + d + '">' + pad2(d) + '</button>';
+    }
+    dBox.innerHTML = dHtml;
+
+    var mHtml = '';
+    for (var m = 1; m <= 12; m++) {
+      mHtml += '<button type="button" class="ef-dp-item' + (m === dpMonth ? ' is-selected' : '') + '" data-dp-m="' + m + '">' + AR_MONTHS[m - 1] + '</button>';
+    }
+    mBox.innerHTML = mHtml;
+
+    var yHtml = '';
+    for (var y = 2020; y <= 2035; y++) {
+      yHtml += '<button type="button" class="ef-dp-item' + (y === dpYear ? ' is-selected' : '') + '" data-dp-y="' + y + '">' + y + '</button>';
+    }
+    yBox.innerHTML = yHtml;
+    updateDpPreview();
+
+    [dBox, mBox, yBox].forEach(function (box) {
+      var sel = box.querySelector('.is-selected');
+      if (sel && sel.scrollIntoView) {
+        try { sel.scrollIntoView({ block: 'center', behavior: 'instant' }); } catch (e) {}
+      }
+    });
+  }
+
+  function closeDp() {
+    var bd = document.getElementById('efDatePickerBackdrop');
+    if (bd) {
+      bd.classList.remove('open');
+      bd.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function applyDpValue(val) {
+    if (dpTargetId) {
+      var inp = document.getElementById(dpTargetId);
+      if (inp) {
+        inp.value = val;
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        inp.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+    closeDp();
+  }
+
+  window.efOpenDatePicker = function (targetInputId, isEnglish) {
+    dpTargetId = targetInputId;
+    dpIsEnglish = !!isEnglish;
+    var inp = document.getElementById(targetInputId);
+    var cur = normDigits(inp ? inp.value : '');
+    var parts = cur.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    var now = new Date();
+    if (parts) {
+      dpYear = Math.min(2035, Math.max(2020, parseInt(parts[1], 10)));
+      dpMonth = Math.min(12, Math.max(1, parseInt(parts[2], 10)));
+      dpDay = Math.min(daysInMonth(dpYear, dpMonth), Math.max(1, parseInt(parts[3], 10)));
+    } else {
+      dpYear = Math.min(2035, Math.max(2020, now.getFullYear()));
+      dpMonth = now.getMonth() + 1;
+      dpDay = now.getDate();
+    }
+    renderDpLists();
+    var bd = document.getElementById('efDatePickerBackdrop');
+    if (bd) {
+      bd.classList.add('open');
+      bd.setAttribute('aria-hidden', 'false');
+    }
+  };
+
+  window.efFormatBracketChoices = function (raw, isEnglish) {
+    var s = String(raw || '').trim();
+    if (!s) return '';
+    var parts = s.split(/[،,|\/]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!parts.length) return '';
+    var sep = isEnglish ? ' , ' : ' ، ';
+    return '( ' + parts.join(sep) + ' )';
+  };
+
+  document.addEventListener('click', function (e) {
+    var dBtn = e.target.closest('[data-dp-d]');
+    if (dBtn) { dpDay = parseInt(dBtn.getAttribute('data-dp-d'), 10); renderDpLists(); return; }
+    var mBtn = e.target.closest('[data-dp-m]');
+    if (mBtn) { dpMonth = parseInt(mBtn.getAttribute('data-dp-m'), 10); renderDpLists(); return; }
+    var yBtn = e.target.closest('[data-dp-y]');
+    if (yBtn) { dpYear = parseInt(yBtn.getAttribute('data-dp-y'), 10); renderDpLists(); return; }
+
+    var trig = e.target.closest('[data-ef-dp-open]');
+    if (trig) {
+      window.efOpenDatePicker(trig.getAttribute('data-ef-dp-open'), trig.getAttribute('data-ef-dp-en') === '1');
+      return;
+    }
+
+    if (e.target.closest('#efDpCloseBtn') || e.target.closest('#efDpCancelBtn')) { closeDp(); return; }
+    if (e.target.id === 'efDatePickerBackdrop') { closeDp(); return; }
+    if (e.target.closest('#efDpTodayBtn')) {
+      var now = new Date();
+      dpYear = Math.min(2035, Math.max(2020, now.getFullYear()));
+      dpMonth = now.getMonth() + 1;
+      dpDay = now.getDate();
+      renderDpLists();
+      return;
+    }
+    if (e.target.closest('#efDpClearBtn')) { applyDpValue(''); return; }
+    if (e.target.closest('#efDpApplyBtn')) {
+      applyDpValue(dpYear + ' / ' + pad2(dpMonth) + ' / ' + pad2(dpDay));
+      return;
+    }
+  });
+})();
+/* === [MOD-8.8.5 & MOD-8.8.7 END] === */
+</script>
 
 </body>
 </html>
