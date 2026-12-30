@@ -13072,6 +13072,387 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
   display: block !important;
 }
 /* === [MOD-9.2.7 END] === */
+
+/* === [MOD-9.3.1 - MOD-9.3.9 START] ExaForm v9.3 Complete Suite & Settings Styles === */
+.ef93-tools-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-soft, rgba(15,23,42,0.12));
+}
+.ef93-tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.14));
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.ef93-tool-chip:active { transform: scale(0.97); }
+.ef93-tool-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+.ef93-tool-chip.is-accent {
+  background: rgba(220, 38, 38, 0.09);
+  border-color: rgba(220, 38, 38, 0.30);
+  color: #b91c1c;
+}
+html[data-theme="dark"] .ef93-tool-chip {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.14);
+  color: #f1f5f9;
+}
+html[data-theme="dark"] .ef93-tool-chip.is-accent {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.38);
+  color: #fca5a5;
+}
+
+/* Modal shell for v9.3 features */
+.ef93-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+.ef93-modal-overlay.is-open { display: flex; }
+.ef93-modal-box {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.14));
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  direction: rtl;
+}
+.ef93-modal-box.is-wide { max-width: 780px; }
+.ef93-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-soft, rgba(15,23,42,0.10));
+  background: var(--surface-subtle, #f8fafc);
+}
+.ef93-modal-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-primary, #0f172a);
+}
+.ef93-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.14));
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+.ef93-modal-body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ef93-modal-foot {
+  padding: 11px 16px;
+  border-top: 1px solid var(--border-soft, rgba(15,23,42,0.10));
+  background: var(--surface-subtle, #f8fafc);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.ef93-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.15));
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ef93-btn.is-primary {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff !important;
+}
+.ef93-btn.is-success {
+  background: #059669;
+  border-color: #059669;
+  color: #ffffff !important;
+}
+.ef93-btn.is-danger {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.30);
+  color: #b91c1c;
+}
+html[data-theme="dark"] .ef93-btn.is-danger { color: #fca5a5; }
+.ef93-input, .ef93-select, .ef93-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.16));
+  background: var(--surface-subtle, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+.ef93-textarea { min-height: 68px; resize: vertical; }
+.ef93-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 480px) { .ef93-grid-2 { grid-template-columns: 1fr; } }
+.ef93-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary, #475569); margin-bottom: 4px; }
+.ef93-item-card {
+  border: 1px solid var(--border-soft, rgba(15,23,42,0.12));
+  border-radius: 13px;
+  padding: 11px 12px;
+  background: var(--surface-subtle, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ef93-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ef93-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: #93c5fd; }
+
+/* Settings v9.3 rich cards */
+.ef93-set-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+.ef93-set-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.12));
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 4px 14px rgba(15,23,42,0.04);
+}
+.ef93-set-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-soft, rgba(15,23,42,0.08));
+  padding-bottom: 8px;
+}
+.ef93-set-title { font-size: 13.5px; font-weight: 800; color: var(--text-primary, #0f172a); }
+.ef93-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ef93-seg.is-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ef93-seg-btn {
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.14));
+  background: var(--surface-subtle, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ef93-seg-btn.is-active {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff !important;
+}
+.ef93-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ef93-toggle-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #dc2626;
+  cursor: pointer;
+}
+
+/* Signature pad & paper signature overlay */
+.ef93-sig-canvas {
+  width: 100%;
+  height: 170px;
+  border: 1.5px dashed var(--border-strong, rgba(15,23,42,0.28));
+  border-radius: 14px;
+  background: #ffffff;
+  touch-action: none;
+  cursor: crosshair;
+  display: block;
+}
+.ef93-paper-sig-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2px auto 0;
+  pointer-events: none;
+}
+.ef93-paper-sig-img {
+  max-height: 52px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Paper Group Badge (Model A / B) */
+.ef93-paper-group-badge {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  padding: 2px 10px;
+  border: 1.5px solid #111827;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: #111827;
+  background: #ffffff;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Universal attached image inside exam question */
+.ef93-q-img-wrap {
+  margin: 6px 0 4px;
+  display: flex;
+  width: 100%;
+}
+.ef93-q-img-wrap.align-right { justify-content: flex-start; }
+.ef93-q-img-wrap.align-center { justify-content: center; }
+.ef93-q-img-wrap.align-left { justify-content: flex-end; }
+.ef93-q-img-wrap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+}
+
+/* Arabic Poetry & Quranic Verse authentic paper styling */
+.ef93-poetry-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 6px auto;
+  width: 92%;
+  direction: rtl;
+}
+.ef93-poetry-line {
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  align-items: baseline;
+  gap: 4px;
+  font-weight: 700;
+}
+.ef93-poetry-sadr { text-align: right; }
+.ef93-poetry-sep { text-align: center; color: #334155; font-size: 0.85em; }
+.ef93-poetry-ajuz { text-align: left; }
+.ef93-quran-verse {
+  font-family: 'Amiri', 'Traditional Arabic', 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 1.08em;
+  line-height: 1.85;
+}
+
+/* Tashkeel keyboard strip */
+.ef93-tashkeel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ef93-tashkeel-key {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.16));
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Print preview container inside Answer Key / Examiner Sheet */
+.ef93-a4-preview {
+  background: #ffffff;
+  color: #111827;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 16px 18px;
+  direction: rtl;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ef93-a4-preview table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.ef93-a4-preview th, .ef93-a4-preview td {
+  border: 1px solid #111827;
+  padding: 5px 8px;
+  text-align: right;
+  vertical-align: top;
+}
+.ef93-a4-preview th {
+  background: #f1f5f9;
+  font-weight: 800;
+  text-align: center;
+}
+/* === [MOD-9.3.1 - MOD-9.3.9 END] === */
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
   <!-- === [MOD-7.8.1 START] Edge-to-Edge iOS Standalone Status Bar & Dynamic Theme Color === -->
@@ -13115,7 +13496,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
       <!-- === [MOD-7.9.8 END] === -->
     </div>
     <div class="sp-wm-mask"><div class="sp-wm">EXAFORM</div></div>
-    <div class="sp-sub-mask"><div class="sp-sub">منشئ الأسئلة الامتحانية</div></div>
+    <!-- === [MOD-9.3.0] Removed splash subtitle text under logo === --><div class="sp-sub-mask" style="display:none !important;"><div class="sp-sub"></div></div>
   </div>
   <!-- === [MOD-7.8.3 START] Animated VELOQ Developer Logo (Bottom Center) === -->
   <div class="ef-dev-splash-wrap" aria-label="VELOQ Developer">
@@ -13171,7 +13552,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.2)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.3)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -13210,11 +13591,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -13328,11 +13709,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -13475,11 +13856,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -13539,7 +13920,165 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             </div>
           </div>
 
-          <!-- === [MOD-9.0.8 START] Removed 3 Bottom Settings Meta Chips === -->
+          <!-- === [MOD-9.3.9 START] Complete 9-Item Live Settings Suite === -->
+          <div class="ef93-set-grid" id="ef93SettingsRoot">
+            <!-- 1. Subscription Details + Quick WhatsApp Renewal -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">حالة الاشتراك والتجديد</span>
+                <span class="ef93-badge" id="ef93SubStatusBadge">نشط</span>
+              </div>
+              <div class="ef93-item-row" style="font-size:12.5px;color:var(--text-secondary);">
+                <span>تاريخ الانتهاء: <strong id="ef93SubExpiryDate" style="color:var(--text-primary);">—</strong></span>
+                <span>المتبقي: <strong id="ef93SubDaysLeft" style="color:var(--text-primary);">—</strong></span>
+              </div>
+              <a class="ef93-btn is-success" id="ef93BtnRenewWa" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">تجديد الاشتراك عبر واتساب</a>
+            </div>
+
+            <!-- 2. Default School & Teacher Profile -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">البيانات الافتراضية للمعلم والمدرسة</span>
+              </div>
+              <div class="ef93-grid-2">
+                <div>
+                  <label class="ef93-label" for="ef93DefAdmin">الإدارة / المديرية</label>
+                  <input type="text" class="ef93-input" id="ef93DefAdmin" placeholder="إدارة مدرسة ..." />
+                </div>
+                <div>
+                  <label class="ef93-label" for="ef93DefSchool">اسم المدرسة</label>
+                  <input type="text" class="ef93-input" id="ef93DefSchool" placeholder="اسم المدرسة" />
+                </div>
+                <div>
+                  <label class="ef93-label" for="ef93DefRole">الصفة</label>
+                  <select class="ef93-select" id="ef93DefRole">
+                    <option value="معلم المادة">معلم المادة</option>
+                    <option value="معلمة المادة">معلمة المادة</option>
+                    <option value="مدرس المادة">مدرس المادة</option>
+                    <option value="مدرسة المادة">مدرسة المادة</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="ef93-label" for="ef93DefTeacher">اسم المعلم / المدرس</label>
+                  <input type="text" class="ef93-input" id="ef93DefTeacher" placeholder="الاسم الكامل" />
+                </div>
+              </div>
+              <button type="button" class="ef93-btn is-primary" id="ef93BtnApplyDefaultsNow">حفظ وتطبيق على جميع النماذج</button>
+            </div>
+
+            <!-- 3. Default Paper Font & Size -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">نوع الخط وحجمه الافتراضي</span>
+              </div>
+              <div class="ef93-grid-2">
+                <div>
+                  <label class="ef93-label" for="ef93DefFont">خط ورقة الأسئلة</label>
+                  <select class="ef93-select" id="ef93DefFont">
+                    <option value="traditional">الخط العربي الأساسي</option>
+                    <option value="simplified">الخط العربي المبسط</option>
+                    <option value="arial">Arial / Tahoma</option>
+                    <option value="cairo">Cairo</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="ef93-label" for="ef93DefFontSize">حجم الخط (نقطة): <span id="ef93DefFontSizeVal">13</span></label>
+                  <input type="range" id="ef93DefFontSize" min="11" max="18" step="1" value="13" style="width:100%;accent-color:#dc2626;" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Default Digit Style -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">نمط الأرقام الافتراضي</span>
+              </div>
+              <div class="ef93-seg is-2" id="ef93DefDigitsSeg">
+                <button type="button" class="ef93-seg-btn is-active" data-digits="indian">الأرقام الهندية (١٢٣)</button>
+                <button type="button" class="ef93-seg-btn" data-digits="arabic">الأرقام العربية (123)</button>
+              </div>
+            </div>
+
+            <!-- 5. Default Footer Wishes Phrase -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">العبارة الافتراضية لذيل الورقة</span>
+              </div>
+              <input type="text" class="ef93-input" id="ef93DefWishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية" />
+            </div>
+
+            <!-- 6. Electronic Signature -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">التوقيع الإلكتروني في ذيل الورقة</span>
+              </div>
+              <div class="ef93-toggle-row">
+                <label for="ef93SigEnabled" style="font-size:12.5px;font-weight:700;">إظهار التوقيع تلقائياً في الورقة</label>
+                <input type="checkbox" id="ef93SigEnabled" />
+              </div>
+              <div id="ef93SigPreviewBox" style="display:none;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px;">
+                <img id="ef93SigPreviewImg" alt="التوقيع" style="max-height:52px;width:auto;" />
+              </div>
+              <div class="ef93-item-row">
+                <button type="button" class="ef93-btn is-primary" id="ef93BtnOpenSigFromSettings">رسم أو رفع توقيع</button>
+                <button type="button" class="ef93-btn is-danger" id="ef93BtnClearSigFromSettings">حذف التوقيع</button>
+              </div>
+            </div>
+
+            <!-- 7. Turn-Over Footer Settings -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">إعدادات عبارة «اقلب الورقة»</span>
+              </div>
+              <div class="ef93-toggle-row">
+                <label for="ef93TurnEnabled" style="font-size:12.5px;font-weight:700;">إظهار العبارة عند تعدد الصفحات</label>
+                <input type="checkbox" id="ef93TurnEnabled" checked />
+              </div>
+              <div class="ef93-grid-2">
+                <div>
+                  <label class="ef93-label" for="ef93TurnTextAr">النص بالعربية</label>
+                  <input type="text" class="ef93-input" id="ef93TurnTextAr" value="اقلب الورقة" />
+                </div>
+                <div>
+                  <label class="ef93-label" for="ef93TurnTextEn">النص بالإنجليزية</label>
+                  <input type="text" class="ef93-input" id="ef93TurnTextEn" dir="ltr" value="Turn over" />
+                </div>
+              </div>
+              <div>
+                <label class="ef93-label" for="ef93TurnSize">حجم الخط: <span id="ef93TurnSizeVal">12</span> px</label>
+                <input type="range" id="ef93TurnSize" min="10" max="16" step="1" value="12" style="width:100%;accent-color:#dc2626;" />
+              </div>
+            </div>
+
+            <!-- 8. Default Theme -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">المظهر الافتراضي</span>
+              </div>
+              <div class="ef93-seg" id="ef93DefThemeSeg">
+                <button type="button" class="ef93-seg-btn is-active" data-theme-mode="light">فاتح</button>
+                <button type="button" class="ef93-seg-btn" data-theme-mode="dark">داكن</button>
+                <button type="button" class="ef93-seg-btn" data-theme-mode="auto">تلقائي (النظام)</button>
+              </div>
+            </div>
+
+            <!-- 9. Archive, Full Backup & Clear Cache -->
+            <div class="ef93-set-card">
+              <div class="ef93-set-head">
+                <span class="ef93-set-title">الأرشيف والنسخ الاحتياطي والذاكرة</span>
+              </div>
+              <div class="ef93-grid-2">
+                <button type="button" class="ef93-btn" id="ef93BtnOpenArchiveSettings">أرشيف الامتحانات السابقة</button>
+                <button type="button" class="ef93-btn" id="ef93BtnOpenBankSettings">بنك الأسئلة الشخصي</button>
+                <button type="button" class="ef93-btn is-primary" id="ef93BtnExportBackup">تصدير نسخة احتياطية شاملة</button>
+                <button type="button" class="ef93-btn" id="ef93BtnImportBackup">استيراد نسخة احتياطية</button>
+              </div>
+              <input type="file" id="ef93InpImportBackup" accept=".json" style="display:none;" />
+              <button type="button" class="ef93-btn is-danger" id="ef93BtnClearAllDrafts">مسح الذاكرة المؤقتة وتصفير المسودات</button>
+            </div>
+          </div>
+          <!-- === [MOD-9.3.9 END] === -->
+                    <!-- === [MOD-9.0.8 START] Removed 3 Bottom Settings Meta Chips === -->
           <!-- === [MOD-9.0.8 END] === -->
         </div>
       </div>
@@ -13569,11 +14108,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -14070,11 +14609,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -14549,11 +15088,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -15001,11 +15540,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -15317,11 +15856,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -15620,11 +16159,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.2</span>
+                <span class="brand-sub">ExaForm &bull; v9.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
               </div>
             </div>
           </div>
@@ -16119,6 +16658,16 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
           <span class="row-main">حفظ أو مشاركة كصورة PNG</span>
           <span class="row-sub">صورة جاهزة للإرسال والطباعة</span>
         </button>
+        <!-- === [MOD-9.3.10 START] Answer Key & Examiner Score Sheet Actions in Print/Share Modal === -->
+        <button type="button" class="picker-row-btn" id="ef93BtnShareAnswerKey">
+          <span class="row-main">نموذج الإجابة للمصحح</span>
+          <span class="row-sub">رقم السؤال والإجابة النموذجية والدرجة مباشرة بدون نص السؤال</span>
+        </button>
+        <button type="button" class="picker-row-btn" id="ef93BtnShareExaminerSheet">
+          <span class="row-main">ورقة الفاحص (سجل الدرجات)</span>
+          <span class="row-sub">جدول رصد درجات الطلاب مطابق لأسئلة الورقة الحالية</span>
+        </button>
+        <!-- === [MOD-9.3.10 END] === -->
         <button type="button" class="picker-row-btn" id="btn-action-browser-print">
           <span class="row-main">طباعة مباشرة</span>
           <span class="row-sub">طباعة الورقة مباشرة</span>
@@ -39054,7 +39603,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v9.2',
+      appVersion: 'v9.3',
       fields: [
         {
           id: 'whatsapp',
@@ -39762,7 +40311,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.2' /* === [MOD-9.2.9 END] === */;
+  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.3' /* === [MOD-9.2.9 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -41350,5 +41899,1680 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 /* === [MOD-8.8.5 & MOD-8.8.7 END] === */
 </script>
 
+
+<!-- === [MOD-9.3.1 - MOD-9.3.9 START] ExaForm v9.3 Modals & Universal Controller === -->
+<!-- Modal 1: Answer Key Generator (رقم السؤال والإجابة مباشرة بدون تفاصيل السؤال) -->
+<div class="ef93-modal-overlay" id="ef93AnswerKeyModal" role="dialog" aria-modal="true" aria-label="نموذج الإجابة للمصحح">
+  <div class="ef93-modal-box is-wide">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">نموذج الإجابة للمصحح</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93AnswerKeyModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div class="ef93-seg is-2" id="ef93AkModeSeg">
+        <button type="button" class="ef93-seg-btn is-active" data-ak-tab="edit">كتابة الإجابات</button>
+        <button type="button" class="ef93-seg-btn" data-ak-tab="preview">معاينة ورقة الإجابة</button>
+      </div>
+      <div id="ef93AkEditPane" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div id="ef93AkPreviewPane" style="display:none;">
+        <div class="ef93-a4-preview" id="ef93AkPaperHtml"></div>
+      </div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef93AnswerKeyModal">إغلاق</button>
+      <button type="button" class="ef93-btn is-primary" id="ef93BtnPrintAnswerKey">طباعة / حفظ PDF لنموذج الإجابة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Personal Question Bank -->
+<div class="ef93-modal-overlay" id="ef93BankModal" role="dialog" aria-modal="true" aria-label="بنك الأسئلة الشخصي">
+  <div class="ef93-modal-box is-wide">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">بنك الأسئلة الشخصي</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93BankModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div class="ef93-grid-2">
+        <input type="text" class="ef93-input" id="ef93BankSearch" placeholder="ابحث في الأسئلة المحفوظة..." />
+        <select class="ef93-select" id="ef93BankFilterStudio">
+          <option value="all">جميع المواد</option>
+          <option value="basic">المواد العربية</option>
+          <option value="math">الرياضيات</option>
+          <option value="english">اللغة الإنكليزية</option>
+          <option value="science">العلوم</option>
+          <option value="chemistry">الكيمياء</option>
+          <option value="physics">الفيزياء</option>
+        </select>
+      </div>
+      <div class="ef93-item-card">
+        <div class="ef93-item-row">
+          <strong style="font-size:12.5px;">حفظ أسئلة الامتحان الحالي أو إضافة سؤال للبنك</strong>
+          <button type="button" class="ef93-btn is-primary" id="ef93BtnSaveCurrentToBank" style="min-height:32px;padding:4px 10px;font-size:11.5px;">حفظ أسئلة الورقة الحالية</button>
+        </div>
+        <div class="ef93-grid-2">
+          <input type="text" class="ef93-input" id="ef93BankNewTitle" placeholder="نص السؤال الجديد..." />
+          <div style="display:flex;gap:6px;">
+            <input type="number" class="ef93-input" id="ef93BankNewMarks" value="20" min="1" max="100" style="max-width:90px;" />
+            <button type="button" class="ef93-btn is-success" id="ef93BtnAddManualBank" style="flex:1;">إضافة للبنك</button>
+          </div>
+        </div>
+      </div>
+      <div id="ef93BankList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef93BankModal">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 3: Exam Archive -->
+<div class="ef93-modal-overlay" id="ef93ArchiveModal" role="dialog" aria-modal="true" aria-label="أرشيف الامتحانات السابقة">
+  <div class="ef93-modal-box is-wide">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">أرشيف الامتحانات السابقة</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93ArchiveModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div class="ef93-item-row">
+        <input type="text" class="ef93-input" id="ef93ArchiveSearch" placeholder="ابحث بالعنوان أو المادة..." style="flex:1;" />
+        <button type="button" class="ef93-btn is-primary" id="ef93BtnArchiveNow">حفظ الامتحان الحالي في الأرشيف</button>
+      </div>
+      <div id="ef93ArchiveList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef93ArchiveModal">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 4: Optional Shuffle & Model A/B -->
+<div class="ef93-modal-overlay" id="ef93ShuffleModal" role="dialog" aria-modal="true" aria-label="نسخة A ونسخة B">
+  <div class="ef93-modal-box">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">نسخة A / B وخلط الأسئلة (اختياري)</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93ShuffleModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div>
+        <label class="ef93-label">شارة المجموعة في أعلى الورقة</label>
+        <div class="ef93-seg" id="ef93GroupBadgeSeg">
+          <button type="button" class="ef93-seg-btn is-active" data-grp="">بدون شارة</button>
+          <button type="button" class="ef93-seg-btn" data-grp="A">نموذج A</button>
+          <button type="button" class="ef93-seg-btn" data-grp="B">نموذج B</button>
+        </div>
+      </div>
+      <div class="ef93-grid-2">
+        <button type="button" class="ef93-btn is-primary" id="ef93BtnShuffleQuestions">خلط ترتيب الأسئلة</button>
+        <button type="button" class="ef93-btn" id="ef93BtnShuffleBranches">خلط ترتيب الأفرع والنقاط</button>
+      </div>
+      <button type="button" class="ef93-btn is-danger" id="ef93BtnRestoreOrder">استعادة الترتيب الأصلي</button>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef93ShuffleModal">تم</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 5: Universal Image / Table Importer with Crop & Resize -->
+<div class="ef93-modal-overlay" id="ef93ImgModal" role="dialog" aria-modal="true" aria-label="إدراج صورة سؤال أو جدول">
+  <div class="ef93-modal-box is-wide">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">إدراج صورة سؤال أو جدول</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93ImgModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div class="ef93-grid-2">
+        <div>
+          <label class="ef93-label" for="ef93ImgTargetQ">السؤال المستهدف</label>
+          <select class="ef93-select" id="ef93ImgTargetQ"></select>
+        </div>
+        <div>
+          <label class="ef93-label">اختر صورة من الجهاز</label>
+          <button type="button" class="ef93-btn is-primary" id="ef93BtnPickImgFile" style="width:100%;">اختيار صورة (سؤال / جدول)</button>
+          <input type="file" id="ef93InpImgFile" accept="image/*" style="display:none;" />
+        </div>
+      </div>
+      <div style="text-align:center;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:10px;min-height:140px;display:flex;align-items:center;justify-content:center;">
+        <canvas id="ef93ImgCropCanvas" style="max-width:100%;max-height:260px;border-radius:6px;display:none;"></canvas>
+        <span id="ef93ImgEmptyHint" style="font-size:12.5px;color:#64748b;">اختر صورة لمعاينتها وقصها وتعديل حجمها</span>
+      </div>
+      <div class="ef93-grid-2">
+        <div>
+          <label class="ef93-label">قص من الأعلى: <span id="ef93CropTopV">0</span>%</label>
+          <input type="range" id="ef93CropTop" min="0" max="45" value="0" style="width:100%;accent-color:#dc2626;" />
+        </div>
+        <div>
+          <label class="ef93-label">قص من الأسفل: <span id="ef93CropBotV">0</span>%</label>
+          <input type="range" id="ef93CropBot" min="0" max="45" value="0" style="width:100%;accent-color:#dc2626;" />
+        </div>
+        <div>
+          <label class="ef93-label">قص من اليمين: <span id="ef93CropRightV">0</span>%</label>
+          <input type="range" id="ef93CropRight" min="0" max="45" value="0" style="width:100%;accent-color:#dc2626;" />
+        </div>
+        <div>
+          <label class="ef93-label">قص من اليسار: <span id="ef93CropLeftV">0</span>%</label>
+          <input type="range" id="ef93CropLeft" min="0" max="45" value="0" style="width:100%;accent-color:#dc2626;" />
+        </div>
+      </div>
+      <div class="ef93-grid-2">
+        <div>
+          <label class="ef93-label">عرض الصورة في الورقة: <span id="ef93ImgWidthV">65</span>%</label>
+          <input type="range" id="ef93ImgWidth" min="25" max="100" value="65" style="width:100%;accent-color:#dc2626;" />
+        </div>
+        <div>
+          <label class="ef93-label">المحاذاة</label>
+          <div class="ef93-seg" id="ef93ImgAlignSeg">
+            <button type="button" class="ef93-seg-btn" data-align="right">يمين</button>
+            <button type="button" class="ef93-seg-btn is-active" data-align="center">وسط</button>
+            <button type="button" class="ef93-seg-btn" data-align="left">يسار</button>
+          </div>
+        </div>
+      </div>
+      <div class="ef93-toggle-row">
+        <label for="ef93ImgBw" style="font-size:12.5px;font-weight:700;">تحسين التباين للطباعة (أبيض وأسود واضح)</label>
+        <input type="checkbox" id="ef93ImgBw" />
+      </div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn is-danger" id="ef93BtnRemoveQImg">حذف صورة السؤال</button>
+      <button type="button" class="ef93-btn" data-ef93-close="ef93ImgModal">إلغاء</button>
+      <button type="button" class="ef93-btn is-primary" id="ef93BtnAttachImg">إدراج في الورقة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 6: Examiner Score Sheet / Grading Register -->
+<div class="ef93-modal-overlay" id="ef93ExaminerModal" role="dialog" aria-modal="true" aria-label="ورقة الفاحص">
+  <div class="ef93-modal-box is-wide">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">ورقة الفاحص (سجل الدرجات)</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93ExaminerModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div class="ef93-grid-2">
+        <div>
+          <label class="ef93-label" for="ef93ExRows">عدد صفوف الطلاب</label>
+          <select class="ef93-select" id="ef93ExRows">
+            <option value="20">20 طالب</option>
+            <option value="25" selected>25 طالب</option>
+            <option value="30">30 طالب</option>
+            <option value="35">35 طالب</option>
+            <option value="40">40 طالب</option>
+          </select>
+        </div>
+        <div>
+          <label class="ef93-label" for="ef93ExTitle">عنوان السجل</label>
+          <input type="text" class="ef93-input" id="ef93ExTitle" value="ورقة الفاحص — سجل الدرجات" />
+        </div>
+      </div>
+      <div>
+        <label class="ef93-label" for="ef93ExNames">أسماء الطلاب (اختياري — اسم في كل سطر)</label>
+        <textarea class="ef93-textarea" id="ef93ExNames" placeholder="اتركه فارغاً لطباعة جدول جاهز للتعبئة اليدوية..."></textarea>
+      </div>
+      <div class="ef93-a4-preview" id="ef93ExPreviewHtml"></div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef93ExaminerModal">إغلاق</button>
+      <button type="button" class="ef93-btn is-primary" id="ef93BtnPrintExaminer">طباعة / حفظ PDF لورقة الفاحص</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 7: Electronic Teacher Signature Pad -->
+<div class="ef93-modal-overlay" id="ef93SigModal" role="dialog" aria-modal="true" aria-label="التوقيع الإلكتروني">
+  <div class="ef93-modal-box">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">التوقيع الإلكتروني</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93SigModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <canvas id="ef93SigCanvas" class="ef93-sig-canvas" width="520" height="170"></canvas>
+      <div class="ef93-grid-2">
+        <div>
+          <label class="ef93-label">لون القلم</label>
+          <div class="ef93-seg is-2" id="ef93SigColorSeg">
+            <button type="button" class="ef93-seg-btn is-active" data-scolor="#0f172a">أسود</button>
+            <button type="button" class="ef93-seg-btn" data-scolor="#1d4ed8">أزرق داكن</button>
+          </div>
+        </div>
+        <div>
+          <label class="ef93-label">حجم التوقيع بالورقة: <span id="ef93SigSizeV">44</span> px</label>
+          <input type="range" id="ef93SigSize" min="26" max="72" value="44" style="width:100%;accent-color:#dc2626;" />
+        </div>
+      </div>
+      <div class="ef93-item-row">
+        <button type="button" class="ef93-btn" id="ef93BtnSigClear">مسح اللوحة</button>
+        <button type="button" class="ef93-btn" id="ef93BtnSigUpload">رفع صورة توقيع</button>
+        <input type="file" id="ef93InpSigFile" accept="image/*" style="display:none;" />
+      </div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef93SigModal">إلغاء</button>
+      <button type="button" class="ef93-btn is-primary" id="ef93BtnSigSave">حفظ وتفعيل التوقيع</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 8: Islamic Education & Arabic Poetry / Quranic Verse Studio -->
+<div class="ef93-modal-overlay" id="ef93ArIslModal" role="dialog" aria-modal="true" aria-label="قوالب العربي والإسلامية">
+  <div class="ef93-modal-box is-wide">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">قوالب التربية الإسلامية واللغة العربية</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef93ArIslModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div>
+        <label class="ef93-label" for="ef93ArTargetQ">السؤال المستهدف للإدراج (أو سؤال جديد)</label>
+        <select class="ef93-select" id="ef93ArTargetQ"></select>
+      </div>
+      <div class="ef93-seg" id="ef93ArTabSeg">
+        <button type="button" class="ef93-seg-btn is-active" data-artab="poetry">الأبيات الشعرية</button>
+        <button type="button" class="ef93-seg-btn" data-artab="quran">الآيات بالتشكيل</button>
+        <button type="button" class="ef93-seg-btn" data-artab="grammar">قوالب القواعد والإسلامية</button>
+      </div>
+
+      <!-- Tab 1: Poetry -->
+      <div id="ef93ArPanePoetry" style="display:flex;flex-direction:column;gap:8px;">
+        <div id="ef93PoetryRows" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <button type="button" class="ef93-btn" id="ef93BtnAddPoetryRow">+ إضافة بيت شعري آخر</button>
+        <button type="button" class="ef93-btn is-primary" id="ef93BtnInsertPoetry">إدراج الأبيات المنسّقة في السؤال</button>
+      </div>
+
+      <!-- Tab 2: Quran & Tashkeel -->
+      <div id="ef93ArPaneQuran" style="display:none;flex-direction:column;gap:8px;">
+        <div class="ef93-label">شريط التشكيل السريع (يُضاف لنهاية النص)</div>
+        <div class="ef93-tashkeel-bar" id="ef93TashkeelBar">
+          <button type="button" class="ef93-tashkeel-key" data-mark="َ">َ</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ً">ً</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ُ">ُ</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ٌ">ٌ</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ِ">ِ</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ٍ">ٍ</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ْ">ْ</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ّ">ّ</button>
+          <button type="button" class="ef93-tashkeel-key" data-mark="ٰ">ٰ</button>
+        </div>
+        <textarea class="ef93-textarea" id="ef93QuranInput" placeholder="اكتب الآية الكريمة أو اختر من الآيات الجاهزة أدناه..." style="font-family:'Amiri','Traditional Arabic',serif;font-size:16px;"></textarea>
+        <div class="ef93-label">آيات وأحاديث جاهزة بالتشكيل (اضغط للاختيار)</div>
+        <div id="ef93QuranPresets" style="display:flex;flex-direction:column;gap:6px;max-height:180px;overflow-y:auto;"></div>
+        <button type="button" class="ef93-btn is-primary" id="ef93BtnInsertQuran">إدراج الآية داخل أقواس قرآنية ﴿ ﴾</button>
+      </div>
+
+      <!-- Tab 3: Grammar & Islamic Prompts -->
+      <div id="ef93ArPaneGrammar" style="display:none;flex-direction:column;gap:6px;"></div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef93ArIslModal">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* === [MOD-9.3.1 - MOD-9.3.9 START] ExaForm v9.3 Complete Feature Suite & Live Settings Engine === */
+(function () {
+  const DEFS_KEY = 'exaform_v93_settings_v1';
+  const BANK_KEY = 'exaform_v93_qbank_v1';
+  const ARCH_KEY = 'exaform_v93_archive_v1';
+  const AK_KEY = 'exaform_v93_answerkeys_v1';
+  const QIMG_KEY = 'exaform_v93_qimages_v1';
+  const GRP_KEY = 'exaform_v93_groups_v1';
+  const ORIG_ORDER_KEY = 'exaform_v93_orig_order_v1';
+
+  const STUDIO_META = {
+    basic:     { name: 'المواد العربية', viewId: 'view-basic',     paperId: 'exam-paper',      storageKey: 'axis_exam_builder_state_v3_7', isolated: true,  isEn: false },
+    math:      { name: 'الرياضيات',      viewId: 'view-math',      paperId: 'math-exam-paper', storageKey: 'exaform_math_state_v3_7',      isolated: true,  isEn: false },
+    english:   { name: 'اللغة الإنكليزية', viewId: 'view-english',   paperId: 'eng-exam-paper',  storageKey: 'exaform_eng_v3_7',             isolated: true,  isEn: true  },
+    science:   { name: 'العلوم',         viewId: 'view-science',   paperId: 'sci-exam-paper',  storageKey: 'exaform_science_state_v1',     isolated: true,  isEn: false },
+    chemistry: { name: 'الكيمياء',       viewId: 'view-chemistry', paperId: 'chem-exam-paper', storageKey: 'exaform_chemistry_state_v1',   isolated: false, isEn: false },
+    physics:   { name: 'الفيزياء',       viewId: 'view-physics',   paperId: 'phys-exam-paper', storageKey: 'exaform_physics_state_v1',     isolated: false, isEn: false }
+  };
+
+  function toast(msg) {
+    if (typeof window.showToast === 'function') window.showToast(msg);
+  }
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+  function toArDigits(n) {
+    return String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+  }
+  function readJson(k, fb) {
+    try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; }
+  }
+  function writeJson(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {}
+  }
+
+  function getSettings() {
+    const def = {
+      admin: '', school: '', role: 'معلم المادة', teacher: '',
+      font: 'traditional', fontSize: 13, digits: 'indian',
+      wishes: 'مع تمنياتي لكم بالنجاح والموفقية',
+      sigEnabled: false, sigData: '', sigSize: 44,
+      turnEnabled: true, turnTextAr: 'اقلب الورقة', turnTextEn: 'Turn over', turnSize: 12,
+      themeMode: 'light'
+    };
+    return Object.assign(def, readJson(DEFS_KEY, {}));
+  }
+  function saveSettings(s) { writeJson(DEFS_KEY, s); }
+
+  function getActiveStudioKey() {
+    for (const k of Object.keys(STUDIO_META)) {
+      const v = document.getElementById(STUDIO_META[k].viewId);
+      if (v && getComputedStyle(v).display !== 'none') return k;
+    }
+    return 'basic';
+  }
+  function getStage() { return window.EXA_ACTIVE_STAGE || 'primary'; }
+  function getStudioStorageKey(studioKey, stageOverride) {
+    const meta = STUDIO_META[studioKey] || STUDIO_META.basic;
+    const st = stageOverride || getStage();
+    return meta.isolated ? (meta.storageKey + '__' + st) : meta.storageKey;
+  }
+  function readStudioState(studioKey, stageOverride) {
+    return readJson(getStudioStorageKey(studioKey, stageOverride), null);
+  }
+  function writeStudioStateAndReload(studioKey, newState, stageOverride) {
+    const st = stageOverride || getStage();
+    writeJson(getStudioStorageKey(studioKey, st), newState);
+    try {
+      if (studioKey === 'basic' && typeof window.exaLoadBasicIsolatedStage === 'function') window.exaLoadBasicIsolatedStage(st);
+      else if (studioKey === 'math' && typeof window.exaLoadMathIsolatedStage === 'function') window.exaLoadMathIsolatedStage(st);
+      else if (studioKey === 'english' && typeof window.exaLoadEngIsolatedStage === 'function') window.exaLoadEngIsolatedStage(st);
+      else if (studioKey === 'science' && typeof window.exaLoadSciIsolatedStage === 'function') window.exaLoadSciIsolatedStage(st);
+      else if (studioKey === 'chemistry' && window.chemStudio && typeof window.chemStudio.loadState === 'function') { window.chemStudio.loadState(); window.chemStudio.renderAll(); }
+      else if (studioKey === 'physics' && window.physStudio && typeof window.physStudio.loadState === 'function') { window.physStudio.loadState(); window.physStudio.renderAll(); }
+    } catch (_) {}
+    setTimeout(() => {
+      applyPaperOverlaysAll();
+      if (typeof window.exaRefreshMultiPagePreview === 'function') window.exaRefreshMultiPagePreview();
+    }, 120);
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('is-open');
+  }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('is-open');
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-ef93-close]');
+    if (btn) closeModal(btn.getAttribute('data-ef93-close'));
+    if (e.target.classList && e.target.classList.contains('ef93-modal-overlay')) {
+      e.target.classList.remove('is-open');
+    }
+  });
+
+  /* --------------------------------------------------------------------------
+   * A. LIVE SETTINGS ENGINE (All 9 Settings with Immediate Real-Time Effect)
+   * -------------------------------------------------------------------------- */
+  function setInputVal(id, val, fireEvent) {
+    const el = document.getElementById(id);
+    if (!el || val == null) return;
+    if (el.value !== String(val)) {
+      el.value = String(val);
+      if (fireEvent) {
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+
+  function applyThemeMode(mode) {
+    let resolved = mode;
+    if (mode === 'auto') {
+      resolved = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', resolved);
+    try { localStorage.setItem('exambuilder_theme', resolved); } catch (_) {}
+    document.querySelectorAll('.theme-sun-icon').forEach((s) => { s.style.display = resolved === 'dark' ? 'block' : 'none'; });
+    document.querySelectorAll('.theme-moon-icon').forEach((m) => { m.style.display = resolved === 'dark' ? 'none' : 'block'; });
+  }
+
+  function applyTurnOverCustomSettings() {
+    const s = getSettings();
+    document.querySelectorAll('.exa-turn-over-note').forEach((el) => {
+      if (!s.turnEnabled) {
+        el.style.display = 'none';
+      } else {
+        el.style.display = '';
+        el.style.fontSize = (s.turnSize || 12) + 'px';
+        const isEn = el.classList.contains('is-en');
+        el.textContent = isEn ? (s.turnTextEn || 'Turn over') : (s.turnTextAr || 'اقلب الورقة');
+      }
+    });
+  }
+
+  function applyAllDefaultsToStudios(onlyChangedField) {
+    const s = getSettings();
+    // Persist in shared profile too
+    try {
+      const prof = readJson('exaform_shared_profile_v1', {});
+      if (s.admin) prof.admin = s.admin;
+      if (s.school) prof.school = s.school;
+      if (s.role) prof.teacherRole = s.role;
+      if (s.teacher) prof.teacherName = s.teacher;
+      writeJson('exaform_shared_profile_v1', prof);
+    } catch (_) {}
+
+    if (!onlyChangedField || onlyChangedField === 'profile') {
+      if (s.admin) ['inp-admin', 'm-inp-admin', 's-inp-admin', 'c-inp-admin', 'p-inp-admin'].forEach((id) => setInputVal(id, s.admin, true));
+      if (s.school) ['inp-school', 'm-inp-school', 'eng-school', 's-inp-school', 'c-inp-school', 'p-inp-school'].forEach((id) => setInputVal(id, s.school, true));
+      if (s.role) ['sel-teacher-role', 'm-sel-teacher-role', 's-sel-teacher-role', 'c-inp-teacher-role', 'p-inp-teacher-role'].forEach((id) => setInputVal(id, s.role, true));
+      if (s.teacher) ['inp-teacher-name', 'm-inp-teacher-name', 'eng-teacher', 's-inp-teacher-name', 'c-inp-teacher-name', 'p-inp-teacher-name'].forEach((id) => setInputVal(id, s.teacher, true));
+    }
+    if (!onlyChangedField || onlyChangedField === 'font') {
+      ['sel-paper-font', 'm-sel-paper-font', 's-sel-paper-font', 'c-sel-paper-font', 'p-sel-paper-font'].forEach((id) => setInputVal(id, s.font, true));
+    }
+    if (!onlyChangedField || onlyChangedField === 'fontSize') {
+      ['s-sel-paper-size', 'c-sel-paper-size', 'p-sel-paper-size', 'eng-font-size'].forEach((id) => setInputVal(id, s.fontSize, true));
+      // Basic & Math use button pickers -> update their state directly & CSS font-size on paper
+      Object.keys(STUDIO_META).forEach((k) => {
+        const p = document.getElementById(STUDIO_META[k].paperId);
+        if (p && !STUDIO_META[k].isEn) p.style.fontSize = s.fontSize + 'pt';
+      });
+      const v1 = document.getElementById('val-fontsize'); if (v1) v1.textContent = s.digits === 'indian' ? toArDigits(s.fontSize) : String(s.fontSize);
+      const v2 = document.getElementById('m-val-fontsize'); if (v2) v2.textContent = s.digits === 'indian' ? toArDigits(s.fontSize) : String(s.fontSize);
+    }
+    if (!onlyChangedField || onlyChangedField === 'digits') {
+      const wantIndian = s.digits === 'indian';
+      ['basic', 'math', 'science', 'chemistry', 'physics'].forEach((k) => {
+        const st = readStudioState(k);
+        if (st && typeof st.useArabicDigits === 'boolean' && st.useArabicDigits !== wantIndian) {
+          st.useArabicDigits = wantIndian;
+          writeStudioStateAndReload(k, st);
+        }
+      });
+    }
+    if (!onlyChangedField || onlyChangedField === 'wishes') {
+      if (s.wishes) ['inp-wishes', 'm-inp-wishes', 's-inp-wishes', 'c-inp-wishes', 'p-inp-wishes'].forEach((id) => setInputVal(id, s.wishes, true));
+    }
+    applyPaperOverlaysAll();
+    applyTurnOverCustomSettings();
+    if (typeof window.exaRefreshMultiPagePreview === 'function') window.exaRefreshMultiPagePreview();
+  }
+
+  function syncSettingsUI() {
+    const s = getSettings();
+    setInputVal('ef93DefAdmin', s.admin, false);
+    setInputVal('ef93DefSchool', s.school, false);
+    setInputVal('ef93DefRole', s.role, false);
+    setInputVal('ef93DefTeacher', s.teacher, false);
+    setInputVal('ef93DefFont', s.font, false);
+    setInputVal('ef93DefFontSize', s.fontSize, false);
+    const fsVal = document.getElementById('ef93DefFontSizeVal'); if (fsVal) fsVal.textContent = String(s.fontSize);
+    setInputVal('ef93DefWishes', s.wishes, false);
+
+    const sigChk = document.getElementById('ef93SigEnabled'); if (sigChk) sigChk.checked = !!s.sigEnabled;
+    const sigBox = document.getElementById('ef93SigPreviewBox');
+    const sigImg = document.getElementById('ef93SigPreviewImg');
+    if (sigBox && sigImg) {
+      if (s.sigData) { sigImg.src = s.sigData; sigBox.style.display = 'block'; }
+      else { sigBox.style.display = 'none'; }
+    }
+
+    const tChk = document.getElementById('ef93TurnEnabled'); if (tChk) tChk.checked = s.turnEnabled !== false;
+    setInputVal('ef93TurnTextAr', s.turnTextAr, false);
+    setInputVal('ef93TurnTextEn', s.turnTextEn, false);
+    setInputVal('ef93TurnSize', s.turnSize, false);
+    const tsVal = document.getElementById('ef93TurnSizeVal'); if (tsVal) tsVal.textContent = String(s.turnSize);
+
+    document.querySelectorAll('#ef93DefDigitsSeg .ef93-seg-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-digits') === s.digits);
+    });
+    document.querySelectorAll('#ef93DefThemeSeg .ef93-seg-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-theme-mode') === s.themeMode);
+    });
+
+    // Subscription card sync
+    const sess = readJson('exaform_auth_session_v1', null);
+    const expEl = document.getElementById('ef93SubExpiryDate');
+    const daysEl = document.getElementById('ef93SubDaysLeft');
+    const badgeEl = document.getElementById('ef93SubStatusBadge');
+    const renewEl = document.getElementById('ef93BtnRenewWa');
+    if (sess) {
+      const exp = sess.expiresAt || sess.expiry || null;
+      if (!exp || exp === 'unlimited' || sess.unlimited) {
+        if (expEl) expEl.textContent = 'اشتراك مفتوح';
+        if (daysEl) daysEl.textContent = 'غير محدود';
+        if (badgeEl) badgeEl.textContent = 'نشط';
+      } else {
+        const dt = new Date(exp);
+        if (!isNaN(dt.getTime())) {
+          const diffDays = Math.max(0, Math.ceil((dt.getTime() - Date.now()) / 86400000));
+          if (expEl) expEl.textContent = dt.toLocaleDateString('ar-IQ');
+          if (daysEl) daysEl.textContent = diffDays + ' يوم';
+          if (badgeEl) badgeEl.textContent = diffDays > 0 ? 'نشط' : 'منتهي';
+        }
+      }
+      if (renewEl) {
+        const uname = sess.username ? ` (اسم المستخدم: ${sess.username})` : '';
+        renewEl.href = 'https://wa.me/mrat9?text=' + encodeURIComponent(`مرحباً، أرغب بتجديد اشتراكي في تطبيق ExaForm${uname}.`);
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * B. PAPER OVERLAYS: Electronic Signature + Group A/B Badge + Question Images + Poetry/Quran HTML
+   * -------------------------------------------------------------------------- */
+  function applyPaperOverlays(studioKey) {
+    const meta = STUDIO_META[studioKey];
+    if (!meta) return;
+    const paper = document.getElementById(meta.paperId);
+    if (!paper) return;
+
+    const s = getSettings();
+    // 1. Electronic Signature inside footer
+    paper.querySelectorAll('.ef93-paper-sig-wrap').forEach((n) => n.remove());
+    if (s.sigEnabled && s.sigData) {
+      const footer = paper.querySelector('.paper-footer .paper-sig-box, .paper-footer .paper-signature, .paper-footer, .eng-footer-row');
+      if (footer) {
+        const wrap = document.createElement('div');
+        wrap.className = 'ef93-paper-sig-wrap';
+        const img = document.createElement('img');
+        img.className = 'ef93-paper-sig-img';
+        img.src = s.sigData;
+        img.style.maxHeight = (s.sigSize || 44) + 'px';
+        img.alt = '';
+        wrap.appendChild(img);
+        footer.appendChild(wrap);
+      }
+    }
+
+    // 2. Group A / B badge
+    paper.querySelectorAll('.ef93-paper-group-badge').forEach((n) => n.remove());
+    const grpMap = readJson(GRP_KEY, {});
+    const grp = grpMap[getStudioStorageKey(studioKey)] || '';
+    if (grp) {
+      const b = document.createElement('div');
+      b.className = 'ef93-paper-group-badge';
+      b.textContent = meta.isEn ? ('Model ' + grp) : ('نموذج ' + grp);
+      paper.appendChild(b);
+    }
+
+    // 3. Universal attached images per question
+    paper.querySelectorAll('.ef93-q-img-wrap').forEach((n) => n.remove());
+    const allImgs = readJson(QIMG_KEY, {});
+    const stImgs = allImgs[getStudioStorageKey(studioKey)] || {};
+    const qBlocks = paper.querySelectorAll('.paper-q-block, .eng-q-block');
+    qBlocks.forEach((blk, idx) => {
+      const item = stImgs[String(idx)];
+      if (!item || !item.dataUrl) return;
+      const w = document.createElement('div');
+      w.className = 'ef93-q-img-wrap align-' + (item.align || 'center');
+      const im = document.createElement('img');
+      im.src = item.dataUrl;
+      im.style.width = (item.width || 65) + '%';
+      im.alt = '';
+      w.appendChild(im);
+      blk.appendChild(w);
+    });
+
+    // 4. Render structured poetry & Quranic verse markers cleanly on paper
+    // Format tokens: [[POETRY:sadr||ajuz;;sadr2||ajuz2]] and [[QURAN:verse]]
+    const walker = document.createTreeWalker(paper, NodeFilter.SHOW_TEXT, null);
+    const textNodes = [];
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && (node.nodeValue.includes('[[POETRY:') || node.nodeValue.includes('[[QURAN:'))) {
+        textNodes.push(node);
+      }
+    }
+    textNodes.forEach((tn) => {
+      const span = document.createElement('span');
+      let h = esc(tn.nodeValue);
+      h = h.replace(/\[\[POETRY:([\s\S]*?)\]\]/g, (_, body) => {
+        const lines = body.split(';;').filter(Boolean);
+        return '<div class="ef93-poetry-box">' + lines.map((ln) => {
+          const parts = ln.split('||');
+          return '<div class="ef93-poetry-line"><span class="ef93-poetry-sadr">' + (parts[0] || '') + '</span><span class="ef93-poetry-sep">***</span><span class="ef93-poetry-ajuz">' + (parts[1] || '') + '</span></div>';
+        }).join('') + '</div>';
+      });
+      h = h.replace(/\[\[QURAN:([\s\S]*?)\]\]/g, (_, body) => {
+        return '<span class="ef93-quran-verse">﴿ ' + body + ' ﴾</span>';
+      });
+      span.innerHTML = h;
+      tn.parentNode.replaceChild(span, tn);
+    });
+  }
+
+  function applyPaperOverlaysAll() {
+    Object.keys(STUDIO_META).forEach(applyPaperOverlays);
+  }
+
+  /* --------------------------------------------------------------------------
+   * C. HELPER: Extract normalized questions & header metadata from active studio
+   * -------------------------------------------------------------------------- */
+  function extractExamMetaAndQuestions(studioKey) {
+    const meta = STUDIO_META[studioKey] || STUDIO_META.basic;
+    const st = readStudioState(studioKey) || {};
+    const questions = Array.isArray(st.questions) ? st.questions : [];
+    const header = {
+      school: st.schoolName || st.school || '',
+      subject: st.subjectName || st.subject || meta.name,
+      examTitle: st.examTitle || st.title || 'أسئلة الامتحان',
+      grade: st.gradeName || st.grade || st.className || '',
+      round: st.round || '',
+      teacher: st.teacherName || st.teacher || '',
+      role: st.teacherRole || 'معلم المادة',
+      isEn: meta.isEn
+    };
+    const normQs = questions.map((q, idx) => {
+      const branches = Array.isArray(q.branches) ? q.branches : (Array.isArray(q.subQuestions) ? q.subQuestions : []);
+      const marks = q.marks || q.totalMarks || q.score || '';
+      return {
+        index: idx,
+        label: meta.isEn ? ('Q' + (idx + 1)) : ('س' + toArDigits(idx + 1)),
+        marks: marks,
+        branches: branches.map((b, bi) => ({
+          index: bi,
+          label: meta.isEn ? String.fromCharCode(65 + bi) : (['أ', 'ب', 'ج', 'د', 'هـ', 'و'][bi] || String(bi + 1)),
+          marks: b.marks || b.score || ''
+        })),
+        rawTitle: q.title || q.text || q.prompt || q.stem || ''
+      };
+    });
+    return { header, questions: normQs, rawState: st };
+  }
+
+  function openPrintWindow(title, bodyHtml, isEn) {
+    const w = window.open('', '_blank');
+    if (!w) {
+      // Fallback: temporary print container in current document
+      const box = document.createElement('div');
+      box.id = 'ef93TempPrintHost';
+      box.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#fff;color:#111;padding:20px;overflow:auto;';
+      box.innerHTML = bodyHtml;
+      document.body.appendChild(box);
+      window.print();
+      setTimeout(() => box.remove(), 400);
+      return;
+    }
+    w.document.open();
+    w.document.write(`<!DOCTYPE html><html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+      <style>
+        @page { size: A4 portrait; margin: 12mm; }
+        body { font-family: 'Traditional Arabic', 'Times New Roman', Tahoma, sans-serif; color: #111827; margin: 0; padding: 0; font-size: 14px; line-height: 1.6; }
+        h2 { margin: 0 0 6px; text-align: center; font-size: 18px; }
+        .meta { display: flex; justify-content: space-between; flex-wrap: wrap; border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 12px; font-weight: 700; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        th, td { border: 1px solid #111; padding: 6px 8px; text-align: ${isEn ? 'left' : 'right'}; vertical-align: top; }
+        th { background: #f1f5f9; text-align: center; font-weight: 800; }
+        .center { text-align: center; }
+        .sig { margin-top: 22px; text-align: ${isEn ? 'right' : 'left'}; font-weight: 700; }
+      </style></head><body>${bodyHtml}</body></html>`);
+    w.document.close();
+    w.focus();
+    setTimeout(() => w.print(), 250);
+  }
+
+  /* --------------------------------------------------------------------------
+   * D. MOD-9.3.1: ANSWER KEY GENERATOR (رقم السؤال والإجابة فقط بدون نص السؤال)
+   * -------------------------------------------------------------------------- */
+  function openAnswerKeyModal() {
+    const sk = getActiveStudioKey();
+    const data = extractExamMetaAndQuestions(sk);
+    const storeKey = getStudioStorageKey(sk);
+    const allAk = readJson(AK_KEY, {});
+    const ak = allAk[storeKey] || {};
+
+    const editPane = document.getElementById('ef93AkEditPane');
+    if (!data.questions.length) {
+      editPane.innerHTML = '<div class="ef93-item-card">لا توجد أسئلة في الورقة الحالية.</div>';
+    } else {
+      editPane.innerHTML = data.questions.map((q) => {
+        if (q.branches.length) {
+          return `<div class="ef93-item-card">
+            <div class="ef93-item-row"><strong>${esc(q.label)}</strong>${q.marks ? `<span class="ef93-badge">${esc(q.marks)} درجة</span>` : ''}</div>
+            ${q.branches.map((b) => {
+              const k = `${q.index}_${b.index}`;
+              return `<div>
+                <label class="ef93-label">فرع (${esc(b.label)})${b.marks ? ` — ${esc(b.marks)} درجة` : ''}</label>
+                <textarea class="ef93-textarea ef93-ak-inp" data-ak-key="${k}" placeholder="اكتب الإجابة النموذجية مباشرة...">${esc(ak[k] || '')}</textarea>
+              </div>`;
+            }).join('')}
+          </div>`;
+        }
+        const k = `${q.index}`;
+        return `<div class="ef93-item-card">
+          <div class="ef93-item-row"><strong>${esc(q.label)}</strong>${q.marks ? `<span class="ef93-badge">${esc(q.marks)} درجة</span>` : ''}</div>
+          <textarea class="ef93-textarea ef93-ak-inp" data-ak-key="${k}" placeholder="اكتب الإجابة النموذجية مباشرة...">${esc(ak[k] || '')}</textarea>
+        </div>`;
+      }).join('');
+    }
+
+    const renderAkPreview = () => {
+      const curAk = (readJson(AK_KEY, {})[storeKey]) || {};
+      const h = data.header;
+      const rows = [];
+      data.questions.forEach((q) => {
+        if (q.branches.length) {
+          q.branches.forEach((b) => {
+            const k = `${q.index}_${b.index}`;
+            rows.push(`<tr>
+              <td class="center" style="width:90px;font-weight:800;">${esc(q.label)} / ${esc(b.label)}</td>
+              <td style="white-space:pre-wrap;">${esc(curAk[k] || '—')}</td>
+              <td class="center" style="width:70px;font-weight:700;">${esc(b.marks || '')}</td>
+            </tr>`);
+          });
+        } else {
+          const k = `${q.index}`;
+          rows.push(`<tr>
+            <td class="center" style="width:90px;font-weight:800;">${esc(q.label)}</td>
+            <td style="white-space:pre-wrap;">${esc(curAk[k] || '—')}</td>
+            <td class="center" style="width:70px;font-weight:700;">${esc(q.marks || '')}</td>
+          </tr>`);
+        }
+      });
+      const titleTxt = h.isEn ? 'Model Answer Key' : 'نموذج الإجابة النموذجية للمصحح';
+      const htmlOut = `
+        <h2>${esc(titleTxt)}</h2>
+        <div class="meta">
+          <span>${esc(h.school)}</span>
+          <span>${esc(h.subject)} — ${esc(h.grade)}</span>
+          <span>${esc(h.examTitle)}</span>
+        </div>
+        <table>
+          <thead><tr>
+            <th style="width:90px;">${h.isEn ? 'Q #' : 'رقم السؤال'}</th>
+            <th>${h.isEn ? 'Model Answer' : 'الإجابة النموذجية'}</th>
+            <th style="width:70px;">${h.isEn ? 'Marks' : 'الدرجة'}</th>
+          </tr></thead>
+          <tbody>${rows.join('')}</tbody>
+        </table>
+        <div class="sig">${esc(h.role)}: ${esc(h.teacher)}</div>`;
+      document.getElementById('ef93AkPaperHtml').innerHTML = htmlOut;
+      return htmlOut;
+    };
+
+    editPane.oninput = (e) => {
+      const inp = e.target.closest('.ef93-ak-inp');
+      if (!inp) return;
+      const map = readJson(AK_KEY, {});
+      if (!map[storeKey]) map[storeKey] = {};
+      map[storeKey][inp.getAttribute('data-ak-key')] = inp.value;
+      writeJson(AK_KEY, map);
+    };
+
+    document.querySelectorAll('#ef93AkModeSeg .ef93-seg-btn').forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll('#ef93AkModeSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        const isPrev = b.getAttribute('data-ak-tab') === 'preview';
+        editPane.style.display = isPrev ? 'none' : 'flex';
+        document.getElementById('ef93AkPreviewPane').style.display = isPrev ? 'block' : 'none';
+        if (isPrev) renderAkPreview();
+      };
+    });
+    document.getElementById('ef93BtnPrintAnswerKey').onclick = () => {
+      const out = renderAkPreview();
+      openPrintWindow('نموذج الإجابة', out, data.header.isEn);
+    };
+    renderAkPreview();
+    openModal('ef93AnswerKeyModal');
+  }
+
+  /* --------------------------------------------------------------------------
+   * E. MOD-9.3.2: PERSONAL QUESTION BANK
+   * -------------------------------------------------------------------------- */
+  function renderBankList() {
+    const list = readJson(BANK_KEY, []);
+    const q = (document.getElementById('ef93BankSearch').value || '').trim().toLowerCase();
+    const stFilter = document.getElementById('ef93BankFilterStudio').value || 'all';
+    const filtered = list.filter((it) => {
+      if (stFilter !== 'all' && it.studio !== stFilter) return false;
+      if (q && !(it.text || '').toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const host = document.getElementById('ef93BankList');
+    if (!filtered.length) {
+      host.innerHTML = '<div class="ef93-item-card" style="text-align:center;color:var(--text-secondary);">لا توجد أسئلة محفوظة في البنك حالياً.</div>';
+      return;
+    }
+    host.innerHTML = filtered.map((it) => `
+      <div class="ef93-item-card">
+        <div class="ef93-item-row">
+          <span class="ef93-badge">${esc((STUDIO_META[it.studio] && STUDIO_META[it.studio].name) || it.studio)}</span>
+          <span style="font-size:11.5px;color:var(--text-secondary);">${esc(it.marks || 20)} درجة</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;white-space:pre-wrap;">${esc(it.text)}</div>
+        <div class="ef93-item-row">
+          <button type="button" class="ef93-btn is-primary" data-bank-insert="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:11.5px;">إدراج في الامتحان الحالي</button>
+          <button type="button" class="ef93-btn is-danger" data-bank-del="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:11.5px;">حذف</button>
+        </div>
+      </div>`).join('');
+  }
+  function openBankModal() {
+    renderBankList();
+    openModal('ef93BankModal');
+  }
+
+  /* --------------------------------------------------------------------------
+   * F. MOD-9.3.3: EXAM ARCHIVE
+   * -------------------------------------------------------------------------- */
+  function renderArchiveList() {
+    const list = readJson(ARCH_KEY, []);
+    const q = (document.getElementById('ef93ArchiveSearch').value || '').trim().toLowerCase();
+    const filtered = list.filter((it) => !q || (it.title + ' ' + it.subject).toLowerCase().includes(q));
+    const host = document.getElementById('ef93ArchiveList');
+    if (!filtered.length) {
+      host.innerHTML = '<div class="ef93-item-card" style="text-align:center;color:var(--text-secondary);">لا توجد امتحانات مؤرشفة بعد.</div>';
+      return;
+    }
+    host.innerHTML = filtered.map((it) => `
+      <div class="ef93-item-card">
+        <div class="ef93-item-row">
+          <strong>${esc(it.title)}</strong>
+          <span class="ef93-badge">${esc((STUDIO_META[it.studio] && STUDIO_META[it.studio].name) || it.studio)}</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);">${esc(it.subject)} | ${esc(it.date)} | ${esc(it.qCount)} أسئلة</div>
+        <div class="ef93-item-row">
+          <button type="button" class="ef93-btn is-primary" data-arch-open="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:11.5px;">فتح للتعديل</button>
+          <button type="button" class="ef93-btn" data-arch-dup="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:11.5px;">نسخة دور ثانٍ / B</button>
+          <button type="button" class="ef93-btn is-danger" data-arch-del="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:11.5px;">حذف</button>
+        </div>
+      </div>`).join('');
+  }
+  function openArchiveModal() {
+    renderArchiveList();
+    openModal('ef93ArchiveModal');
+  }
+
+  /* --------------------------------------------------------------------------
+   * G. MOD-9.3.4: OPTIONAL SHUFFLE & GROUP A / B
+   * -------------------------------------------------------------------------- */
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function openShuffleModal() {
+    const sk = getActiveStudioKey();
+    const grp = (readJson(GRP_KEY, {})[getStudioStorageKey(sk)]) || '';
+    document.querySelectorAll('#ef93GroupBadgeSeg .ef93-seg-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-grp') === grp);
+    });
+    openModal('ef93ShuffleModal');
+  }
+
+  /* --------------------------------------------------------------------------
+   * H. MOD-9.3.5: UNIVERSAL IMAGE / TABLE IMPORTER WITH CROP & RESIZE
+   * -------------------------------------------------------------------------- */
+  let loadedImgObj = null;
+  let imgAlign = 'center';
+  function redrawCropCanvas() {
+    const cvs = document.getElementById('ef93ImgCropCanvas');
+    const hint = document.getElementById('ef93ImgEmptyHint');
+    if (!loadedImgObj || !cvs) return;
+    const t = (+document.getElementById('ef93CropTop').value || 0) / 100;
+    const b = (+document.getElementById('ef93CropBot').value || 0) / 100;
+    const r = (+document.getElementById('ef93CropRight').value || 0) / 100;
+    const l = (+document.getElementById('ef93CropLeft').value || 0) / 100;
+    const bw = document.getElementById('ef93ImgBw').checked;
+
+    const sw = Math.max(10, loadedImgObj.width * (1 - l - r));
+    const sh = Math.max(10, loadedImgObj.height * (1 - t - b));
+    const sx = loadedImgObj.width * l;
+    const sy = loadedImgObj.height * t;
+
+    const maxW = 1100;
+    const scale = sw > maxW ? (maxW / sw) : 1;
+    cvs.width = Math.round(sw * scale);
+    cvs.height = Math.round(sh * scale);
+    const ctx = cvs.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, cvs.width, cvs.height);
+    ctx.drawImage(loadedImgObj, sx, sy, sw, sh, 0, 0, cvs.width, cvs.height);
+    if (bw) {
+      const imgd = ctx.getImageData(0, 0, cvs.width, cvs.height);
+      const d = imgd.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        const v = g > 175 ? 255 : (g < 85 ? 0 : Math.round((g - 85) * 2.8));
+        d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, v));
+      }
+      ctx.putImageData(imgd, 0, 0);
+    }
+    cvs.style.display = 'block';
+    if (hint) hint.style.display = 'none';
+  }
+  function openImgModal() {
+    const sk = getActiveStudioKey();
+    const data = extractExamMetaAndQuestions(sk);
+    const sel = document.getElementById('ef93ImgTargetQ');
+    sel.innerHTML = data.questions.length
+      ? data.questions.map((q) => `<option value="${q.index}">${esc(q.label)} — ${esc((q.rawTitle || '').slice(0, 38))}</option>`).join('')
+      : '<option value="0">السؤال الأول</option>';
+    openModal('ef93ImgModal');
+  }
+
+  /* --------------------------------------------------------------------------
+   * I. MOD-9.3.6: EXAMINER SCORE SHEET (ورقة الفاحص)
+   * -------------------------------------------------------------------------- */
+  function buildExaminerHtml() {
+    const sk = getActiveStudioKey();
+    const data = extractExamMetaAndQuestions(sk);
+    const h = data.header;
+    const count = parseInt(document.getElementById('ef93ExRows').value, 10) || 25;
+    const title = (document.getElementById('ef93ExTitle').value || 'ورقة الفاحص — سجل الدرجات').trim();
+    const names = (document.getElementById('ef93ExNames').value || '').split('\n').map((x) => x.trim()).filter(Boolean);
+    const qs = data.questions.length ? data.questions : [{ label: 'س١' }, { label: 'س٢' }, { label: 'س٣' }, { label: 'س٤' }, { label: 'س٥' }];
+    const rows = [];
+    for (let i = 0; i < count; i++) {
+      rows.push(`<tr>
+        <td class="center" style="width:32px;">${toArDigits(i + 1)}</td>
+        <td style="min-width:150px;">${esc(names[i] || '')}</td>
+        ${qs.map(() => '<td></td>').join('')}
+        <td style="width:60px;"></td>
+        <td style="width:90px;"></td>
+      </tr>`);
+    }
+    return `
+      <h2>${esc(title)}</h2>
+      <div class="meta">
+        <span>${esc(h.school)}</span>
+        <span>${esc(h.subject)} — ${esc(h.grade)}</span>
+        <span>${esc(h.examTitle)}</span>
+      </div>
+      <table>
+        <thead><tr>
+          <th>ت</th><th>اسم الطالب</th>
+          ${qs.map((q) => `<th>${esc(q.label)}</th>`).join('')}
+          <th>المجموع</th><th>ملاحظات</th>
+        </tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+      <div class="sig">توقيع الفاحص (${esc(h.role)}): ${esc(h.teacher)}</div>`;
+  }
+  function openExaminerModal() {
+    document.getElementById('ef93ExPreviewHtml').innerHTML = buildExaminerHtml();
+    openModal('ef93ExaminerModal');
+  }
+
+  /* --------------------------------------------------------------------------
+   * J. MOD-9.3.7: ELECTRONIC SIGNATURE PAD
+   * -------------------------------------------------------------------------- */
+  let sigColor = '#0f172a';
+  let sigDrawing = false;
+  let sigDirty = false;
+  function initSignaturePad() {
+    const cvs = document.getElementById('ef93SigCanvas');
+    if (!cvs) return;
+    const ctx = cvs.getContext('2d');
+    const getPos = (e) => {
+      const r = cvs.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { x: (pt.clientX - r.left) * (cvs.width / r.width), y: (pt.clientY - r.top) * (cvs.height / r.height) };
+    };
+    const start = (e) => {
+      e.preventDefault();
+      sigDrawing = true; sigDirty = true;
+      const p = getPos(e);
+      ctx.beginPath(); ctx.moveTo(p.x, p.y);
+      ctx.strokeStyle = sigColor; ctx.lineWidth = 3.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    };
+    const move = (e) => {
+      if (!sigDrawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y); ctx.stroke();
+    };
+    const end = () => { sigDrawing = false; };
+    cvs.addEventListener('pointerdown', start);
+    cvs.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', end);
+  }
+  function openSigModal() {
+    const s = getSettings();
+    const cvs = document.getElementById('ef93SigCanvas');
+    const ctx = cvs.getContext('2d');
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    sigDirty = false;
+    setInputVal('ef93SigSize', s.sigSize || 44, false);
+    const szV = document.getElementById('ef93SigSizeV'); if (szV) szV.textContent = String(s.sigSize || 44);
+    if (s.sigData) {
+      const im = new Image();
+      im.onload = () => {
+        const ratio = Math.min((cvs.width - 20) / im.width, (cvs.height - 20) / im.height, 1);
+        const w = im.width * ratio, h = im.height * ratio;
+        ctx.drawImage(im, (cvs.width - w) / 2, (cvs.height - h) / 2, w, h);
+        sigDirty = true;
+      };
+      im.src = s.sigData;
+    }
+    openModal('ef93SigModal');
+  }
+
+  /* --------------------------------------------------------------------------
+   * K. MOD-9.3.8: ISLAMIC & ARABIC POETRY / QURANIC VERSE STUDIO
+   * -------------------------------------------------------------------------- */
+  const QURAN_PRESETS = [
+    'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+    'اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ',
+    'وَقُل رَّبِّ زِدْنِي عِلْمًا',
+    'إِنَّ مَعَ الْعُسْرِ يُسْرًا',
+    'يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ',
+    'وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ',
+    'وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا'
+  ];
+  const GRAMMAR_PROMPTS = [
+    'قال تعالى: ﴿ ... ﴾\nأجب عما يأتي:\n١- ما المعنى المراد من الآية الكريمة؟\n٢- استخرج ما ورد فيها من أحكام التلاوة.',
+    'قال رسول الله (صلى الله عليه وآله وسلم): « ... »\nاشرح الحديث النبوي الشريف وبين أبرز ما يرشد إليه.',
+    'أعرب ما تحته خط إعراباً مفصلاً:',
+    'استخرج المبتدأ والخبر وبين علامة إعراب كل منهما في الجمل الآتية:',
+    'استخرج الفعل والفاعل والمفعول به من النص الآتي مع بيان علامة الإعراب:',
+    'بين نوع المشتق في الكلمات الآتية واذكر فعله:'
+  ];
+
+  function addPoetryRow(sadr, ajuz) {
+    const host = document.getElementById('ef93PoetryRows');
+    const row = document.createElement('div');
+    row.className = 'ef93-grid-2 ef93-poetry-edit-row';
+    row.innerHTML = `<input type="text" class="ef93-input ef93-p-sadr" placeholder="الشطر الأول (صدر البيت)" value="${esc(sadr || '')}" />
+      <input type="text" class="ef93-input ef93-p-ajuz" placeholder="الشطر الثاني (عجز البيت)" value="${esc(ajuz || '')}" />`;
+    host.appendChild(row);
+  }
+  function openArIslModal() {
+    const data = extractExamMetaAndQuestions('basic');
+    const sel = document.getElementById('ef93ArTargetQ');
+    sel.innerHTML = '<option value="new">+ إضافة كسؤال جديد</option>' +
+      data.questions.map((q) => `<option value="${q.index}">${esc(q.label)} — ${esc((q.rawTitle || '').slice(0, 35))}</option>`).join('');
+    const pHost = document.getElementById('ef93PoetryRows');
+    if (!pHost.children.length) addPoetryRow('', '');
+    const qPres = document.getElementById('ef93QuranPresets');
+    if (!qPres.children.length) {
+      qPres.innerHTML = QURAN_PRESETS.map((v) =>
+        `<button type="button" class="ef93-btn" style="justify-content:flex-start;font-family:'Amiri','Traditional Arabic',serif;font-size:15px;" data-qpreset="${esc(v)}">﴿ ${esc(v)} ﴾</button>`
+      ).join('');
+    }
+    const gPane = document.getElementById('ef93ArPaneGrammar');
+    if (!gPane.children.length) {
+      gPane.innerHTML = GRAMMAR_PROMPTS.map((v) =>
+        `<button type="button" class="ef93-btn" style="justify-content:flex-start;text-align:right;white-space:pre-wrap;height:auto;padding:8px 12px;" data-gpreset="${esc(v)}">${esc(v)}</button>`
+      ).join('');
+    }
+    openModal('ef93ArIslModal');
+  }
+  function insertTextIntoBasic(targetVal, textToInsert) {
+    const st = readStudioState('basic') || { questions: [] };
+    if (!Array.isArray(st.questions)) st.questions = [];
+    if (targetVal === 'new' || !st.questions[+targetVal]) {
+      st.questions.push({ id: 'q_' + Date.now(), title: textToInsert, marks: 20, branches: [], items: [] });
+    } else {
+      const q = st.questions[+targetVal];
+      q.title = (q.title ? q.title + '\n' : '') + textToInsert;
+    }
+    writeStudioStateAndReload('basic', st);
+    closeModal('ef93ArIslModal');
+    toast('تم الإدراج في الورقة');
+  }
+
+  /* --------------------------------------------------------------------------
+   * L. INJECT COMPACT TOOLS STRIP INTO ALL 6 STUDIOS ("إعدادات الورقة" card)
+   * -------------------------------------------------------------------------- */
+  function injectStudioToolsStrips() {
+    const targets = [
+      { studio: 'basic',     btnId: 'btn-export-json' },
+      { studio: 'math',      btnId: 'm-btn-export-json' },
+      { studio: 'english',   btnId: 'btn-eng-export-json' },
+      { studio: 'science',   btnId: 's-btn-export-json' },
+      { studio: 'chemistry', btnId: 'c-btn-export-json' },
+      { studio: 'physics',   btnId: 'p-btn-export-json' }
+    ];
+    targets.forEach((t) => {
+      const btn = document.getElementById(t.btnId);
+      if (!btn || !btn.parentElement || btn.parentElement.parentElement.querySelector('.ef93-tools-strip')) return;
+      const strip = document.createElement('div');
+      strip.className = 'ef93-tools-strip';
+      strip.innerHTML = `
+        <button type="button" class="ef93-tool-chip is-accent" data-ef93-act="ak">نموذج الإجابة</button>
+        <button type="button" class="ef93-tool-chip" data-ef93-act="bank">بنك الأسئلة</button>
+        <button type="button" class="ef93-tool-chip" data-ef93-act="archive">الأرشيف</button>
+        <button type="button" class="ef93-tool-chip" data-ef93-act="img">إدراج صورة/جدول</button>
+        <button type="button" class="ef93-tool-chip" data-ef93-act="examiner">ورقة الفاحص</button>
+        <button type="button" class="ef93-tool-chip" data-ef93-act="sig">التوقيع</button>
+        <button type="button" class="ef93-tool-chip" data-ef93-act="shuffle">نسخة A / B</button>
+        ${t.studio === 'basic' ? '<button type="button" class="ef93-tool-chip is-accent" data-ef93-act="arisl">قوالب العربي والإسلامية</button>' : ''}
+      `;
+      btn.parentElement.parentElement.appendChild(strip);
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * M. BIND ALL EVENTS
+   * -------------------------------------------------------------------------- */
+  function bindAll() {
+    injectStudioToolsStrips();
+    initSignaturePad();
+    syncSettingsUI();
+
+    // Apply saved theme mode on startup
+    const initSet = getSettings();
+    if (initSet.themeMode === 'auto' || initSet.themeMode === 'dark' || initSet.themeMode === 'light') {
+      applyThemeMode(initSet.themeMode);
+    }
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (getSettings().themeMode === 'auto') applyThemeMode('auto');
+      });
+    }
+
+    // Tool strip delegation
+    document.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-ef93-act]');
+      if (!chip) return;
+      const act = chip.getAttribute('data-ef93-act');
+      if (act === 'ak') openAnswerKeyModal();
+      else if (act === 'bank') openBankModal();
+      else if (act === 'archive') openArchiveModal();
+      else if (act === 'img') openImgModal();
+      else if (act === 'examiner') openExaminerModal();
+      else if (act === 'sig') openSigModal();
+      else if (act === 'shuffle') openShuffleModal();
+      else if (act === 'arisl') openArIslModal();
+    });
+
+    // Share modal quick links
+    const sAk = document.getElementById('ef93BtnShareAnswerKey');
+    if (sAk) sAk.addEventListener('click', () => {
+      document.getElementById('btn-close-share')?.click();
+      openAnswerKeyModal();
+    });
+    const sEx = document.getElementById('ef93BtnShareExaminerSheet');
+    if (sEx) sEx.addEventListener('click', () => {
+      document.getElementById('btn-close-share')?.click();
+      openExaminerModal();
+    });
+
+    // Settings live bindings
+    document.getElementById('ef93BtnApplyDefaultsNow')?.addEventListener('click', () => {
+      const s = getSettings();
+      s.admin = document.getElementById('ef93DefAdmin').value.trim();
+      s.school = document.getElementById('ef93DefSchool').value.trim();
+      s.role = document.getElementById('ef93DefRole').value;
+      s.teacher = document.getElementById('ef93DefTeacher').value.trim();
+      saveSettings(s);
+      applyAllDefaultsToStudios('profile');
+      toast('تم حفظ البيانات الافتراضية وتطبيقها');
+    });
+
+    document.getElementById('ef93DefFont')?.addEventListener('change', (e) => {
+      const s = getSettings(); s.font = e.target.value; saveSettings(s);
+      applyAllDefaultsToStudios('font'); toast('تم تحديث الخط الافتراضي');
+    });
+    document.getElementById('ef93DefFontSize')?.addEventListener('input', (e) => {
+      const s = getSettings(); s.fontSize = +e.target.value; saveSettings(s);
+      document.getElementById('ef93DefFontSizeVal').textContent = String(s.fontSize);
+      applyAllDefaultsToStudios('fontSize');
+    });
+    document.querySelectorAll('#ef93DefDigitsSeg .ef93-seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const s = getSettings(); s.digits = b.getAttribute('data-digits'); saveSettings(s);
+        syncSettingsUI(); applyAllDefaultsToStudios('digits'); toast('تم تحديث نمط الأرقام');
+      });
+    });
+    document.getElementById('ef93DefWishes')?.addEventListener('change', (e) => {
+      const s = getSettings(); s.wishes = e.target.value.trim(); saveSettings(s);
+      applyAllDefaultsToStudios('wishes'); toast('تم تحديث عبارة ذيل الورقة');
+    });
+    document.getElementById('ef93SigEnabled')?.addEventListener('change', (e) => {
+      const s = getSettings(); s.sigEnabled = e.target.checked; saveSettings(s);
+      applyPaperOverlaysAll();
+    });
+    document.getElementById('ef93BtnOpenSigFromSettings')?.addEventListener('click', openSigModal);
+    document.getElementById('ef93BtnClearSigFromSettings')?.addEventListener('click', () => {
+      const s = getSettings(); s.sigData = ''; s.sigEnabled = false; saveSettings(s);
+      syncSettingsUI(); applyPaperOverlaysAll(); toast('تم حذف التوقيع');
+    });
+
+    // Turn-over settings live bindings
+    ['ef93TurnEnabled', 'ef93TurnTextAr', 'ef93TurnTextEn', 'ef93TurnSize'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+        const s = getSettings();
+        s.turnEnabled = document.getElementById('ef93TurnEnabled').checked;
+        s.turnTextAr = document.getElementById('ef93TurnTextAr').value.trim() || 'اقلب الورقة';
+        s.turnTextEn = document.getElementById('ef93TurnTextEn').value.trim() || 'Turn over';
+        s.turnSize = +document.getElementById('ef93TurnSize').value || 12;
+        document.getElementById('ef93TurnSizeVal').textContent = String(s.turnSize);
+        saveSettings(s);
+        applyTurnOverCustomSettings();
+        if (typeof window.exaRefreshMultiPagePreview === 'function') window.exaRefreshMultiPagePreview();
+      });
+    });
+
+    // Theme mode live binding
+    document.querySelectorAll('#ef93DefThemeSeg .ef93-seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const s = getSettings(); s.themeMode = b.getAttribute('data-theme-mode'); saveSettings(s);
+        syncSettingsUI(); applyThemeMode(s.themeMode);
+      });
+    });
+
+    // Settings Archive / Bank / Backup / Clear
+    document.getElementById('ef93BtnOpenArchiveSettings')?.addEventListener('click', openArchiveModal);
+    document.getElementById('ef93BtnOpenBankSettings')?.addEventListener('click', openBankModal);
+    document.getElementById('ef93BtnExportBackup')?.addEventListener('click', () => {
+      const dump = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k !== 'exaform_auth_session_v1') dump[k] = localStorage.getItem(k);
+      }
+      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.3', exportedAt: new Date().toISOString(), data: dump }, null, 2);
+      const fname = 'ExaForm_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
+      if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
+        const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        window.ExaFormNative.saveBase64File(fname, 'application/json', b64);
+      } else {
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      }
+      toast('تم تصدير النسخة الاحتياطية');
+    });
+    document.getElementById('ef93BtnImportBackup')?.addEventListener('click', () => document.getElementById('ef93InpImportBackup').click());
+    document.getElementById('ef93InpImportBackup')?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          const data = parsed && parsed.data ? parsed.data : parsed;
+          Object.keys(data).forEach((k) => {
+            if (k !== 'exaform_auth_session_v1') localStorage.setItem(k, data[k]);
+          });
+          syncSettingsUI(); applyAllDefaultsToStudios();
+          toast('تم استيراد النسخة الاحتياطية');
+        } catch (_) { toast('ملف النسخة الاحتياطية غير صالح'); }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    });
+    document.getElementById('ef93BtnClearAllDrafts')?.addEventListener('click', () => {
+      const doClear = () => {
+        const keepSession = localStorage.getItem('exaform_auth_session_v1');
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+        keys.forEach((k) => { if (k && k !== 'exaform_auth_session_v1') localStorage.removeItem(k); });
+        if (keepSession) localStorage.setItem('exaform_auth_session_v1', keepSession);
+        syncSettingsUI();
+        toast('تم تصفير جميع المسودات والذاكرة المؤقتة');
+      };
+      if (typeof window.openConfirmModal === 'function') {
+        window.openConfirmModal('تصفير المسودات', 'سيتم مسح جميع المسودات المحفوظة مع الإبقاء على تسجيل دخولك. هل تريد المتابعة؟', doClear);
+      } else if (confirm('سيتم مسح جميع المسودات المحفوظة. هل تريد المتابعة؟')) {
+        doClear();
+      }
+    });
+
+    // Question Bank bindings
+    document.getElementById('ef93BankSearch')?.addEventListener('input', renderBankList);
+    document.getElementById('ef93BankFilterStudio')?.addEventListener('change', renderBankList);
+    document.getElementById('ef93BtnSaveCurrentToBank')?.addEventListener('click', () => {
+      const sk = getActiveStudioKey();
+      const data = extractExamMetaAndQuestions(sk);
+      if (!data.questions.length) { toast('لا توجد أسئلة لحفظها'); return; }
+      const list = readJson(BANK_KEY, []);
+      let added = 0;
+      data.questions.forEach((q, i) => {
+        const raw = (data.rawState.questions && data.rawState.questions[i]) || {};
+        const txt = (q.rawTitle || '').trim();
+        if (!txt) return;
+        list.unshift({ id: 'bk_' + Date.now() + '_' + i, studio: sk, stage: getStage(), text: txt, marks: q.marks || 20, raw: JSON.parse(JSON.stringify(raw)) });
+        added++;
+      });
+      writeJson(BANK_KEY, list.slice(0, 300));
+      renderBankList();
+      toast('تم حفظ ' + added + ' سؤال في البنك');
+    });
+    document.getElementById('ef93BtnAddManualBank')?.addEventListener('click', () => {
+      const t = document.getElementById('ef93BankNewTitle').value.trim();
+      if (!t) return;
+      const m = +document.getElementById('ef93BankNewMarks').value || 20;
+      const list = readJson(BANK_KEY, []);
+      list.unshift({ id: 'bk_' + Date.now(), studio: getActiveStudioKey(), stage: getStage(), text: t, marks: m, raw: { id: 'q_' + Date.now(), title: t, marks: m, branches: [], items: [] } });
+      writeJson(BANK_KEY, list.slice(0, 300));
+      document.getElementById('ef93BankNewTitle').value = '';
+      renderBankList();
+      toast('تمت الإضافة إلى بنك الأسئلة');
+    });
+    document.getElementById('ef93BankList')?.addEventListener('click', (e) => {
+      const ins = e.target.closest('[data-bank-insert]');
+      const del = e.target.closest('[data-bank-del]');
+      if (ins) {
+        const id = ins.getAttribute('data-bank-insert');
+        const it = readJson(BANK_KEY, []).find((x) => x.id === id);
+        if (!it) return;
+        const sk = getActiveStudioKey();
+        const st = readStudioState(sk) || { questions: [] };
+        if (!Array.isArray(st.questions)) st.questions = [];
+        const qObj = it.raw ? JSON.parse(JSON.stringify(it.raw)) : { title: it.text, marks: it.marks || 20 };
+        qObj.id = 'q_' + Date.now();
+        st.questions.push(qObj);
+        writeStudioStateAndReload(sk, st);
+        closeModal('ef93BankModal');
+        toast('تم إدراج السؤال في الامتحان');
+      } else if (del) {
+        const id = del.getAttribute('data-bank-del');
+        writeJson(BANK_KEY, readJson(BANK_KEY, []).filter((x) => x.id !== id));
+        renderBankList();
+      }
+    });
+
+    // Archive bindings
+    document.getElementById('ef93ArchiveSearch')?.addEventListener('input', renderArchiveList);
+    document.getElementById('ef93BtnArchiveNow')?.addEventListener('click', () => {
+      const sk = getActiveStudioKey();
+      const data = extractExamMetaAndQuestions(sk);
+      if (!data.rawState) { toast('لا توجد ورقة مفتوحة'); return; }
+      const list = readJson(ARCH_KEY, []);
+      list.unshift({
+        id: 'ar_' + Date.now(),
+        studio: sk,
+        stage: getStage(),
+        title: data.header.examTitle || 'امتحان محفوظ',
+        subject: data.header.subject || STUDIO_META[sk].name,
+        date: new Date().toLocaleDateString('ar-IQ'),
+        qCount: data.questions.length,
+        payload: JSON.parse(JSON.stringify(data.rawState))
+      });
+      writeJson(ARCH_KEY, list.slice(0, 120));
+      renderArchiveList();
+      toast('تم حفظ الامتحان في الأرشيف');
+    });
+    document.getElementById('ef93ArchiveList')?.addEventListener('click', (e) => {
+      const op = e.target.closest('[data-arch-open]');
+      const dp = e.target.closest('[data-arch-dup]');
+      const dl = e.target.closest('[data-arch-del]');
+      const list = readJson(ARCH_KEY, []);
+      if (op || dp) {
+        const id = (op || dp).getAttribute(op ? 'data-arch-open' : 'data-arch-dup');
+        const it = list.find((x) => x.id === id);
+        if (!it) return;
+        const payload = JSON.parse(JSON.stringify(it.payload));
+        if (dp) {
+          payload.round = 'الدور الثاني';
+          const grpMap = readJson(GRP_KEY, {});
+          grpMap[getStudioStorageKey(it.studio, it.stage)] = 'B';
+          writeJson(GRP_KEY, grpMap);
+        }
+        window.EXA_ACTIVE_STAGE = it.stage || 'primary';
+        writeStudioStateAndReload(it.studio, payload, it.stage);
+        if (typeof window.exaSwitchView === 'function') window.exaSwitchView(STUDIO_META[it.studio].viewId);
+        closeModal('ef93ArchiveModal');
+        toast(dp ? 'تم إنشاء نسخة الدور الثاني / B' : 'تم فتح الامتحان من الأرشيف');
+      } else if (dl) {
+        const id = dl.getAttribute('data-arch-del');
+        writeJson(ARCH_KEY, list.filter((x) => x.id !== id));
+        renderArchiveList();
+      }
+    });
+
+    // Shuffle / Model A-B bindings
+    document.querySelectorAll('#ef93GroupBadgeSeg .ef93-seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const sk = getActiveStudioKey();
+        const grpMap = readJson(GRP_KEY, {});
+        grpMap[getStudioStorageKey(sk)] = b.getAttribute('data-grp');
+        writeJson(GRP_KEY, grpMap);
+        document.querySelectorAll('#ef93GroupBadgeSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        applyPaperOverlays(sk);
+      });
+    });
+    function saveOriginalOrderOnce(sk, st) {
+      const map = readJson(ORIG_ORDER_KEY, {});
+      const key = getStudioStorageKey(sk);
+      if (!map[key] && st && Array.isArray(st.questions)) {
+        map[key] = JSON.parse(JSON.stringify(st.questions));
+        writeJson(ORIG_ORDER_KEY, map);
+      }
+    }
+    document.getElementById('ef93BtnShuffleQuestions')?.addEventListener('click', () => {
+      const sk = getActiveStudioKey();
+      const st = readStudioState(sk);
+      if (!st || !Array.isArray(st.questions) || st.questions.length < 2) { toast('تحتاج الورقة إلى سؤالين على الأقل'); return; }
+      saveOriginalOrderOnce(sk, st);
+      st.questions = shuffleArr(st.questions);
+      writeStudioStateAndReload(sk, st);
+      toast('تم خلط ترتيب الأسئلة');
+    });
+    document.getElementById('ef93BtnShuffleBranches')?.addEventListener('click', () => {
+      const sk = getActiveStudioKey();
+      const st = readStudioState(sk);
+      if (!st || !Array.isArray(st.questions)) return;
+      saveOriginalOrderOnce(sk, st);
+      st.questions.forEach((q) => {
+        if (Array.isArray(q.branches) && q.branches.length > 1) q.branches = shuffleArr(q.branches);
+        if (Array.isArray(q.items) && q.items.length > 1) q.items = shuffleArr(q.items);
+      });
+      writeStudioStateAndReload(sk, st);
+      toast('تم خلط الأفرع والنقاط');
+    });
+    document.getElementById('ef93BtnRestoreOrder')?.addEventListener('click', () => {
+      const sk = getActiveStudioKey();
+      const key = getStudioStorageKey(sk);
+      const map = readJson(ORIG_ORDER_KEY, {});
+      const st = readStudioState(sk);
+      if (map[key] && st) {
+        st.questions = map[key];
+        delete map[key];
+        writeJson(ORIG_ORDER_KEY, map);
+        writeStudioStateAndReload(sk, st);
+        toast('تمت استعادة الترتيب الأصلي');
+      }
+    });
+
+    // Image Crop & Attach bindings
+    document.getElementById('ef93BtnPickImgFile')?.addEventListener('click', () => document.getElementById('ef93InpImgFile').click());
+    document.getElementById('ef93InpImgFile')?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => { loadedImgObj = im; redrawCropCanvas(); };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    });
+    ['ef93CropTop', 'ef93CropBot', 'ef93CropRight', 'ef93CropLeft', 'ef93ImgWidth', 'ef93ImgBw'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+        const vEl = document.getElementById(id + 'V');
+        if (vEl) vEl.textContent = el.value;
+        redrawCropCanvas();
+      });
+    });
+    document.querySelectorAll('#ef93ImgAlignSeg .ef93-seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        imgAlign = b.getAttribute('data-align');
+        document.querySelectorAll('#ef93ImgAlignSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+      });
+    });
+    document.getElementById('ef93BtnAttachImg')?.addEventListener('click', () => {
+      const cvs = document.getElementById('ef93ImgCropCanvas');
+      if (!loadedImgObj || !cvs.width) { toast('اختر صورة أولاً'); return; }
+      const sk = getActiveStudioKey();
+      const storeKey = getStudioStorageKey(sk);
+      const qIdx = document.getElementById('ef93ImgTargetQ').value || '0';
+      const all = readJson(QIMG_KEY, {});
+      if (!all[storeKey]) all[storeKey] = {};
+      all[storeKey][qIdx] = {
+        dataUrl: cvs.toDataURL('image/png', 0.92),
+        width: +document.getElementById('ef93ImgWidth').value || 65,
+        align: imgAlign
+      };
+      writeJson(QIMG_KEY, all);
+      applyPaperOverlays(sk);
+      if (typeof window.exaRefreshMultiPagePreview === 'function') window.exaRefreshMultiPagePreview();
+      closeModal('ef93ImgModal');
+      toast('تم إدراج الصورة في السؤال');
+    });
+    document.getElementById('ef93BtnRemoveQImg')?.addEventListener('click', () => {
+      const sk = getActiveStudioKey();
+      const storeKey = getStudioStorageKey(sk);
+      const qIdx = document.getElementById('ef93ImgTargetQ').value || '0';
+      const all = readJson(QIMG_KEY, {});
+      if (all[storeKey]) delete all[storeKey][qIdx];
+      writeJson(QIMG_KEY, all);
+      applyPaperOverlays(sk);
+      toast('تم حذف صورة السؤال');
+    });
+
+    // Examiner Score Sheet bindings
+    ['ef93ExRows', 'ef93ExTitle', 'ef93ExNames'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', () => {
+        document.getElementById('ef93ExPreviewHtml').innerHTML = buildExaminerHtml();
+      });
+    });
+    document.getElementById('ef93BtnPrintExaminer')?.addEventListener('click', () => {
+      openPrintWindow('ورقة الفاحص', buildExaminerHtml(), false);
+    });
+
+    // Signature Pad bindings
+    document.querySelectorAll('#ef93SigColorSeg .ef93-seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        sigColor = b.getAttribute('data-scolor');
+        document.querySelectorAll('#ef93SigColorSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+      });
+    });
+    document.getElementById('ef93SigSize')?.addEventListener('input', (e) => {
+      document.getElementById('ef93SigSizeV').textContent = e.target.value;
+    });
+    document.getElementById('ef93BtnSigClear')?.addEventListener('click', () => {
+      const cvs = document.getElementById('ef93SigCanvas');
+      cvs.getContext('2d').clearRect(0, 0, cvs.width, cvs.height);
+      sigDirty = false;
+    });
+    document.getElementById('ef93BtnSigUpload')?.addEventListener('click', () => document.getElementById('ef93InpSigFile').click());
+    document.getElementById('ef93InpSigFile')?.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const cvs = document.getElementById('ef93SigCanvas');
+          const ctx = cvs.getContext('2d');
+          ctx.clearRect(0, 0, cvs.width, cvs.height);
+          const ratio = Math.min((cvs.width - 20) / im.width, (cvs.height - 20) / im.height, 1);
+          const w = im.width * ratio, h = im.height * ratio;
+          ctx.drawImage(im, (cvs.width - w) / 2, (cvs.height - h) / 2, w, h);
+          // Auto remove near-white background for transparent signature
+          const idata = ctx.getImageData(0, 0, cvs.width, cvs.height);
+          const d = idata.data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (d[i] > 230 && d[i + 1] > 230 && d[i + 2] > 230) d[i + 3] = 0;
+          }
+          ctx.putImageData(idata, 0, 0);
+          sigDirty = true;
+        };
+        im.src = r.result;
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    });
+    document.getElementById('ef93BtnSigSave')?.addEventListener('click', () => {
+      const cvs = document.getElementById('ef93SigCanvas');
+      const s = getSettings();
+      s.sigData = sigDirty ? cvs.toDataURL('image/png') : '';
+      s.sigEnabled = !!s.sigData;
+      s.sigSize = +document.getElementById('ef93SigSize').value || 44;
+      saveSettings(s);
+      syncSettingsUI();
+      applyPaperOverlaysAll();
+      closeModal('ef93SigModal');
+      toast('تم حفظ التوقيع الإلكتروني');
+    });
+
+    // Arabic & Islamic modal bindings
+    document.querySelectorAll('#ef93ArTabSeg .ef93-seg-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#ef93ArTabSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
+        b.classList.add('is-active');
+        const tab = b.getAttribute('data-artab');
+        document.getElementById('ef93ArPanePoetry').style.display = tab === 'poetry' ? 'flex' : 'none';
+        document.getElementById('ef93ArPaneQuran').style.display = tab === 'quran' ? 'flex' : 'none';
+        document.getElementById('ef93ArPaneGrammar').style.display = tab === 'grammar' ? 'flex' : 'none';
+      });
+    });
+    document.getElementById('ef93BtnAddPoetryRow')?.addEventListener('click', () => addPoetryRow('', ''));
+    document.getElementById('ef93BtnInsertPoetry')?.addEventListener('click', () => {
+      const rows = Array.from(document.querySelectorAll('#ef93PoetryRows .ef93-poetry-edit-row'));
+      const parts = rows.map((r) => {
+        const s1 = r.querySelector('.ef93-p-sadr').value.trim();
+        const s2 = r.querySelector('.ef93-p-ajuz').value.trim();
+        return (s1 || s2) ? (s1 + '||' + s2) : '';
+      }).filter(Boolean);
+      if (!parts.length) { toast('اكتب بيتاً شعرياً أولاً'); return; }
+      insertTextIntoBasic(document.getElementById('ef93ArTargetQ').value, '[[POETRY:' + parts.join(';;') + ']]');
+    });
+    document.getElementById('ef93TashkeelBar')?.addEventListener('click', (e) => {
+      const k = e.target.closest('[data-mark]');
+      if (!k) return;
+      const ta = document.getElementById('ef93QuranInput');
+      const pos = ta.selectionStart != null ? ta.selectionStart : ta.value.length;
+      ta.value = ta.value.slice(0, pos) + k.getAttribute('data-mark') + ta.value.slice(pos);
+      ta.focus();
+    });
+    document.getElementById('ef93QuranPresets')?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-qpreset]');
+      if (b) document.getElementById('ef93QuranInput').value = b.getAttribute('data-qpreset');
+    });
+    document.getElementById('ef93BtnInsertQuran')?.addEventListener('click', () => {
+      const v = document.getElementById('ef93QuranInput').value.trim();
+      if (!v) { toast('اكتب الآية أولاً'); return; }
+      insertTextIntoBasic(document.getElementById('ef93ArTargetQ').value, 'قال تعالى: [[QURAN:' + v + ']]');
+    });
+    document.getElementById('ef93ArPaneGrammar')?.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-gpreset]');
+      if (b) insertTextIntoBasic(document.getElementById('ef93ArTargetQ').value, b.getAttribute('data-gpreset'));
+    });
+
+    // Keep overlays & custom turn-over text synced whenever papers re-render
+    let ovTimer = null;
+    const scheduleOverlays = () => {
+      if (ovTimer) clearTimeout(ovTimer);
+      ovTimer = setTimeout(() => {
+        applyPaperOverlaysAll();
+        applyTurnOverCustomSettings();
+      }, 140);
+    };
+    Object.keys(STUDIO_META).forEach((k) => {
+      const p = document.getElementById(STUDIO_META[k].paperId);
+      if (!p) return;
+      const mo = new MutationObserver((muts) => {
+        if (muts.some((m) => Array.from(m.addedNodes).some((n) => n.nodeType === 1 && (n.classList.contains('ef93-paper-sig-wrap') || n.classList.contains('ef93-paper-group-badge') || n.classList.contains('ef93-q-img-wrap'))))) return;
+        scheduleOverlays();
+      });
+      mo.observe(p, { childList: true, subtree: true });
+    });
+
+    // Sync settings card whenever user opens Settings view
+    document.getElementById('tile-open-settings')?.addEventListener('click', () => setTimeout(syncSettingsUI, 80));
+
+    scheduleOverlays();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindAll);
+  else bindAll();
+})();
+/* === [MOD-9.3.1 - MOD-9.3.9 END] === */
+</script>
 </body>
 </html>
