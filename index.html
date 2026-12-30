@@ -13067,6 +13067,272 @@ html[data-theme="dark"] .ef-ans-pt-act-btn.is-del {
 }
 /* === [MOD-10.4.1 END] === */
 
+/* === [MOD-10.5.1 & MOD-10.5.2 START] Comparison Tables + Enhanced Non-Splitting Points UI === */
+.ef-ans-pt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 13px;
+  background: var(--surface, #ffffff);
+  border: 1.5px solid var(--border, rgba(15, 23, 42, 0.12));
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+html[data-theme="dark"] .ef-ans-pt-card {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.ef-ans-pt-card:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+.ef-ans-pt-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.ef-ans-pt-card .ef-ans-pt-input {
+  max-height: 180px;
+}
+.ef-ans-pt-style-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  background: var(--bg-soft, #f8fafc);
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.10));
+}
+html[data-theme="dark"] .ef-ans-pt-style-bar {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+.ef-ans-pt-style-chips {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.ef-ans-pt-style-chip {
+  min-height: 30px;
+  padding: 2px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+  background: var(--surface, #ffffff);
+  color: var(--ink-muted, #475569);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme="dark"] .ef-ans-pt-style-chip {
+  background: rgba(30, 41, 59, 0.88);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.22);
+}
+.ef-ans-pt-style-chip.is-active,
+html[data-theme="dark"] .ef-ans-pt-style-chip.is-active {
+  background: #dc2626;
+  color: #ffffff !important;
+  border-color: #dc2626;
+}
+.ef-ans-pt-act-btn.is-tbl {
+  width: auto;
+  padding: 0 7px;
+  font-size: 11px;
+  color: #15803d;
+  border-color: rgba(21, 128, 61, 0.28);
+  background: rgba(22, 163, 74, 0.08);
+}
+html[data-theme="dark"] .ef-ans-pt-act-btn.is-tbl {
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.30);
+  background: rgba(22, 163, 74, 0.18);
+}
+.ef-ans-pt-tbl-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: rgba(22, 163, 74, 0.08);
+  border: 1px dashed rgba(21, 128, 61, 0.42);
+  font-size: 12px;
+  font-weight: 700;
+  color: #166534;
+}
+html[data-theme="dark"] .ef-ans-pt-tbl-pill {
+  background: rgba(22, 163, 74, 0.15);
+  border-color: rgba(74, 222, 128, 0.38);
+  color: #bbf7d0;
+}
+.ef-ans-pt-tbl-pill-acts {
+  display: inline-flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.ef-ans-pt-tbl-pill-btn {
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 7px;
+  border: 1px solid rgba(21, 128, 61, 0.30);
+  background: var(--surface, #ffffff);
+  color: #166534;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme="dark"] .ef-ans-pt-tbl-pill-btn {
+  background: rgba(15, 23, 42, 0.85);
+  color: #86efac;
+  border-color: rgba(74, 222, 128, 0.34);
+}
+.ef-ans-pt-tbl-pill-btn.is-del {
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.30);
+}
+html[data-theme="dark"] .ef-ans-pt-tbl-pill-btn.is-del {
+  color: #fca5a5;
+}
+
+/* Comparison Table Builder Modal */
+.ef105-cmp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 2px 1px;
+}
+.ef105-cmp-row {
+  display: grid;
+  gap: 6px;
+  align-items: center;
+}
+.ef105-cmp-row.is-head .ef93-input {
+  font-weight: 800;
+  background: rgba(22, 163, 74, 0.08);
+  border-color: rgba(21, 128, 61, 0.35);
+}
+html[data-theme="dark"] .ef105-cmp-row.is-head .ef93-input {
+  background: rgba(22, 163, 74, 0.16);
+  border-color: rgba(74, 222, 128, 0.34);
+}
+.ef105-cmp-style-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ef105-cmp-style-btn {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border, rgba(15, 23, 42, 0.14));
+  background: var(--surface, #ffffff);
+  color: var(--ink-main, #0f172a);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+html[data-theme="dark"] .ef105-cmp-style-btn {
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+.ef105-cmp-style-btn.is-active {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
+}
+
+/* Official Comparison Table on Answer Paper & Print/PDF */
+.ans-sub-line {
+  padding-right: 18px;
+}
+.ans-exam-paper.is-ltr .ans-sub-line {
+  padding-right: 0;
+  padding-left: 18px;
+}
+.ans-cmp-table-wrap {
+  width: 100%;
+  flex-basis: 100%;
+  margin: 5px 0 7px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+.ans-cmp-table {
+  width: 96%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  direction: rtl;
+  font-size: 0.94em;
+  line-height: 1.45;
+  background: #ffffff;
+  color: #000000;
+}
+.ans-exam-paper.is-ltr .ans-cmp-table {
+  direction: ltr;
+}
+.ans-cmp-table th,
+.ans-cmp-table td {
+  border: 1.15px solid #475569;
+  padding: 5px 8px;
+  text-align: center;
+  vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.ans-cmp-table tbody td {
+  text-align: right;
+  font-weight: 500;
+  color: #000000;
+  background: #ffffff;
+}
+.ans-exam-paper.is-ltr .ans-cmp-table tbody td {
+  text-align: left;
+}
+.ans-cmp-table thead th {
+  font-weight: 800;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.ans-cmp-table.is-style-green thead th {
+  background: #4e9a45 !important;
+  color: #ffffff !important;
+  border-color: #3f8137;
+}
+.ans-cmp-table.is-style-green tbody td {
+  border-color: #9ca3af;
+}
+.ans-cmp-table.is-style-bw thead th {
+  background: #e5e7eb !important;
+  color: #000000 !important;
+  border-color: #000000;
+}
+.ans-cmp-table.is-style-bw tbody td {
+  border-color: #000000;
+}
+.ans-cmp-table.is-style-navy thead th {
+  background: #1e3a5f !important;
+  color: #ffffff !important;
+  border-color: #162c48;
+}
+.ans-cmp-table.is-style-navy tbody td {
+  border-color: #94a3b8;
+}
+#ansQDirectText,
+.ans-br-txt {
+  unicode-bidi: plaintext;
+}
+/* === [MOD-10.5.1 & MOD-10.5.2 END] === */
+
 /* === [MOD-10.3.1 START] Comfortable Mobile/Tablet Touch Targets (>= 36px) === */
 .top-brand-bar .btn-float,
 .top-brand-bar .btn-float.btn-sm,
@@ -15366,7 +15632,7 @@ html.theme-spreading::view-transition-new(root) {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v10.4)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v10.5)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -15406,12 +15672,12 @@ html.theme-spreading::view-transition-new(root) {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v10.4</span>
+                <span class="brand-sub">v10.5</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -15538,11 +15804,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v10.4</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v10.5</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -15701,11 +15967,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -15934,11 +16200,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -16018,11 +16284,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.6 START] --><span class="brand-name">حلول الأسئلة</span><!-- === [MOD-10.2.6 END] === -->
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -16184,11 +16450,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -16685,11 +16951,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -17164,11 +17430,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -17616,11 +17882,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -17932,11 +18198,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -18235,11 +18501,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v10.4</span>
+                <span class="brand-sub">ExaForm &bull; v10.5</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.4</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.5</span>
               </div>
             </div>
           </div>
@@ -45737,13 +46003,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       }
       const payload = {
         app: 'ExaForm',
-        version: '10.4',
+        version: '10.5',
         exportedAt: new Date().toISOString(),
         keysCount: itemCount,
         data: dump
       };
       const jsonStr = JSON.stringify(payload, null, 2);
-      const fname = 'ExaForm_FullBackup_v10.4_' + new Date().toISOString().slice(0, 10) + '.json';
+      const fname = 'ExaForm_FullBackup_v10.5_' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
         window.ExaFormNative.saveBase64File(fname, 'application/json', b64);
@@ -46335,6 +46601,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           <button type="button" class="ef93-tool-chip" id="ansInsFracBtn">+ كسر {بسط/مقام}</button>
           <button type="button" class="ef93-tool-chip" id="ansInsChemBtn">+ سهم معادلة</button>
           <button type="button" class="ef93-tool-chip" id="ansInsPtrBtn">+ سهم للرسم</button>
+          <!-- === [MOD-10.5.1 START] Insert Comparison Table Button (Direct Mode) === -->
+          <button type="button" class="ef93-tool-chip" id="ansInsCmpTblBtn" style="border-color:rgba(21,128,61,0.38);color:#15803d;">+ جدول مقارنة</button>
+          <!-- === [MOD-10.5.1 END] === -->
         </div>
         <!-- === [MOD-10.1.6 START] Touch-Friendly Answer Position & Quick Clean Controls === -->
         <div class="ef101-ans-pos-bar" id="ef101AnsPosBar" style="justify-content:space-between;">
@@ -46357,6 +46626,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             <button type="button" class="ef-ans-edmode-btn" id="efAnsModeFreeBtn" data-ans-edmode="free">نص حر</button>
           </div>
         </div>
+        <!-- === [MOD-10.5.2 START] Points Numbering Style Selector === -->
+        <div class="ef-ans-pt-style-bar" id="efAnsPointsStyleBar" style="display:none;">
+          <span style="font-size:11.5px;font-weight:800;color:var(--ink-muted,#64748b);">ترقيم الحقول:</span>
+          <div class="ef-ans-pt-style-chips" id="efAnsPtStyleChips">
+            <button type="button" class="ef-ans-pt-style-chip is-active" data-pt-style="ar-dash">١-</button>
+            <button type="button" class="ef-ans-pt-style-chip" data-pt-style="ar-paren">١)</button>
+            <button type="button" class="ef-ans-pt-style-chip" data-pt-style="ar-letter">أ/</button>
+            <button type="button" class="ef-ans-pt-style-chip" data-pt-style="none">بدون</button>
+          </div>
+        </div>
+        <!-- === [MOD-10.5.2 END] === -->
         <div class="ef-ans-pts-list" id="efAnsPointsList" style="display:none;"></div>
         <textarea class="ef93-textarea" id="ansQDirectText" dir="rtl" autocomplete="off" spellcheck="false" style="min-height:145px;text-align:right;" placeholder="اكتب الإجابة هنا مباشرة...&#10;١- &#10;٢- "></textarea>
         <!-- === [MOD-10.4.1 END] === -->
@@ -46370,6 +46650,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           <button type="button" class="ef93-tool-chip" id="ansBrInsFracBtn">+ كسر</button>
           <button type="button" class="ef93-tool-chip" id="ansBrInsChemBtn">+ سهم معادلة</button>
           <button type="button" class="ef93-tool-chip" id="ansBrInsPtrBtn">+ سهم للرسم</button>
+          <!-- === [MOD-10.5.1 START] Insert Comparison Table Button (Branches Mode) === -->
+          <button type="button" class="ef93-tool-chip" id="ansBrInsCmpTblBtn" style="border-color:rgba(21,128,61,0.38);color:#15803d;">+ جدول مقارنة</button>
+          <!-- === [MOD-10.5.1 END] === -->
         </div>
         <div id="ansQBranchesList" style="display:flex;flex-direction:column;gap:8px;"></div>
         <button type="button" class="ef93-btn" id="ansBtnAddBranch">+ إضافة فرع</button>
@@ -46411,6 +46694,41 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   </div>
 </div>
 <!-- === [MOD-9.5.2 END] === -->
+
+<!-- === [MOD-10.5.1 START] Comparison Table Builder Modal for Answers === -->
+<div class="ef93-modal-overlay" id="ef105CmpTableModal" role="dialog" aria-modal="true" aria-labelledby="ef105CmpTitle" style="z-index:10050;">
+  <div class="ef93-modal-box is-wide" style="max-width:540px;">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title" id="ef105CmpTitle">إضافة جدول مقارنة</h3>
+      <button type="button" class="ef93-modal-close" id="ef105CmpClose" aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="ef93-modal-body" style="gap:10px;">
+      <div>
+        <label class="ef93-label" for="ef105CmpCaption">عنوان المقارنة أعلى الجدول (اختياري):</label>
+        <input type="text" class="ef93-input" id="ef105CmpCaption" placeholder="مثلاً: بذرة الذرة وبذرة الفاصوليا :" autocomplete="off" />
+      </div>
+      <div class="ef105-cmp-style-row">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="ef93-label" style="margin:0;">لون الترويسة:</span>
+          <button type="button" class="ef105-cmp-style-btn is-active" data-cmp-style="green" style="color:#15803d;">أخضر</button>
+          <button type="button" class="ef105-cmp-style-btn" data-cmp-style="bw">رسمي (أسود)</button>
+          <button type="button" class="ef105-cmp-style-btn" data-cmp-style="navy" style="color:#1e3a5f;">أزرق</button>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="ef93-btn" id="ef105CmpAddCol" style="min-height:34px;padding:4px 10px;font-size:12px;">+ عمود</button>
+          <button type="button" class="ef93-btn" id="ef105CmpDelCol" style="min-height:34px;padding:4px 10px;font-size:12px;">- عمود</button>
+        </div>
+      </div>
+      <div class="ef105-cmp-grid" id="ef105CmpGrid"></div>
+      <button type="button" class="ef93-btn" id="ef105CmpAddRow" style="min-height:38px;">+ إضافة صف مقارنة جديد</button>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" id="ef105CmpCancel">إلغاء</button>
+      <button type="button" class="ef93-btn is-primary" id="ef105CmpSave">إدراج جدول المقارنة</button>
+    </div>
+  </div>
+</div>
+<!-- === [MOD-10.5.1 END] === -->
 
 <!-- === [MOD-10.0.2 - MOD-10.0.4 START] v10.0 Modals (Clone Variant, Confirm Delete, Target Marks) === -->
 <div class="ef93-modal-overlay" id="ef10AnsCloneModal" role="dialog" aria-modal="true" aria-labelledby="ef10CloneTitle">
@@ -46924,6 +47242,78 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return h;
   }
 
+  /* === [MOD-10.5.1 START] Comparison Table Parser, Serializer & Paper Renderer === */
+  const ANS_CMP_TOKEN_RE = /\[\[جدول(?::(green|bw|navy))?\|([^\]]+)\]\]/;
+
+  function parseAnsCmpToken(tokenStr) {
+    const m = String(tokenStr || '').match(ANS_CMP_TOKEN_RE);
+    if (!m) return null;
+    const style = m[1] || 'green';
+    const parts = m[2].split('||');
+    if (!parts.length) return null;
+    const headers = parts[0].split('|').map((c) => c.trim());
+    const colCount = Math.max(2, Math.min(4, headers.length));
+    while (headers.length < colCount) headers.push('');
+    const rows = parts.slice(1).map((rStr) => {
+      const cells = rStr.split('|').map((c) => c.trim());
+      while (cells.length < colCount) cells.push('');
+      return cells.slice(0, colCount);
+    }).filter((r) => r.some((c) => c !== ''));
+    return { style, headers: headers.slice(0, colCount), rows };
+  }
+
+  function serializeAnsCmpToken(data) {
+    const style = (data && ['green', 'bw', 'navy'].includes(data.style)) ? data.style : 'green';
+    const cleanCell = (s) => String(s || '').replace(/\|/g, '،').replace(/[\[\]]/g, '').replace(/\r?\n/g, ' ').trim();
+    const hdrs = (data.headers || ['', '']).map(cleanCell);
+    const rows = (data.rows || []).map((r) => r.map(cleanCell)).filter((r) => r.some(Boolean));
+    const body = [hdrs.join('|')].concat(rows.map((r) => r.join('|'))).join('||');
+    return '[[جدول:' + style + '|' + body + ']]';
+  }
+
+  function summarizeAnsCmpText(rawText) {
+    return String(rawText || '').replace(/\[\[جدول(?::(?:green|bw|navy))?\|([^\]]+)\]\]/g, (_, payload) => {
+      const firstRow = String(payload || '').split('||')[0] || '';
+      const cols = firstRow.split('|').map((x) => x.trim()).filter(Boolean);
+      return '[جدول مقارنة: ' + (cols.length ? cols.join(' × ') : 'مقارنة') + ']';
+    });
+  }
+
+  function renderAnsCmpTableHtml(tokenStr, useAr) {
+    const parsed = parseAnsCmpToken(tokenStr);
+    if (!parsed) return '';
+    const thead = '<thead><tr>' + parsed.headers.map((h) => '<th>' + formatAnsRich(h || '—', useAr) + '</th>').join('') + '</tr></thead>';
+    const tbody = '<tbody>' + (parsed.rows.length ? parsed.rows : [parsed.headers.map(() => '')]).map((r) =>
+      '<tr>' + r.map((c) => '<td>' + formatAnsRich(c, useAr) + '</td>').join('') + '</tr>'
+    ).join('') + '</tbody>';
+    return '<div class="ans-cmp-table-wrap"><table class="ans-cmp-table is-style-' + parsed.style + '">' + thead + tbody + '</table></div>';
+  }
+
+  function renderAnsLinesHtml(rawText, layout, useAr) {
+    const rawLines = String(rawText || '').split('\n').filter((x) => x.trim() !== '');
+    if (!rawLines.length) return '';
+    const isHoriz = layout === 'horizontal' || layout === 'inline';
+    return rawLines.map((ln) => {
+      const isSub = /^\s{2,}/.test(ln);
+      const trimmed = ln.trim();
+      const tblMatch = trimmed.match(ANS_CMP_TOKEN_RE);
+      if (tblMatch) {
+        const before = trimmed.slice(0, tblMatch.index).trim();
+        const after = trimmed.slice(tblMatch.index + tblMatch[0].length).trim();
+        let out = '';
+        if (before) out += '<div class="ans-line-item' + (isSub ? ' ans-sub-line' : '') + '">' + formatAnsRich(before, useAr) + '</div>';
+        out += renderAnsCmpTableHtml(tblMatch[0], useAr);
+        if (after) out += '<div class="ans-line-item' + (isSub ? ' ans-sub-line' : '') + '">' + formatAnsRich(after, useAr) + '</div>';
+        return out;
+      }
+      if (isHoriz && !isSub) {
+        return '<span>' + formatAnsRich(trimmed, useAr) + '</span>';
+      }
+      return '<div class="ans-line-item' + (isSub ? ' ans-sub-line' : '') + '">' + formatAnsRich(trimmed, useAr) + '</div>';
+    }).join('');
+  }
+  /* === [MOD-10.5.1 END] === */
+
   function syncAnsHeaderInputs(st) {
     const map = [
       ['ansEdAdmin', st.admin], ['ansEdSchool', st.school],
@@ -46966,9 +47356,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       const prefix = st.isEn ? `Q${qNum} /` : (st.prefixMode === 'gs' ? `ج س${qNum} /` : `س${qNum} /`);
       let previewTxt = '';
       if (q.mode === 'branches' && Array.isArray(q.branches) && q.branches.length) {
-        previewTxt = q.branches.map((b, bi) => `${b.label || (st.isEn ? String.fromCharCode(65 + bi) : AR_LETTERS[bi]) || fmt(bi + 1)}/ ${(b.text || '').replace(/\n/g, '  ')}`).join('\n');
+        previewTxt = q.branches.map((b, bi) => `${b.label || (st.isEn ? String.fromCharCode(65 + bi) : AR_LETTERS[bi]) || fmt(bi + 1)}/ ${summarizeAnsCmpText(b.text || '').replace(/\n/g, '  ')}`).join('\n');
       } else {
-        previewTxt = (q.text || '(فارغ — اضغط للتعديل)');
+        previewTxt = summarizeAnsCmpText(q.text || '') || '(فارغ — اضغط للتعديل)';
       }
       const modeTag = q.mode === 'branches' ? 'أفرع' : (q.layout === 'inline' ? 'بجانب العنوان' : (q.layout === 'horizontal' ? 'أفقي' : 'عمودي'));
       return `<div class="ans-q-card" data-ed-q="${idx}">
@@ -47008,34 +47398,34 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       const prefix = st.isEn ? `Q${qNum} /` : (st.prefixMode === 'gs' ? `ج س${qNum}/` : `س${qNum} /`);
       let mainHtml = '';
 
+      /* === [MOD-10.5.1 START] Render Comparison Tables & Indented Sub-Lines in Answers Paper === */
       if (q.mode === 'branches' && Array.isArray(q.branches) && q.branches.length) {
         const brHtml = q.branches.map((b, bi) => {
           const bLbl = (b.label || (st.isEn ? String.fromCharCode(65 + bi) : AR_LETTERS[bi]) || fmt(bi + 1)) + ' /';
-          const lines = String(b.text || '').split('\n').filter((x) => x.trim() !== '');
-          const inner = b.layout === 'horizontal'
-            ? lines.map((ln) => `<span>${formatAnsRich(ln, useAr)}</span>`).join('')
-            : lines.map((ln) => `<div class="ans-line-item">${formatAnsRich(ln, useAr)}</div>`).join('');
+          const hasTbl = ANS_CMP_TOKEN_RE.test(String(b.text || ''));
+          const effLayout = (b.layout === 'horizontal' && !hasTbl) ? 'horizontal' : 'vertical';
+          const inner = renderAnsLinesHtml(b.text || '', effLayout, useAr);
           return `<div class="ans-branch-row">
             <span class="ans-branch-lbl">${esc(bLbl)}</span>
-            <div class="ans-branch-content ${b.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">............</span>'}</div>
+            <div class="ans-branch-content ${effLayout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">............</span>'}</div>
           </div>`;
         }).join('');
         const marksTag = (q.marks && String(q.marks).trim()) ? `<span class="ans-q-marks-tag">(${esc(fmt(String(q.marks).trim()))})</span>` : '';
         mainHtml = `<div class="ans-q-head ans-q-head-bar"><span class="ans-q-prefix">${esc(prefix)}</span>${marksTag}</div>${brHtml}`;
       } else {
-        const lines = String(q.text || '').split('\n').filter((x) => x.trim() !== '');
-        if (q.layout === 'inline') {
-          const inner = lines.map((ln) => `<span>${formatAnsRich(ln, useAr)}</span>`).join('');
+        const hasTbl = ANS_CMP_TOKEN_RE.test(String(q.text || ''));
+        const effLayout = hasTbl ? 'vertical' : (q.layout || 'vertical');
+        if (effLayout === 'inline') {
+          const inner = renderAnsLinesHtml(q.text || '', 'inline', useAr);
           const marksTag = (q.marks && String(q.marks).trim()) ? `<span class="ans-q-marks-tag">(${esc(fmt(String(q.marks).trim()))})</span>` : '';
           mainHtml = `<div class="ans-q-head is-inline-row ans-q-head-bar"><span class="ans-q-prefix">${esc(prefix)}</span><div class="ans-q-body is-inline-body is-horiz">${inner || '<span style="color:#94a3b8;">............</span>'}</div>${marksTag}</div>`;
         } else {
           const marksTag = (q.marks && String(q.marks).trim()) ? `<span class="ans-q-marks-tag">(${esc(fmt(String(q.marks).trim()))})</span>` : '';
-          const inner = q.layout === 'horizontal'
-            ? lines.map((ln) => `<span>${formatAnsRich(ln, useAr)}</span>`).join('')
-            : lines.map((ln) => `<div class="ans-line-item">${formatAnsRich(ln, useAr)}</div>`).join('');
-          mainHtml = `<div class="ans-q-head ans-q-head-bar"><span class="ans-q-prefix">${esc(prefix)}</span>${marksTag}</div><div class="ans-q-body ${q.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">............</span>'}</div>`;
+          const inner = renderAnsLinesHtml(q.text || '', effLayout, useAr);
+          mainHtml = `<div class="ans-q-head ans-q-head-bar"><span class="ans-q-prefix">${esc(prefix)}</span>${marksTag}</div><div class="ans-q-body ${effLayout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">............</span>'}</div>`;
         }
       }
+      /* === [MOD-10.5.1 END] === */
 
       let rowContent = mainHtml;
       if (q.img) {
@@ -47640,11 +48030,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       imgOpts.style.display = 'none';
     }
     renderAnsBranchesEditor();
-    /* === [MOD-10.4.1 START] Auto-Activate Structured Per-Point Rows on Modal Open === */
+    /* === [MOD-10.5.2 START] Preserve Saved Structured Points on Modal Open === */
     if (typeof window.efInitAnsPointsEditor === 'function') {
-      window.efInitAnsPointsEditor(directTa.value || '');
+      window.efInitAnsPointsEditor(directTa.value || '', editingQDraft);
     }
-    /* === [MOD-10.4.1 END] === */
+    /* === [MOD-10.5.2 END] === */
     document.getElementById('ef94AnsQModal').classList.add('is-open');
   }
 
@@ -47836,12 +48226,38 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
   });
 
-  /* === [MOD-10.4.1 START] Structured Per-Point Editor Controller & Toolbar Integration === */
+  /* === [MOD-10.5.1, MOD-10.5.2 & MOD-10.5.3 START] Non-Splitting Points Editor + Comparison Table Builder + Smart Free-Text Number Cursor === */
   let efAnsEdMode = 'free';
+  let efAnsPtStyle = 'ar-dash'; // 'ar-dash' | 'ar-paren' | 'ar-letter' | 'none'
   let efAnsPointsArr = [];
   let efAnsActivePtIdx = 0;
+  let efAnsFreeDirty = false;
 
-  const PT_LINE_RE = /^\s*([٠-٩0-9]+\s*[-.\/)\u2013]|(?:أ|ب|ج|د|هـ|ه|و|[A-Za-z])\s*[-.\/)])\s*(.*)$/;
+  // Match ONLY top-level (non-indented, max 1 leading space) point markers so indented sub-lines (1, 2, 3) NEVER split!
+  const PT_TOP_LINE_RE = /^\s?([٠-٩0-9]+\s*[-.\/)\u2013]|(?:أ|ب|ج|د|هـ|ه|و|[A-Za-z])\s*[-.\/)])\s*(.*)$/;
+
+  function makePtPrefix(idx, style) {
+    const st = style || efAnsPtStyle || 'ar-dash';
+    if (st === 'none') return '';
+    if (st === 'ar-paren') return toAr(idx + 1) + ')';
+    if (st === 'ar-letter') return (AR_LETTERS[idx] || toAr(idx + 1)) + '/';
+    return toAr(idx + 1) + '-';
+  }
+
+  function detectPtStyleFromArr(arr) {
+    if (!Array.isArray(arr) || !arr.length) return 'ar-dash';
+    const p0 = String(arr[0].prefix || '').trim();
+    if (!p0) return 'none';
+    if (/^(?:أ|ب|ج|د|هـ|ه|و)/.test(p0)) return 'ar-letter';
+    if (p0.includes(')')) return 'ar-paren';
+    return 'ar-dash';
+  }
+
+  function syncPtStyleButtons() {
+    document.querySelectorAll('#efAnsPtStyleChips [data-pt-style]').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-pt-style') === efAnsPtStyle);
+    });
+  }
 
   function parseTextToAnsPoints(rawText) {
     const rawLines = String(rawText || '').split('\n');
@@ -47850,48 +48266,96 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     rawLines.forEach((ln) => {
       const t = ln.trim();
       if (!t) return;
-      const m = t.match(PT_LINE_RE);
+      const isIndentedSub = /^\s{2,}/.test(ln);
+      const tblOnly = ANS_CMP_TOKEN_RE.test(t) && t.replace(ANS_CMP_TOKEN_RE, '').trim() === '';
+      if (tblOnly && pts.length) {
+        if (!pts[pts.length - 1].table) {
+          pts[pts.length - 1].table = t.match(ANS_CMP_TOKEN_RE)[0];
+        } else {
+          pts[pts.length - 1].text = (pts[pts.length - 1].text ? pts[pts.length - 1].text + '\n' : '') + t;
+        }
+        return;
+      }
+      if (isIndentedSub && pts.length) {
+        pts[pts.length - 1].text = (pts[pts.length - 1].text ? pts[pts.length - 1].text + '\n' : '') + t;
+        return;
+      }
+      const m = ln.match(PT_TOP_LINE_RE);
       if (m) {
         matchedCount++;
         let pfx = m[1].replace(/\s+/g, '');
         let body = (m[2] || '').trim();
-        /* Preserve empty () marker cleanly if present at start of body */
+        let tbl = '';
+        const tm = body.match(ANS_CMP_TOKEN_RE);
+        if (tm) {
+          tbl = tm[0];
+          body = body.replace(ANS_CMP_TOKEN_RE, '').trim();
+        }
         if (/^\(\s*\)$/.test(body)) { pfx = pfx + ' ( )'; body = ''; }
-        pts.push({ prefix: pfx, text: body });
+        pts.push({ prefix: pfx, text: body, table: tbl });
       } else if (pts.length) {
         pts[pts.length - 1].text = (pts[pts.length - 1].text ? pts[pts.length - 1].text + '\n' : '') + t;
       } else {
-        pts.push({ prefix: toAr(pts.length + 1) + '-', text: t });
+        let body = t;
+        let tbl = '';
+        const tm = body.match(ANS_CMP_TOKEN_RE);
+        if (tm) {
+          tbl = tm[0];
+          body = body.replace(ANS_CMP_TOKEN_RE, '').trim();
+        }
+        pts.push({ prefix: makePtPrefix(pts.length, efAnsPtStyle), text: body, table: tbl });
       }
     });
     return { pts, matchedCount };
   }
 
-  function renumberNumericPoints() {
-    const isAllNum = efAnsPointsArr.length > 0 && efAnsPointsArr.every((p) => /^[٠-٩0-9]+[-.\/)\u2013]/.test(p.prefix));
-    if (!isAllNum) return;
-    const useAr = /[٠-٩]/.test(efAnsPointsArr[0].prefix);
-    const sepMatch = efAnsPointsArr[0].prefix.match(/([-.\/)\u2013])/);
-    const sep = sepMatch ? sepMatch[1] : '-';
+  function applyPtStyleToAll(style) {
+    efAnsPtStyle = style || 'ar-dash';
+    syncPtStyleButtons();
     efAnsPointsArr.forEach((p, i) => {
-      const hasParen = p.prefix.includes('( )');
-      p.prefix = (useAr ? toAr(i + 1) : String(i + 1)) + sep + (hasParen ? ' ( )' : '');
+      const hasParen = String(p.prefix || '').includes('( )');
+      const base = makePtPrefix(i, efAnsPtStyle);
+      p.prefix = base ? (base + (hasParen ? ' ( )' : '')) : '';
     });
+  }
+
+  function renumberNumericPoints() {
+    applyPtStyleToAll(efAnsPtStyle);
   }
 
   function syncAnsPointsToTextarea() {
     const ta = document.getElementById('ansQDirectText');
     if (!ta) return;
     ta.value = efAnsPointsArr.map((p) => {
-      const b = String(p.text || '').trim();
-      return b ? (p.prefix + ' ' + b) : p.prefix;
+      const rawLines = String(p.text || '').split('\n');
+      const firstLine = (rawLines[0] || '').trim();
+      const subLines = rawLines.slice(1).map((s) => s.trim()).filter(Boolean);
+      const pfx = String(p.prefix || '').trim();
+      let block = '';
+      if (pfx) {
+        // Avoid accidental duplicate prefix only when user typed the exact same prefix at start of line 1
+        const escapedPfx = pfx.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const dupRe = new RegExp('^' + escapedPfx + '\\s+');
+        const cleanFirst = dupRe.test(firstLine) ? firstLine.replace(dupRe, '') : firstLine;
+        block = cleanFirst ? (pfx + ' ' + cleanFirst) : pfx;
+      } else {
+        block = firstLine;
+      }
+      if (subLines.length) {
+        block += (block ? '\n' : '') + subLines.map((s) => '  ' + s).join('\n');
+      }
+      if (p.table && ANS_CMP_TOKEN_RE.test(p.table)) {
+        block += (block ? '\n  ' : '') + p.table;
+      }
+      return block;
     }).join('\n');
+    efAnsFreeDirty = false;
   }
 
   function autoGrowPtInput(el) {
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = Math.max(38, Math.min(120, el.scrollHeight)) + 'px';
+    el.style.height = Math.max(40, Math.min(180, el.scrollHeight)) + 'px';
   }
 
   function renderAnsPointsRows(focusIdx) {
@@ -47899,29 +48363,35 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (!host) return;
     host.innerHTML = '';
     efAnsPointsArr.forEach((pt, idx) => {
-      const row = document.createElement('div');
-      row.className = 'ef-ans-pt-row';
-      row.setAttribute('data-pt-idx', String(idx));
+      const card = document.createElement('div');
+      card.className = 'ef-ans-pt-card';
+      card.setAttribute('data-pt-idx', String(idx));
 
-      const badge = document.createElement('span');
-      badge.className = 'ef-ans-pt-badge';
-      badge.textContent = pt.prefix;
-      badge.title = 'اضغط للكتابة في هذه النقطة';
+      const mainRow = document.createElement('div');
+      mainRow.className = 'ef-ans-pt-main';
+
+      if (pt.prefix) {
+        const badge = document.createElement('span');
+        badge.className = 'ef-ans-pt-badge';
+        badge.textContent = pt.prefix;
+        badge.title = 'اضغط للكتابة في هذه النقطة';
+        badge.addEventListener('click', () => {
+          efAnsActivePtIdx = idx;
+          inp.focus();
+          try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
+        });
+        mainRow.appendChild(badge);
+      }
 
       const inp = document.createElement('textarea');
       inp.rows = 1;
       inp.className = 'ef-ans-pt-input';
       inp.value = pt.text || '';
-      inp.placeholder = 'اكتب إجابة النقطة ' + toAr(idx + 1) + ' هنا...';
+      inp.placeholder = 'اكتب إجابة النقطة ' + toAr(idx + 1) + ' (يمكنك كتابة أرقام وتعداد فرعي بحرية)...';
       inp.setAttribute('aria-label', 'إجابة النقطة ' + toAr(idx + 1));
       inp.setAttribute('autocomplete', 'off');
       inp.setAttribute('spellcheck', 'false');
 
-      badge.addEventListener('click', () => {
-        efAnsActivePtIdx = idx;
-        inp.focus();
-        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (_) {}
-      });
       inp.addEventListener('focus', () => {
         efAnsActivePtIdx = idx;
         lastFocusedAnsTextarea = inp;
@@ -47932,6 +48402,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         }
       });
       inp.addEventListener('input', () => {
+        // NEVER split or mutate user-typed numbers/sub-points inside a point field!
         efAnsPointsArr[idx].text = inp.value;
         autoGrowPtInput(inp);
         syncAnsPointsToTextarea();
@@ -47939,6 +48410,23 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
       const acts = document.createElement('div');
       acts.className = 'ef-ans-pt-acts';
+
+      const tblB = document.createElement('button');
+      tblB.type = 'button';
+      tblB.className = 'ef-ans-pt-act-btn is-tbl';
+      tblB.textContent = pt.table ? 'تعديل جدول' : '+ جدول';
+      tblB.title = pt.table ? 'تعديل جدول المقارنة لهذه النقطة' : 'إضافة جدول مقارنة لهذه النقطة';
+      tblB.addEventListener('click', () => {
+        efAnsActivePtIdx = idx;
+        openCmpTableBuilder({
+          mode: 'point',
+          ptIdx: idx,
+          existingToken: pt.table || '',
+          existingCaption: pt.text || ''
+        });
+      });
+      acts.appendChild(tblB);
+
       if (idx > 0) {
         const upB = document.createElement('button');
         upB.type = 'button'; upB.className = 'ef-ans-pt-act-btn'; upB.textContent = '↑'; upB.title = 'نقل لأعلى';
@@ -47961,16 +48449,47 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       delB.type = 'button'; delB.className = 'ef-ans-pt-act-btn is-del'; delB.textContent = '×'; delB.title = 'حذف النقطة';
       delB.addEventListener('click', () => {
         efAnsPointsArr.splice(idx, 1);
-        if (!efAnsPointsArr.length) efAnsPointsArr.push({ prefix: toAr(1) + '-', text: '' });
+        if (!efAnsPointsArr.length) efAnsPointsArr.push({ prefix: makePtPrefix(0, efAnsPtStyle), text: '', table: '' });
         renumberNumericPoints(); syncAnsPointsToTextarea();
         renderAnsPointsRows(Math.max(0, idx - 1));
       });
       acts.appendChild(delB);
 
-      row.appendChild(badge);
-      row.appendChild(inp);
-      row.appendChild(acts);
-      host.appendChild(row);
+      mainRow.appendChild(inp);
+      mainRow.appendChild(acts);
+      card.appendChild(mainRow);
+
+      if (pt.table && ANS_CMP_TOKEN_RE.test(pt.table)) {
+        const parsedTbl = parseAnsCmpToken(pt.table);
+        const pill = document.createElement('div');
+        pill.className = 'ef-ans-pt-tbl-pill';
+        const lbl = document.createElement('span');
+        const hTxt = parsedTbl ? parsedTbl.headers.filter(Boolean).join(' × ') : 'جدول مقارنة';
+        const rCnt = parsedTbl ? parsedTbl.rows.length : 0;
+        lbl.textContent = 'جدول مقارنة: ' + (hTxt || 'عمودان') + ' (' + toAr(rCnt) + ' صف)';
+        const pActs = document.createElement('div');
+        pActs.className = 'ef-ans-pt-tbl-pill-acts';
+        const edBtn = document.createElement('button');
+        edBtn.type = 'button'; edBtn.className = 'ef-ans-pt-tbl-pill-btn'; edBtn.textContent = 'تعديل';
+        edBtn.addEventListener('click', () => {
+          efAnsActivePtIdx = idx;
+          openCmpTableBuilder({ mode: 'point', ptIdx: idx, existingToken: pt.table, existingCaption: pt.text || '' });
+        });
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button'; rmBtn.className = 'ef-ans-pt-tbl-pill-btn is-del'; rmBtn.textContent = 'حذف';
+        rmBtn.addEventListener('click', () => {
+          efAnsPointsArr[idx].table = '';
+          syncAnsPointsToTextarea();
+          renderAnsPointsRows(idx);
+        });
+        pActs.appendChild(edBtn);
+        pActs.appendChild(rmBtn);
+        pill.appendChild(lbl);
+        pill.appendChild(pActs);
+        card.appendChild(pill);
+      }
+
+      host.appendChild(card);
       autoGrowPtInput(inp);
 
       if (focusIdx === idx) {
@@ -47982,21 +48501,31 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
   }
 
-  function setAnsDirectEditorMode(mode, focusIdx) {
+  function setAnsDirectEditorMode(mode, focusIdx, preserveExistingPoints) {
     const ptsHost = document.getElementById('efAnsPointsList');
+    const styleBar = document.getElementById('efAnsPointsStyleBar');
     const ta = document.getElementById('ansQDirectText');
     efAnsEdMode = mode === 'points' ? 'points' : 'free';
     document.querySelectorAll('#efAnsDirectModeBar [data-ans-edmode]').forEach((b) => {
       b.classList.toggle('is-active', b.getAttribute('data-ans-edmode') === efAnsEdMode);
     });
     if (efAnsEdMode === 'points') {
-      const parsed = parseTextToAnsPoints(ta ? ta.value : '');
-      efAnsPointsArr = parsed.pts.length ? parsed.pts : [{ prefix: toAr(1) + '-', text: '' }];
+      if (!preserveExistingPoints && (efAnsFreeDirty || !efAnsPointsArr.length)) {
+        const parsed = parseTextToAnsPoints(ta ? ta.value : '');
+        efAnsPointsArr = parsed.pts.length ? parsed.pts : [{ prefix: makePtPrefix(0, efAnsPtStyle), text: '', table: '' }];
+        efAnsPtStyle = detectPtStyleFromArr(efAnsPointsArr);
+      }
+      if (!efAnsPointsArr.length) {
+        efAnsPointsArr = [{ prefix: makePtPrefix(0, efAnsPtStyle), text: '', table: '' }];
+      }
+      syncPtStyleButtons();
       syncAnsPointsToTextarea();
+      if (styleBar) styleBar.style.display = 'flex';
       if (ptsHost) ptsHost.style.display = 'flex';
       if (ta) ta.style.display = 'none';
       renderAnsPointsRows(typeof focusIdx === 'number' ? focusIdx : -1);
     } else {
+      if (styleBar) styleBar.style.display = 'none';
       if (ptsHost) ptsHost.style.display = 'none';
       if (ta) {
         ta.style.display = '';
@@ -48005,11 +48534,28 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     }
   }
 
-  window.efInitAnsPointsEditor = function (rawText) {
+  window.efInitAnsPointsEditor = function (rawText, qDraft) {
+    efAnsFreeDirty = false;
+    if (qDraft && Array.isArray(qDraft.points) && qDraft.points.length && qDraft.edMode !== 'free') {
+      efAnsPointsArr = qDraft.points.map((p) => ({
+        prefix: typeof p.prefix === 'string' ? p.prefix : '',
+        text: typeof p.text === 'string' ? p.text : '',
+        table: typeof p.table === 'string' ? p.table : ''
+      }));
+      efAnsPtStyle = qDraft.ptStyle || detectPtStyleFromArr(efAnsPointsArr);
+      setAnsDirectEditorMode('points', -1, true);
+      return;
+    }
     const parsed = parseTextToAnsPoints(rawText);
+    if (qDraft && qDraft.edMode === 'free') {
+      efAnsPointsArr = parsed.pts;
+      setAnsDirectEditorMode('free');
+      return;
+    }
     if (parsed.matchedCount >= 1) {
       efAnsPointsArr = parsed.pts;
-      setAnsDirectEditorMode('points');
+      efAnsPtStyle = detectPtStyleFromArr(efAnsPointsArr);
+      setAnsDirectEditorMode('points', -1, true);
     } else {
       efAnsPointsArr = [];
       setAnsDirectEditorMode('free');
@@ -48017,8 +48563,293 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   };
 
   document.querySelectorAll('#efAnsDirectModeBar [data-ans-edmode]').forEach((b) => {
-    b.addEventListener('click', () => setAnsDirectEditorMode(b.getAttribute('data-ans-edmode')));
+    b.addEventListener('click', () => {
+      const target = b.getAttribute('data-ans-edmode');
+      setAnsDirectEditorMode(target, -1, target === 'points' && !efAnsFreeDirty && efAnsPointsArr.length > 0);
+    });
   });
+
+  document.querySelectorAll('#efAnsPtStyleChips [data-pt-style]').forEach((b) => {
+    b.addEventListener('click', () => {
+      applyPtStyleToAll(b.getAttribute('data-pt-style'));
+      syncAnsPointsToTextarea();
+      renderAnsPointsRows(efAnsActivePtIdx);
+    });
+  });
+
+  document.getElementById('ansQDirectText')?.addEventListener('input', () => {
+    efAnsFreeDirty = true;
+  });
+
+  /* === [MOD-10.5.3 START] Smart Touch Cursor Placement After Numbers in Free Text & Branches === */
+  function snapCursorAfterNumberInTextarea(ta) {
+    if (!ta || document.activeElement !== ta) return;
+    if (ta.selectionStart == null || ta.selectionStart !== ta.selectionEnd) return;
+    const val = ta.value || '';
+    const pos = ta.selectionStart;
+    const lineStart = val.lastIndexOf('\n', Math.max(0, pos - 1)) + 1;
+    let lineEnd = val.indexOf('\n', pos);
+    if (lineEnd === -1) lineEnd = val.length;
+    const line = val.slice(lineStart, lineEnd);
+    const rel = pos - lineStart;
+
+    // 1. Line-start numbering prefix (e.g. "١-", "1)", "أ/", "1.")
+    const pfxMatch = line.match(/^(\s*(?:[٠-٩0-9]+\s*[-.\/)\u2013:]|(?:أ|ب|ج|د|هـ|ه|و|[A-Za-z])\s*[-.\/):]))(\s*)(.*)$/);
+    if (pfxMatch) {
+      const pfxEnd = pfxMatch[1].length;
+      const afterSpace = pfxEnd + pfxMatch[2].length;
+      const rest = pfxMatch[3];
+      if (rel <= pfxEnd || (!rest && rel < afterSpace)) {
+        const scrollTop = ta.scrollTop;
+        let newPos = lineStart + afterSpace;
+        if (!pfxMatch[2]) {
+          ta.value = val.slice(0, lineStart + pfxEnd) + ' ' + val.slice(lineStart + pfxEnd);
+          newPos = lineStart + pfxEnd + 1;
+          ta.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        try { ta.setSelectionRange(newPos, newPos); } catch (_) {}
+        ta.scrollTop = scrollTop;
+        return;
+      }
+    }
+
+    // 2. Inline number token tapped before or inside its digits/punctuation (e.g. "1)", "٢-", "3")
+    const numRe = /[٠-٩0-9]+(?:\s*[-.\/)\u2013:])?/g;
+    let nm;
+    while ((nm = numRe.exec(line)) !== null) {
+      const s = nm.index;
+      const e = s + nm[0].length;
+      if (rel >= s && rel < e) {
+        let target = lineStart + e;
+        if (val[target] === ' ') {
+          target += 1;
+        } else if (/[-.\/)\u2013:]$/.test(nm[0]) && (target === lineEnd || val[target] !== ' ')) {
+          const scrollTop = ta.scrollTop;
+          ta.value = val.slice(0, target) + ' ' + val.slice(target);
+          target += 1;
+          ta.dispatchEvent(new Event('input', { bubbles: true }));
+          try { ta.setSelectionRange(target, target); } catch (_) {}
+          ta.scrollTop = scrollTop;
+          return;
+        }
+        try { ta.setSelectionRange(target, target); } catch (_) {}
+        return;
+      }
+    }
+  }
+
+  function bindSmartNumberCursor(ta) {
+    if (!ta || ta.dataset.efSmartNumBound === '1') return;
+    ta.dataset.efSmartNumBound = '1';
+    let lastSnapTs = 0;
+    const triggerSnap = () => {
+      const now = Date.now();
+      if (now - lastSnapTs < 40) return;
+      lastSnapTs = now;
+      requestAnimationFrame(() => {
+        setTimeout(() => snapCursorAfterNumberInTextarea(ta), 0);
+      });
+    };
+    ta.addEventListener('pointerup', triggerSnap);
+    ta.addEventListener('click', triggerSnap);
+  }
+
+  bindSmartNumberCursor(document.getElementById('ansQDirectText'));
+  /* === [MOD-10.5.3 END] === */
+
+  /* === [MOD-10.5.1 START] Comparison Table Builder Modal Controller === */
+  let ef105CmpTarget = null;
+  let ef105CmpState = { style: 'green', headers: ['', ''], rows: [['', ''], ['', '']] };
+
+  function renderCmpBuilderGrid() {
+    const grid = document.getElementById('ef105CmpGrid');
+    if (!grid) return;
+    const colCount = ef105CmpState.headers.length;
+    const tpl = 'repeat(' + colCount + ', minmax(0, 1fr)) 34px';
+    let out = '<div class="ef105-cmp-row is-head" style="grid-template-columns:' + tpl + ';">';
+    ef105CmpState.headers.forEach((h, ci) => {
+      out += '<input type="text" class="ef93-input ef105-cmp-hdr-inp" data-col="' + ci + '" value="' + esc(h) + '" placeholder="عنوان العمود ' + toAr(ci + 1) + '" autocomplete="off" />';
+    });
+    out += '<span style="font-size:11px;font-weight:800;color:var(--ink-muted,#64748b);text-align:center;">حذف</span></div>';
+
+    ef105CmpState.rows.forEach((r, ri) => {
+      out += '<div class="ef105-cmp-row" data-row="' + ri + '" style="grid-template-columns:' + tpl + ';">';
+      for (let ci = 0; ci < colCount; ci++) {
+        out += '<input type="text" class="ef93-input ef105-cmp-cell-inp" data-row="' + ri + '" data-col="' + ci + '" value="' + esc(r[ci] || '') + '" placeholder="وجه المقارنة ' + toAr(ri + 1) + '" autocomplete="off" />';
+      }
+      out += '<button type="button" class="ef-ans-pt-act-btn is-del ef105-cmp-del-row" data-row="' + ri + '" title="حذف الصف" style="width:34px;height:38px;">×</button></div>';
+    });
+    grid.innerHTML = out;
+  }
+
+  function syncCmpStyleChips() {
+    document.querySelectorAll('#ef105CmpTableModal [data-cmp-style]').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-cmp-style') === ef105CmpState.style);
+    });
+  }
+
+  function openCmpTableBuilder(target) {
+    ef105CmpTarget = target || { mode: 'free' };
+    const capInp = document.getElementById('ef105CmpCaption');
+    const titleEl = document.getElementById('ef105CmpTitle');
+    const saveBtn = document.getElementById('ef105CmpSave');
+    const parsed = target && target.existingToken ? parseAnsCmpToken(target.existingToken) : null;
+    if (parsed) {
+      ef105CmpState = {
+        style: parsed.style || 'green',
+        headers: parsed.headers.slice(),
+        rows: parsed.rows.length ? parsed.rows.map((r) => r.slice()) : [parsed.headers.map(() => '')]
+      };
+      if (titleEl) titleEl.textContent = 'تعديل جدول المقارنة';
+      if (saveBtn) saveBtn.textContent = 'حفظ تعديل الجدول';
+    } else {
+      ef105CmpState = { style: 'green', headers: ['', ''], rows: [['', ''], ['', '']] };
+      if (titleEl) titleEl.textContent = 'إضافة جدول مقارنة';
+      if (saveBtn) saveBtn.textContent = 'إدراج جدول المقارنة';
+    }
+    if (capInp) {
+      const exCap = (target && target.existingCaption) ? String(target.existingCaption) : '';
+      const isMulti = exCap.includes('\n');
+      capInp.value = isMulti ? '' : exCap;
+      capInp.dataset.initVal = capInp.value;
+      capInp.dataset.preserveMulti = isMulti ? '1' : '0';
+      capInp.placeholder = isMulti ? 'اتركه فارغاً للإبقاء على نص النقطة متعدد الأسطر كما هو' : 'مثلاً: بذرة الذرة وبذرة الفاصوليا :';
+    }
+    syncCmpStyleChips();
+    renderCmpBuilderGrid();
+    document.getElementById('ef105CmpTableModal')?.classList.add('is-open');
+  }
+
+  function closeCmpTableBuilder() {
+    document.getElementById('ef105CmpTableModal')?.classList.remove('is-open');
+  }
+
+  document.getElementById('ef105CmpClose')?.addEventListener('click', closeCmpTableBuilder);
+  document.getElementById('ef105CmpCancel')?.addEventListener('click', closeCmpTableBuilder);
+  document.getElementById('ef105CmpTableModal')?.addEventListener('click', (e) => {
+    if (e.target.id === 'ef105CmpTableModal') closeCmpTableBuilder();
+  });
+
+  document.querySelectorAll('#ef105CmpTableModal [data-cmp-style]').forEach((b) => {
+    b.addEventListener('click', () => {
+      ef105CmpState.style = b.getAttribute('data-cmp-style') || 'green';
+      syncCmpStyleChips();
+    });
+  });
+
+  document.getElementById('ef105CmpGrid')?.addEventListener('input', (e) => {
+    const t = e.target;
+    if (t.classList.contains('ef105-cmp-hdr-inp')) {
+      ef105CmpState.headers[+t.getAttribute('data-col')] = t.value;
+    } else if (t.classList.contains('ef105-cmp-cell-inp')) {
+      const ri = +t.getAttribute('data-row');
+      const ci = +t.getAttribute('data-col');
+      if (ef105CmpState.rows[ri]) ef105CmpState.rows[ri][ci] = t.value;
+    }
+  });
+
+  document.getElementById('ef105CmpGrid')?.addEventListener('click', (e) => {
+    const del = e.target.closest('.ef105-cmp-del-row');
+    if (!del) return;
+    const ri = +del.getAttribute('data-row');
+    if (ef105CmpState.rows.length <= 1) {
+      ef105CmpState.rows[0] = ef105CmpState.headers.map(() => '');
+    } else {
+      ef105CmpState.rows.splice(ri, 1);
+    }
+    renderCmpBuilderGrid();
+  });
+
+  document.getElementById('ef105CmpAddRow')?.addEventListener('click', () => {
+    ef105CmpState.rows.push(ef105CmpState.headers.map(() => ''));
+    renderCmpBuilderGrid();
+  });
+
+  document.getElementById('ef105CmpAddCol')?.addEventListener('click', () => {
+    if (ef105CmpState.headers.length >= 4) { toast('الحد الأقصى ٤ أعمدة للمقارنة'); return; }
+    ef105CmpState.headers.push('');
+    ef105CmpState.rows.forEach((r) => r.push(''));
+    renderCmpBuilderGrid();
+  });
+
+  document.getElementById('ef105CmpDelCol')?.addEventListener('click', () => {
+    if (ef105CmpState.headers.length <= 2) { toast('الحد الأدنى عمودان للمقارنة'); return; }
+    ef105CmpState.headers.pop();
+    ef105CmpState.rows.forEach((r) => r.pop());
+    renderCmpBuilderGrid();
+  });
+
+  document.getElementById('ef105CmpSave')?.addEventListener('click', () => {
+    const hasAnyHeader = ef105CmpState.headers.some((h) => h.trim() !== '');
+    const hasAnyCell = ef105CmpState.rows.some((r) => r.some((c) => c.trim() !== ''));
+    if (!hasAnyHeader && !hasAnyCell) {
+      toast('يرجى كتابة عناوين أو محتوى المقارنة أولاً');
+      return;
+    }
+    const token = serializeAnsCmpToken(ef105CmpState);
+    const caption = (document.getElementById('ef105CmpCaption')?.value || '').trim();
+
+    if (ef105CmpTarget && ef105CmpTarget.mode === 'point') {
+      const idx = ef105CmpTarget.ptIdx;
+      if (efAnsPointsArr[idx]) {
+        const capEl = document.getElementById('ef105CmpCaption');
+        const isMultiPreserved = capEl && capEl.dataset.preserveMulti === '1';
+        if (caption) {
+          if (isMultiPreserved) {
+            efAnsPointsArr[idx].text = (efAnsPointsArr[idx].text ? efAnsPointsArr[idx].text + '\n' : '') + caption;
+          } else {
+            efAnsPointsArr[idx].text = caption;
+          }
+        }
+        efAnsPointsArr[idx].table = token;
+        syncAnsPointsToTextarea();
+        renderAnsPointsRows(idx);
+      }
+    } else {
+      const ta = (ef105CmpTarget && ef105CmpTarget.ta) || document.getElementById('ansQDirectText');
+      if (ta) {
+        const val = ta.value || '';
+        const snippet = (caption ? (caption + '\n') : '') + token;
+        if (ef105CmpTarget && ef105CmpTarget.existingToken && val.includes(ef105CmpTarget.existingToken)) {
+          ta.value = val.replace(ef105CmpTarget.existingToken, token);
+        } else {
+          const pos = ta.selectionStart != null ? ta.selectionStart : val.length;
+          const before = val.slice(0, pos);
+          const after = val.slice(pos);
+          const lead = (before && !before.endsWith('\n')) ? '\n' : '';
+          const trail = (after && !after.startsWith('\n')) ? '\n' : '';
+          ta.value = before + lead + snippet + trail + after;
+        }
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    closeCmpTableBuilder();
+    toast('تم إدراج جدول المقارنة في الإجابة');
+  });
+
+  document.getElementById('ansInsCmpTblBtn')?.addEventListener('click', () => {
+    if (efAnsEdMode === 'points') {
+      const idx = Math.max(0, Math.min(efAnsActivePtIdx, efAnsPointsArr.length - 1));
+      const pt = efAnsPointsArr[idx];
+      openCmpTableBuilder({
+        mode: 'point',
+        ptIdx: idx,
+        existingToken: pt ? (pt.table || '') : '',
+        existingCaption: pt ? (pt.text || '') : ''
+      });
+    } else {
+      const ta = document.getElementById('ansQDirectText');
+      const curVal = ta ? ta.value : '';
+      const pos = ta && ta.selectionStart != null ? ta.selectionStart : 0;
+      const ls = curVal.lastIndexOf('\n', Math.max(0, pos - 1)) + 1;
+      let le = curVal.indexOf('\n', pos);
+      if (le === -1) le = curVal.length;
+      const curLine = curVal.slice(ls, le);
+      const tm = curLine.match(ANS_CMP_TOKEN_RE);
+      openCmpTableBuilder({ mode: 'free', ta, existingToken: tm ? tm[0] : '' });
+    }
+  });
+  /* === [MOD-10.5.1 END] === */
 
   function getActiveDirectInput() {
     if (efAnsEdMode === 'points') {
@@ -48037,17 +48868,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       const ta = document.getElementById('ansQDirectText');
       const parsed = parseTextToAnsPoints(ta ? ta.value : '');
       efAnsPointsArr = parsed.pts.length ? parsed.pts : [];
-      efAnsPointsArr.push({ prefix: toAr(efAnsPointsArr.length + 1) + '-', text: '' });
-      efAnsEdMode = 'points';
-      document.querySelectorAll('#efAnsDirectModeBar [data-ans-edmode]').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-ans-edmode') === 'points'));
-      const ptsHost = document.getElementById('efAnsPointsList');
-      if (ptsHost) ptsHost.style.display = 'flex';
-      if (ta) ta.style.display = 'none';
-      syncAnsPointsToTextarea();
-      renderAnsPointsRows(efAnsPointsArr.length - 1);
+      if (efAnsPointsArr.length) efAnsPtStyle = detectPtStyleFromArr(efAnsPointsArr);
+      efAnsPointsArr.push({ prefix: makePtPrefix(efAnsPointsArr.length, efAnsPtStyle), text: '', table: '' });
+      setAnsDirectEditorMode('points', efAnsPointsArr.length - 1, true);
       return;
     }
-    efAnsPointsArr.push({ prefix: toAr(efAnsPointsArr.length + 1) + '-', text: '' });
+    efAnsPointsArr.push({ prefix: makePtPrefix(efAnsPointsArr.length, efAnsPtStyle), text: '', table: '' });
     renumberNumericPoints();
     syncAnsPointsToTextarea();
     renderAnsPointsRows(efAnsPointsArr.length - 1);
@@ -48056,7 +48882,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   document.getElementById('ansInsFracBtn')?.addEventListener('click', () => insertIntoAnsField(getActiveDirectInput(), ' {5/10} '));
   document.getElementById('ansInsChemBtn')?.addEventListener('click', () => insertIntoAnsField(getActiveDirectInput(), ' ==حرارة==> '));
   document.getElementById('ansInsPtrBtn')?.addEventListener('click', () => insertIntoAnsField(getActiveDirectInput(), ' << '));
-  /* === [MOD-10.4.1 END] === */
+  /* === [MOD-10.5.1, MOD-10.5.2 & MOD-10.5.3 END] === */
   /* === [MOD-10.1.6 START] Line Reorder, Dot Cleanup & Alignment Controls in Answer Modal === */
   function moveTextareaLine(ta, dir) {
     if (!ta) return;
@@ -48132,6 +48958,20 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   document.getElementById('ansBrInsFracBtn')?.addEventListener('click', () => insertIntoAnsField(getActiveBranchTa(), ' {5/10} '));
   document.getElementById('ansBrInsChemBtn')?.addEventListener('click', () => insertIntoAnsField(getActiveBranchTa(), ' ==حرارة==> '));
   document.getElementById('ansBrInsPtrBtn')?.addEventListener('click', () => insertIntoAnsField(getActiveBranchTa(), ' << '));
+  /* === [MOD-10.5.1 START] Branch Comparison Table Button === */
+  document.getElementById('ansBrInsCmpTblBtn')?.addEventListener('click', () => {
+    const ta = getActiveBranchTa();
+    if (!ta) return;
+    const curVal = ta.value || '';
+    const pos = ta.selectionStart != null ? ta.selectionStart : 0;
+    const ls = curVal.lastIndexOf('\n', Math.max(0, pos - 1)) + 1;
+    let le = curVal.indexOf('\n', pos);
+    if (le === -1) le = curVal.length;
+    const curLine = curVal.slice(ls, le);
+    const tm = curLine.match(ANS_CMP_TOKEN_RE);
+    openCmpTableBuilder({ mode: 'branch', ta, existingToken: tm ? tm[0] : '' });
+  });
+  /* === [MOD-10.5.1 END] === */
 
   document.getElementById('ansBtnAddBranch')?.addEventListener('click', () => {
     if (!editingQDraft) return;
@@ -48140,7 +48980,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     renderAnsBranchesEditor();
   });
   document.getElementById('ansQBranchesList')?.addEventListener('focusin', (e) => {
-    if (e.target.classList.contains('ans-br-txt')) lastFocusedAnsTextarea = e.target;
+    if (e.target.classList.contains('ans-br-txt')) {
+      lastFocusedAnsTextarea = e.target;
+      /* === [MOD-10.5.3 START] Bind Smart Number Cursor to Branch Textareas === */
+      bindSmartNumberCursor(e.target);
+      /* === [MOD-10.5.3 END] === */
+    }
   });
   document.getElementById('ansQBranchesList')?.addEventListener('input', (e) => {
     const card = e.target.closest('[data-br-idx]');
@@ -48191,6 +49036,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   });
   document.getElementById('ansBtnSaveQ')?.addEventListener('click', () => {
     const st = loadAnsState();
+    /* === [MOD-10.5.2 START] Persist Structured Points & Mode Cleanly === */
+    if (efAnsEdMode === 'points') {
+      syncAnsPointsToTextarea();
+      editingQDraft.edMode = 'points';
+      editingQDraft.ptStyle = efAnsPtStyle;
+      editingQDraft.points = efAnsPointsArr.map((p) => ({ prefix: p.prefix || '', text: p.text || '', table: p.table || '' }));
+    } else {
+      editingQDraft.edMode = 'free';
+      delete editingQDraft.points;
+    }
+    /* === [MOD-10.5.2 END] === */
     editingQDraft.text = document.getElementById('ansQDirectText').value;
     const marksInp = document.getElementById('ansQMarksInput');
     editingQDraft.marks = marksInp ? marksInp.value.trim() : '';
