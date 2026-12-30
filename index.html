@@ -8236,6 +8236,58 @@ html[data-theme="dark"] #view-science .q-jump-pill[data-q-color="5"], html[data-
 /* === [MOD-5.8.1 END] === */
 /* === [MOD-5.7.1 END] === */
 
+/* === [MOD-9.2.1 START] Upgraded Multi-Page A4 Visual Sheet Separation & Centered Turn-Over Footer === */
+.exam-paper[data-exa-multipage="1"] {
+  overflow: visible !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.10) !important;
+}
+.exa-page-gap-overlay {
+  left: -4px !important;
+  right: -4px !important;
+  height: 40px !important;
+  background: #dfe5f0 !important;
+  z-index: 30 !important;
+  border-top: 2px solid rgba(15, 23, 42, 0.22) !important;
+  border-bottom: 2px solid rgba(15, 23, 42, 0.22) !important;
+  box-shadow:
+    inset 0 8px 10px -6px rgba(15, 23, 42, 0.28),
+    inset 0 -8px 10px -6px rgba(15, 23, 42, 0.24) !important;
+}
+html[data-theme="dark"] .exa-page-gap-overlay {
+  background: #0a0d14 !important;
+  border-top-color: rgba(255, 255, 255, 0.18) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    inset 0 8px 12px -6px rgba(0, 0, 0, 0.78),
+    inset 0 -8px 12px -6px rgba(0, 0, 0, 0.78) !important;
+}
+.exa-page-gap-pill {
+  font-size: 12px !important;
+  padding: 3px 16px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14) !important;
+}
+.exa-turn-over-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  z-index: 28;
+}
+.exa-turn-over-note.is-en {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 12.5px;
+  direction: ltr;
+}
+/* === [MOD-9.2.1 END] === */
 /* === [MOD-6.1.1 START] Live Multi-Page A4 Visual Preview Pagination === */
 .exam-paper[data-exa-multipage="1"] {
   position: relative !important;
@@ -10729,6 +10781,32 @@ html[data-theme="dark"] .ef-sys-meta { color: var(--em-bright); }
   border-radius: 8px;
 }
 .ef-pass-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* === [MOD-9.2.5 & MOD-9.2.6 START] Forgot Password Link & iOS Keychain Save Suppression === */
+.ef-field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ef-forgot-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--em-bright, #dc2626);
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.ef-forgot-btn:hover { text-decoration: underline; }
+.ef-pass-masked {
+  -webkit-text-security: disc !important;
+  text-security: disc !important;
+}
+/* === [MOD-9.2.5 & MOD-9.2.6 END] === */
 .ef-gate-err {
   display: none;
   padding: 10px 12px;
@@ -12952,6 +13030,48 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
   }
 }
 /* === [MOD-9.0.7 END] === */
+
+/* === [MOD-9.2.7 START] Unclipped Crisp Square Back Button in Stage Hub & Settings Topbars === */
+#view-stage-hub .top-brand-bar .brand-lockup,
+#view-settings .top-brand-bar .brand-lockup {
+  overflow: visible !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+#view-stage-hub .top-brand-bar .em-brand-lockup,
+#view-settings .top-brand-bar .em-brand-lockup {
+  overflow: visible !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+#view-stage-hub .top-brand-bar .em-logo-static,
+#view-settings .top-brand-bar .em-logo-static {
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+#btn-back-from-stage-hub,
+#btn-back-from-settings {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  line-height: 1 !important;
+}
+#btn-back-from-stage-hub svg,
+#btn-back-from-settings svg {
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+/* === [MOD-9.2.7 END] === */
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
   <!-- === [MOD-7.8.1 START] Edge-to-Edge iOS Standalone Status Bar & Dynamic Theme Color === -->
@@ -12995,7 +13115,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
       <!-- === [MOD-7.9.8 END] === -->
     </div>
     <div class="sp-wm-mask"><div class="sp-wm">EXAFORM</div></div>
-    <div class="sp-sub-mask"><div class="sp-sub">EXAM PAPER STUDIO</div></div>
+    <div class="sp-sub-mask"><div class="sp-sub">منشئ الأسئلة الامتحانية</div></div>
   </div>
   <!-- === [MOD-7.8.3 START] Animated VELOQ Developer Logo (Bottom Center) === -->
   <div class="ef-dev-splash-wrap" aria-label="VELOQ Developer">
@@ -13051,7 +13171,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.1)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.2)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -13090,11 +13210,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
-                <span class="brand-sub">EXAM PAPER STUDIO</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -13170,7 +13290,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             </svg>
           </div>
           <span class="tile-title">الإعدادات والتنظيم</span>
-          <span class="tile-sub">إدارة التفضيلات وتنظيم القوالب</span>
+          <span class="tile-sub">إدارة الحساب وتبديل المستخدم</span>
         </button>
 
         <button type="button" class="app-tile" id="tile-open-support">
@@ -13185,7 +13305,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             </svg>
           </div>
           <span class="tile-title">الدعم والمساعدة</span>
-          <span class="tile-sub">التواصل المباشر والدعم الفني</span>
+          <span class="tile-sub">التواصل مع المطور</span>
         </button>
       </div>
     </div>
@@ -13208,11 +13328,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -13242,9 +13362,9 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
       <div class="stage-hub-banner">
         <div class="stage-hub-banner-info">
           <span class="stage-hub-banner-title" id="stage-hub-banner-title">المرحلة الابتدائية</span>
-          <span class="stage-hub-banner-sub" id="stage-hub-banner-sub">جميع المعادلات والرموز والرسوم والنماذج معزولة حصرياً لهذه المرحلة</span>
+          <span class="stage-hub-banner-sub" id="stage-hub-banner-sub">أدوات ونماذج هذه المرحلة</span>
         </div>
-        <span class="stage-hub-badge" id="stage-hub-banner-badge">بيئة معزولة بالكامل</span>
+        <span class="stage-hub-badge" id="stage-hub-banner-badge">مخصص للمرحلة</span>
       </div>
 
       <div class="apps-grid" id="stage-hub-cards-grid">
@@ -13355,11 +13475,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -13396,7 +13516,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
               </div>
               <div class="ef-set-info">
                 <div class="ef-set-name">الحساب وتبديل المستخدم</div>
-                <div class="ef-set-desc">تسجيل الخروج من الحساب الحالي والدخول بحساب آخر</div>
+                <div class="ef-set-desc">تسجيل الخروج وتبديل الحساب</div>
               </div>
             </div>
             <div class="ef-acct-pill">
@@ -13408,13 +13528,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
               تسجيل الخروج والدخول بحساب آخر
             </button>
 
-            <div class="ef-notif-status-row">
-              <div style="text-align:right;min-width:0;flex:1;">
-                <div class="ef-notif-title">إشعارات التطبيق والتحديثات</div>
-                <div class="ef-notif-sub" id="efNotifSettingStatus">جاري التحقق...</div>
-              </div>
-              <button type="button" id="btnEnableNotifSettings" class="ef-sys-btn-primary" style="width:auto;min-height:38px;padding:8px 16px;font-size:12px;">تفعيل</button>
-            </div>
+            <!-- === [MOD-9.2.4] Removed notifications toggle row from Settings === -->
 
             <div id="efBgBatteryRow" class="ef-notif-status-row" style="display:none;">
               <div style="text-align:right;min-width:0;flex:1;">
@@ -13455,11 +13569,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -13657,7 +13771,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
 
             <div class="field-group">
               <label class="field-label">
-                <span>العام الدراسي (يُختار كل عام على حدة وتُضاف الشارحة تلقائياً)</span>
+                <span>العام الدراسي</span>
               </label>
               <div class="year-pair-box">
                 <button type="button" class="picker-trigger" id="btn-pick-year-start">
@@ -13694,7 +13808,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             </div>
 
             <div class="field-group">
-              <label class="field-label" for="inp-time">الزمن (اختياري — يُخفى تلقائياً إن تُرك فارغاً)</label>
+              <label class="field-label" for="inp-time">الزمن (اختياري)</label>
               <input type="text" class="axis-input" id="inp-time" placeholder="ساعتان">
               <div class="chips-row" id="chips-time">
                 <button type="button" class="quick-chip" data-val="ساعة واحدة">ساعة واحدة</button>
@@ -13706,7 +13820,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             </div>
 <!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
 <div class="field-group" style="margin-top:8px;">
-  <label class="field-label" for="inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <label class="field-label" for="inp-date">التاريخ</label>
   <div class="ef-date-field-row">
     <input type="text" class="axis-input" id="inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="inp-date" dir="ltr">
     <button type="button" class="ef-date-pick-btn" data-ef-dp-open="inp-date">اختر التاريخ</button>
@@ -13776,7 +13890,6 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
               <div class="chips-row" id="chips-wishes">
                 <button type="button" class="quick-chip" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button>
                 <button type="button" class="quick-chip" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button>
-                <button type="button" class="quick-chip" data-val="انتهت الأسئلة — بالتوفيق للجميع">انتهت الأسئلة</button>
               </div>
             </div>
 
@@ -13806,7 +13919,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                   </svg>
                 </div>
-                <span class="card-title">إعدادات الورقة وإدارة المسودات</span>
+                <span class="card-title">إعدادات الورقة</span>
               </div>
             </div>
 
@@ -13818,7 +13931,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                   <option value="basic">الخط العربي الأساسي</option>
                   <option value="simplified">الخط العربي المبسط</option>
                   <option value="arial">Arial / Tahoma</option>
-                  <option value="cairo">Cairo (عصري)</option>
+                  <option value="cairo">Cairo</option>
                 </select>
               </div>
               <div class="field-group">
@@ -13957,11 +14070,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -14159,7 +14272,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 </div>
 
                 <div class="field-group">
-                  <label class="field-label">العام الدراسي (تُضاف الشارحة تلقائياً)</label>
+                  <label class="field-label">العام الدراسي</label>
                   <div class="year-pair-box">
                     <button type="button" class="picker-trigger" id="m-btn-pick-year-start">
                       <span id="m-val-year-start">2025</span>
@@ -14200,7 +14313,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                     <div class="chips-row" style="margin-top:6px;"><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ساعة واحدة">ساعة واحدة</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ساعة ونصف">ساعة ونصف</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ساعتان">ساعتان</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="ثلاث ساعات">ثلاث ساعات</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-time" data-val="">إخفاء الزمن</button></div>
 <!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
 <div class="field-group" style="margin-top:8px;">
-  <label class="field-label" for="m-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <label class="field-label" for="m-inp-date">التاريخ</label>
   <div class="ef-date-field-row">
     <input type="text" class="axis-input" id="m-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="m-inp-date" dir="ltr">
     <button type="button" class="ef-date-pick-btn" data-ef-dp-open="m-inp-date">اختر التاريخ</button>
@@ -14269,7 +14382,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 <div class="field-group">
                   <label class="field-label" for="m-inp-wishes">العبارة في وسط أسفل الورقة</label>
                   <input type="text" class="axis-input" id="m-inp-wishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية">
-                  <div class="chips-row" style="margin-top:6px;"><button type="button" class="quick-chip" data-exa-chip-target="m-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-wishes" data-val="انتهت الأسئلة — بالتوفيق للجميع">انتهت الأسئلة</button></div>
+                  <div class="chips-row" style="margin-top:6px;"><button type="button" class="quick-chip" data-exa-chip-target="m-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="m-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button></div>
                 </div>
 
                 <div class="form-grid-2">
@@ -14298,7 +14411,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                       </svg>
                     </div>
-                    <span class="card-title">إعدادات ورقة الرياضيات والمسودات</span>
+                    <span class="card-title">إعدادات الورقة</span>
                   </div>
                 </div>
 
@@ -14309,7 +14422,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                       <option value="basic">الخط العربي الأساسي</option>
                       <option value="simplified">الخط العربي المبسط</option>
                       <option value="arial">Tahoma / Arial</option>
-                      <option value="cairo">Cairo (عصري)</option>
+                      <option value="cairo">Cairo</option>
                     </select>
                   </div>
                   <div class="field-group">
@@ -14436,11 +14549,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -14723,7 +14836,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                       </svg>
                     </div>
                     <div>
-                      <div class="card-title">إعدادات الورقة الإنجليزية</div>
+                      <div class="card-title">إعدادات الورقة</div>
                       <!-- [MOD-4.1.9] removed verbose subtitle -->
                     </div>
                   </div>
@@ -14733,8 +14846,8 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                     <label>خط الورقة الإنجليزية</label>
                     <select id="eng-paper-font" dir="ltr">
                       <option value="times">Times New Roman</option>
-                      <option value="arial">Arial (واضح وبسيط)</option>
-                      <option value="georgia">Georgia (أكاديمي)</option>
+                      <option value="arial">Arial</option>
+                      <option value="georgia">Georgia</option>
                     </select>
                   </div>
                   <div class="field">
@@ -14888,11 +15001,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -15027,7 +15140,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 </div>
 <!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
 <div class="field-group" style="margin-top:8px;">
-  <label class="field-label" for="s-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <label class="field-label" for="s-inp-date">التاريخ</label>
   <div class="ef-date-field-row">
     <input type="text" class="axis-input" id="s-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="s-inp-date" dir="ltr">
     <button type="button" class="ef-date-pick-btn" data-ef-dp-open="s-inp-date">اختر التاريخ</button>
@@ -15057,7 +15170,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 <div class="field-group">
                   <label class="field-label" for="s-inp-wishes">العبارة في وسط أسفل الورقة</label>
                   <input type="text" class="axis-input" id="s-inp-wishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية">
-                  <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="s-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="s-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button><button type="button" class="quick-chip" data-exa-chip-target="s-inp-wishes" data-val="انتهت الأسئلة — بالتوفيق للجميع">انتهت الأسئلة</button></div>
+                  <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="s-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="s-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button></div>
                 </div>
                 <div class="form-grid-2">
                   <div class="field-group">
@@ -15082,7 +15195,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                     <div class="card-badge-icon" style="background:var(--pastel-peach-bg);color:var(--pastel-peach-ink);">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </div>
-                    <span class="card-title">إعدادات الورقة وإدارة المسودات</span>
+                    <span class="card-title">إعدادات الورقة</span>
                   </div>
                 </div>
                 <div class="form-grid-2">
@@ -15092,16 +15205,16 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                       <option value="basic">الخط العربي الأساسي</option>
                       <option value="simplified">الخط العربي المبسط</option>
                       <option value="arial">Arial / Tahoma</option>
-                      <option value="cairo">Cairo (عصري)</option>
+                      <option value="cairo">Cairo</option>
                     </select>
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="s-sel-paper-size">حجم خط الورقة (نقطة)</label>
                     <select class="axis-select" id="s-sel-paper-size">
-                      <option value="12">12 (مضغوط)</option>
-                      <option value="13" selected>13 (قياسي)</option>
-                      <option value="14">14 (واضح)</option>
-                      <option value="15">15 (كبير)</option>
+                      <option value="12">12</option>
+                      <option value="13" selected>13</option>
+                      <option value="14">14</option>
+                      <option value="15">15</option>
                     </select>
                   </div>
                 </div>
@@ -15204,11 +15317,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -15334,7 +15447,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 </div>
 <!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
 <div class="field-group" style="margin-top:8px;">
-  <label class="field-label" for="c-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <label class="field-label" for="c-inp-date">التاريخ</label>
   <div class="ef-date-field-row">
     <input type="text" class="axis-input" id="c-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="c-inp-date" dir="ltr">
     <button type="button" class="ef-date-pick-btn" data-ef-dp-open="c-inp-date">اختر التاريخ</button>
@@ -15364,7 +15477,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 <div class="field-group">
                   <label class="field-label" for="c-inp-wishes">العبارة في وسط أسفل الورقة</label>
                   <input type="text" class="axis-input" id="c-inp-wishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية">
-                  <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="c-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="c-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button><button type="button" class="quick-chip" data-exa-chip-target="c-inp-wishes" data-val="انتهت الأسئلة — بالتوفيق للجميع">انتهت الأسئلة</button></div>
+                  <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="c-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="c-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button></div>
                 </div>
                 <div class="form-grid-2">
                   <div class="field-group">
@@ -15384,7 +15497,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                     <div class="card-badge-icon" style="background:var(--pastel-peach-bg);color:var(--pastel-peach-ink);">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </div>
-                    <span class="card-title">إعدادات الورقة وإدارة المسودات</span>
+                    <span class="card-title">إعدادات الورقة</span>
                   </div>
                 </div>
                 <div class="form-grid-2">
@@ -15394,16 +15507,16 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                       <option value="basic">الخط العربي الأساسي</option>
                       <option value="simplified">الخط العربي المبسط</option>
                       <option value="arial">Arial / Tahoma</option>
-                      <option value="cairo">Cairo (عصري)</option>
+                      <option value="cairo">Cairo</option>
                     </select>
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="c-sel-paper-size">حجم خط الورقة (نقطة)</label>
                     <select class="axis-select" id="c-sel-paper-size">
-                      <option value="12">12 (مضغوط)</option>
-                      <option value="13" selected>13 (قياسي)</option>
-                      <option value="14">14 (واضح)</option>
-                      <option value="15">15 (كبير)</option>
+                      <option value="12">12</option>
+                      <option value="13" selected>13</option>
+                      <option value="14">14</option>
+                      <option value="15">15</option>
                     </select>
                   </div>
                 </div>
@@ -15507,11 +15620,11 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.1</span>
+                <span class="brand-sub">ExaForm &bull; v9.2</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.1</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.2</span>
               </div>
             </div>
           </div>
@@ -15637,7 +15750,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 </div>
 <!-- === [MOD-8.8.5 START] Exam Date Picker Field === -->
 <div class="field-group" style="margin-top:8px;">
-  <label class="field-label" for="p-inp-date">التاريخ (يُعرض تحت الزمن — اختيار يدوي)</label>
+  <label class="field-label" for="p-inp-date">التاريخ</label>
   <div class="ef-date-field-row">
     <input type="text" class="axis-input" id="p-inp-date" readonly placeholder="اضغط لاختيار التاريخ" data-ef-dp-open="p-inp-date" dir="ltr">
     <button type="button" class="ef-date-pick-btn" data-ef-dp-open="p-inp-date">اختر التاريخ</button>
@@ -15667,7 +15780,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                 <div class="field-group">
                   <label class="field-label" for="p-inp-wishes">العبارة في وسط أسفل الورقة</label>
                   <input type="text" class="axis-input" id="p-inp-wishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية">
-                  <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="p-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="p-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button><button type="button" class="quick-chip" data-exa-chip-target="p-inp-wishes" data-val="انتهت الأسئلة — بالتوفيق للجميع">انتهت الأسئلة</button></div>
+                  <div class="chips-row"><button type="button" class="quick-chip" data-exa-chip-target="p-inp-wishes" data-val="مع تمنياتي لكم بالنجاح والموفقية">النجاح والموفقية</button><button type="button" class="quick-chip" data-exa-chip-target="p-inp-wishes" data-val="مع أطيب التمنيات بالتفوق والنجاح">التفوق والنجاح</button></div>
                 </div>
                 <div class="form-grid-2">
                   <div class="field-group">
@@ -15687,7 +15800,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                     <div class="card-badge-icon" style="background:var(--pastel-peach-bg);color:var(--pastel-peach-ink);">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                     </div>
-                    <span class="card-title">إعدادات الورقة وإدارة المسودات</span>
+                    <span class="card-title">إعدادات الورقة</span>
                   </div>
                 </div>
                 <div class="form-grid-2">
@@ -15697,16 +15810,16 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
                       <option value="basic">الخط العربي الأساسي</option>
                       <option value="simplified">الخط العربي المبسط</option>
                       <option value="arial">Arial / Tahoma</option>
-                      <option value="cairo">Cairo (عصري)</option>
+                      <option value="cairo">Cairo</option>
                     </select>
                   </div>
                   <div class="field-group">
                     <label class="field-label" for="p-sel-paper-size">حجم خط الورقة (نقطة)</label>
                     <select class="axis-select" id="p-sel-paper-size">
-                      <option value="12">12 (مضغوط)</option>
-                      <option value="13" selected>13 (قياسي)</option>
-                      <option value="14">14 (واضح)</option>
-                      <option value="15">15 (كبير)</option>
+                      <option value="12">12</option>
+                      <option value="13" selected>13</option>
+                      <option value="14">14</option>
+                      <option value="15">15</option>
                     </select>
                   </div>
                 </div>
@@ -15996,19 +16109,19 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
       <div class="picker-list-col">
         <button type="button" class="picker-row-btn primary-pdf-btn" id="btn-action-save-pdf-folder">
           <span class="row-main">حفظ وتحميل ملف PDF (اختيار مجلد الحفظ)</span>
-          <span class="row-sub">يفتح نافذة اختيار مجلد الحفظ مع التسمية التلقائية بصيغة PDF</span>
+          <span class="row-sub">حفظ ملف PDF على الجهاز</span>
         </button>
         <button type="button" class="picker-row-btn" id="btn-action-share-pdf">
           <span class="row-main">مشاركة ملف PDF عبر التطبيقات</span>
           <span class="row-sub">يفتح قائمة المشاركة على الجهاز (طباعة، واتساب، تيليغرام)</span>
         </button>
         <button type="button" class="picker-row-btn" id="btn-action-share-png">
-          <span class="row-main">مشاركة / حفظ كصورة عالية الدقة (PNG)</span>
-          <span class="row-sub">مناسبة للإرسال السريع والطباعة المباشرة من المعرض</span>
+          <span class="row-main">حفظ أو مشاركة كصورة PNG</span>
+          <span class="row-sub">صورة جاهزة للإرسال والطباعة</span>
         </button>
         <button type="button" class="picker-row-btn" id="btn-action-browser-print">
           <span class="row-main">طباعة مباشرة</span>
-          <span class="row-sub">يفتح نافذة الطباعة النظامية مباشرة</span>
+          <span class="row-sub">طباعة الورقة مباشرة</span>
         </button>
       </div>
       <!-- === [MOD-2.3.2 END] === -->
@@ -16037,7 +16150,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             </svg>
           </div>
           <div>
-            <div style="font-size:14px;font-weight:800;color:var(--text-primary);" id="vmb-modal-title">باني المعادلات المرئي</div>
+            <div style="font-size:14px;font-weight:800;color:var(--text-primary);" id="vmb-modal-title">محرر المعادلات</div>
             <!-- [MOD-4.1.9] removed verbose subtitle -->
           </div>
         </div>
@@ -16054,7 +16167,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
         <!-- === [MOD-2.3.1 START] Click-to-Edit Hint === -->
         <div class="vmb-preview-hint">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-          <span>انقر على أي عنصر أو رقم في المعاينة أعلاه لتعديله أو حذفه مباشرة</span>
+          <span>اضغط على أي جزء في المعاينة لتعديله أو حذفه</span>
         </div>
         <!-- === [MOD-2.3.1 END] === -->
         <input type="text" class="vmb-raw-line" id="vmb-raw-line" placeholder="اكتب مباشرة أو استخدم الأزرار بالأسفل...">
@@ -16119,7 +16232,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
             </svg>
           </div>
           <div>
-            <div style="font-size:13.5px;font-weight:800;color:var(--text-primary);" id="qeq-modal-title">المحرر السريع للمعادلات الطويلة</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--text-primary);" id="qeq-modal-title">محرر المعادلات السريع</div>
             <!-- [MOD-4.1.9] removed verbose subtitle -->
           </div>
         </div>
@@ -16136,13 +16249,13 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
         <div class="qeq-preview-meta">
           <span class="math-stage-tag" id="qeq-stage-badge">المرحلة الابتدائية</span>
           <!-- === [MOD-4.5.1 START] Interactive Live Preview Hint === -->
-          <span style="font-size:11px;font-weight:700;color:var(--text-secondary);">المعاينة الحية التفاعلية — انقر على أي رقم أو رمز أو إشارة لتعديله فوراً</span>
+          <span style="font-size:11px;font-weight:700;color:var(--text-secondary);">اضغط على أي رقم أو رمز لتعديله</span>
           <!-- === [MOD-4.5.1 END] === -->
         </div>
         <div class="qeq-live-preview" id="qeq-live-preview"></div>
         <div class="qeq-tpl-strip-wrap">
           <div class="qeq-tpl-strip-head">
-            <span>قوالب معادلات المنهج العراقي (انقر للاختيار الفوري):</span>
+            <span>قوالب جاهزة:</span>
             <div class="qeq-cat-strip" id="qeq-cat-strip"></div>
           </div>
           <div class="qeq-tpl-strip" id="qeq-tpl-strip"></div>
@@ -16157,7 +16270,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
         </div>
         <!-- === [MOD-4.3.5 END] === -->
         <div class="qeq-canvas-hint">
-          <span id="qeq-canvas-hint-text">عدّل الأرقام مباشرة (تنقل بـ Tab / Enter) وانقر على أي إشارة (+ − × ÷) لتبديلها فوراً</span>
+          <span id="qeq-canvas-hint-text">عدّل الأرقام واضغط على أي إشارة لتبديلها</span>
         </div>
         <div class="qeq-tokens-flow" id="qeq-tokens-flow" dir="ltr"></div>
       </div>
@@ -16213,7 +16326,7 @@ html[data-theme="dark"] .ef-date-pick-btn:hover {
         <div class="shortcut-row"><span class="shortcut-lbl">إضافة سؤال جديد</span><kbd class="shortcut-kbd">Alt + N</kbd></div>
         <div class="shortcut-row"><span class="shortcut-lbl">سؤال بأفرع (الرياضيات)</span><kbd class="shortcut-kbd">Alt + Shift + N</kbd></div>
         <div class="shortcut-row"><span class="shortcut-lbl">محرر المعادلة السريعة</span><kbd class="shortcut-kbd">Alt + E</kbd></div>
-        <div class="shortcut-row"><span class="shortcut-lbl">باني المعادلات المرئي</span><kbd class="shortcut-kbd">Alt + M</kbd></div>
+        <div class="shortcut-row"><span class="shortcut-lbl">محرر المعادلات</span><kbd class="shortcut-kbd">Alt + M</kbd></div>
         <div class="shortcut-row"><span class="shortcut-lbl">التبديل بين تبويبات المحرر</span><kbd class="shortcut-kbd">Alt + 1 / 2 / 3</kbd></div>
         <div class="shortcut-row"><span class="shortcut-lbl">تبديل المظهر الفاتح/الداكن</span><kbd class="shortcut-kbd">Alt + T</kbd></div>
         <div class="shortcut-row"><span class="shortcut-lbl">تأكيد / إدراج في النافذة</span><kbd class="shortcut-kbd">Ctrl + Enter</kbd></div>
@@ -18329,7 +18442,14 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         pctx.font = '700 ' + pgFontSize + 'px ' + fontStack;
         pctx.textAlign = 'center';
         pctx.textBaseline = 'bottom';
+        /* === [MOD-9.2.1 START] Print "اقلب الورقة" in center footer of non-final PDF pages === */
+        if (idx < pages.length - 1) {
+          pctx.fillStyle = '#111827';
+          pctx.fillText('اقلب الورقة', W / 2, H - Math.round(26 * scale));
+        }
+        pctx.fillStyle = '#444444';
         pctx.fillText('صفحة ' + fmtNum(idx + 1) + ' من ' + fmtNum(pages.length), W / 2, H - Math.round(10 * scale));
+        /* === [MOD-9.2.1 END] === */
       });
     }
 
@@ -18752,7 +18872,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           return writable.write(blob).then(function () {
             return writable.close();
           }).then(function () {
-            showToast('تم حفظ الملف بنجاح: ' + (handle.name || filename));
+            showToast('تم حفظ الملف: ' + (handle.name || filename));
           });
         });
       }).catch(function (err) {
@@ -19207,7 +19327,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       saveState();
       syncHeaderAndFooterInputs();
       renderPaper();
-      showToast('تم تحديث نص الملاحظة تلقائياً');
+      showToast('تم تحديث نص الملاحظة');
     });
 
     document.getElementById('sel-paper-font').addEventListener('change', function (e) {
@@ -19297,7 +19417,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             syncHeaderAndFooterInputs();
             renderQuestionsEditor();
             renderPaper();
-            showToast('تم استيراد المسودة بنجاح');
+            showToast('تم استيراد المسودة');
           } else {
             showToast('ملف المسودة غير صالح');
           }
@@ -19355,7 +19475,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       syncBasicStageUI();
       renderQuestionsEditor();
       renderPaper();
-      showToast('تم تصفير الورقة بنجاح');
+      showToast('تم تصفير الورقة');
     }
 
     document.getElementById('btn-load-sample').addEventListener('click', function () {
@@ -21235,7 +21355,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         mathInp.className = 'math-expr-input';
         mathInp.dir = 'ltr';
         /* === [MOD-4.4.2 START] Unified Single Equation Editor Trigger (Math Card) === */
-        mathInp.placeholder = 'المعادلة الرياضية (LTR) — أو اضغط محرر المعادلة ←';
+        mathInp.placeholder = 'المعادلة الرياضية (LTR)';
         mathInp.value = item.math || '';
         syncStrictLtrInput(mathInp);
         mathInp.addEventListener('focus', function () { lastFocusedMathInput = mathInp; });
@@ -21892,7 +22012,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     var itemsHint = document.getElementById('mq-studio-items-count-hint');
 
     if (titleEl) {
-      titleEl.textContent = (mqStudioState.isNew ? 'بناء سؤال جديد — س' : 'تحرير السؤال — س') + mFmtNum(q.num);
+      titleEl.textContent = (mqStudioState.isNew ? 'سؤال جديد: س' : 'تعديل السؤال: س') + mFmtNum(q.num);
     }
     if (stageBadge) stageBadge.textContent = cfg.name;
     if (modeBadge) modeBadge.textContent = getMathModeLabel(q.mode);
@@ -21910,7 +22030,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (!qbar) return;
     qbar.innerHTML =
       '<div class="mq-studio-quick-head">' +
-        '<span>رموز وأدوات الرياضيات السريعة (تُدرج مباشرة في الحقل النشط)</span>' +
+        '<span>رموز الرياضيات</span>' +
       '</div>' +
       buildMathQuickToolsInnerHtml(mqStudioState.quickFilter);
 
@@ -22516,7 +22636,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         '</div>';
     } else {
       var emptyHint = isMathQuestionBlank(q)
-        ? '<div class="mq-studio-paper-empty">ابدأ بكتابة منطوق السؤال أو المعادلة على اليمين لتظهر المعاينة الحية هنا فوراً كما ستُطبع على الورقة.</div>'
+        ? '<div class="mq-studio-paper-empty">اكتب السؤال لتظهر معاينته هنا</div>'
         : '';
       frame.innerHTML =
         '<div class="mq-studio-paper-card" style="--paper-font-family:' + fontVal + ';--paper-font-size:' + sizeVal + ';">' +
@@ -22877,7 +22997,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
     document.getElementById('m-btn-build-note').addEventListener('click', function () {
       mAutoNote(); saveMathState(); syncMathHeaderInputs(); renderMathPaper();
-      showToast('تم تحديث الملاحظة تلقائياً');
+      showToast('تم تحديث الملاحظة');
     });
 
     document.getElementById('m-btn-pick-fontsize').addEventListener('click', function () {
@@ -22960,7 +23080,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         pendingGeomTarget = null;
         saveMathState(); renderMathQuestionsEditor(); renderMathPaper();
         refreshMathQuestionStudioIfOpen();
-        showToast('تم إرفاق الشكل الهندسي بنجاح');
+        showToast('تم إرفاق الشكل الهندسي');
       };
       reader.readAsDataURL(file);
       e.target.value = '';
@@ -23001,7 +23121,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           mathState = getMathBlankState();
           mathState.questions = [];
           saveMathState(); syncMathHeaderInputs(); syncMathStageUI(); renderMathQuestionsEditor(); renderMathPaper();
-          showToast('تم تصفير ورقة الرياضيات بنجاح');
+          showToast('تم تصفير ورقة الرياضيات');
         };
         if (hasMathTeacherProgress()) {
           openConfirmModal(
@@ -23027,7 +23147,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     };
     var ENG_TYPES = [
       /* === [MOD-4.2.4 START] Direct Branch-Free English Question Type === */
-      { id: 'direct', label: 'سؤال مباشر (بدون فروع — Direct)' },
+      { id: 'direct', label: 'سؤال مباشر' },
       /* === [MOD-4.2.4 END] === */
       { id: 'passage', label: 'قطعة قراءة + أسئلة (Passage)' },
       { id: 'items', label: 'أسئلة مرقمة (Grammar / Textbook / Story)' },
@@ -24597,7 +24717,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             renderEngQuestionsEditor();
             renderEngPaper();
             setTimeout(fitEngPaperToViewport, 40);
-            showToast('تم تصفير ورقة اللغة الإنجليزية بنجاح');
+            showToast('تم تصفير ورقة اللغة الإنجليزية');
           };
           if (hasEngTeacherProgress()) {
             openConfirmModal(
@@ -24645,7 +24765,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                 syncEngHeaderInputs();
                 renderEngQuestionsEditor();
                 renderEngPaper();
-                showToast('تم استيراد مسودة الإنجليزية بنجاح');
+                showToast('تم استيراد مسودة الإنجليزية');
               } else {
                 showToast('ملف المسودة غير صالح');
               }
@@ -26467,7 +26587,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             showToast('تمت إضافة: ' + tpl.label);
           } else {
             setVmbExpr(tpl.code, true);
-            showToast('تم تحميل: ' + tpl.label + ' — انقر على أي جزء لتعديله');
+            showToast('تم تحميل: ' + tpl.label + ' اضغط على أي جزء لتعديله');
           }
         });
       }
@@ -27290,8 +27410,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       var hint = document.getElementById('qeq-canvas-hint-text');
       if (hint) {
         hint.textContent = (qeqState.mode === 'full' && cfg.allowFullSymbols)
-          ? 'الوضع الشامل: عدّل الأرقام، وانقر على أي إشارة (+ − × ÷) أو رمز (f(x), dx, ∫, √, sin, x) لتبديله فوراً'
-          : 'الوضع السريع: عدّل الأرقام مباشرة (تنقل بـ Tab / Enter) وانقر على أي إشارة (+ − × ÷) لتبديلها فوراً';
+          ? 'عدّل الأرقام أو اضغط على أي إشارة أو رمز لتبديله'
+          : 'عدّل الأرقام واضغط على أي إشارة لتبديلها';
       }
 
       /* Render stage category filter pills */
@@ -28274,7 +28394,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       } else {
         saveState();
       }
-      showToast('تم الحفظ بنجاح (Ctrl+S)');
+      showToast('تم الحفظ (Ctrl+S)');
     }
 
     function triggerActiveStudioImport() {
@@ -35674,7 +35794,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     renderSciQuickNav();
     var qs = sciState.questions || [];
     if (!qs.length) {
-      list.innerHTML = '<div class="empty-state-box">لا توجد أسئلة حالياً — اضغط «إضافة سؤال» للبدء أو حمّل نموذجاً جاهزاً من تبويب الترويسة.</div>';
+      list.innerHTML = '<div class="empty-state-box">لا توجد أسئلة حالياً، اضغط إضافة سؤال للبدء.</div>';
       return;
     }
 
@@ -35998,7 +36118,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     var lockPillEl = document.getElementById('s-diag-stage-lock-pill');
     if (lockPillEl) {
       var stName = (window.EXA_STAGE_META && window.EXA_STAGE_META[lockedStage]) ? window.EXA_STAGE_META[lockedStage].name : lockedStage;
-      lockPillEl.textContent = 'رسومات ' + stName + ' فقط (معزولة)';
+      lockPillEl.textContent = 'رسومات ' + stName + ' ';
     }
     /* === [MOD-7.1.4 END] === */
     sciDiagPickerState.mode = (q && q.figure && q.figure.mode) ? q.figure.mode : 'labeled';
@@ -36626,7 +36746,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           pushSciUndoImmediate();
           sciState = parsed;
           saveSciState(); syncSciHeaderInputs(); renderSciQuestionsEditor(); renderSciPaper();
-          showToast('تم استيراد نموذج العلوم بنجاح');
+          showToast('تم استيراد نموذج العلوم');
         } catch (err) {
           showToast('ملف النسخة الاحتياطية غير صالح');
         }
@@ -36722,7 +36842,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         size: document.getElementById('s-diag-size').value || 'md',
         align: document.getElementById('s-diag-align').value || 'center',
         caption: diag.title
-      }, 'تم إدراج الرسم بنجاح');
+      }, 'تم إدراج الرسم');
     });
     document.getElementById('s-diag-upload-btn').addEventListener('click', function () {
       document.getElementById('s-diag-upload-input').click();
@@ -36738,7 +36858,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           size: document.getElementById('s-diag-size').value || 'md',
           align: document.getElementById('s-diag-align').value || 'center',
           caption: ''
-        }, 'تم إدراج الصورة بنجاح');
+        }, 'تم إدراج الصورة');
       };
       rd.readAsDataURL(f);
       e.target.value = '';
@@ -37913,7 +38033,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                 activeQIdx = -1;
                 /* === [MOD-8.7.4 END] === */
                 saveSubjState(); syncHeaderInputs(); renderQuestionsEditor(); renderPaper();
-                showToast('تم استيراد المسودة بنجاح');
+                showToast('تم استيراد المسودة');
               }
             } catch (err) { showToast('تعذر قراءة ملف المسودة'); }
           };
@@ -38560,9 +38680,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 /* === [MOD-6.1.1 START] Live Multi-Page A4 Visual Preview Pagination Engine === */
 (function () {
   const A4_HEIGHT_PX = 1122.52; // 297mm at 96dpi
-  const GAP_HEIGHT_PX = 28;     // Visual desk separation between stacked A4 sheets
+  const GAP_HEIGHT_PX = 40;     /* === [MOD-9.2.1] Crisp visible desk separation between stacked A4 sheets === */
   const PAGE_TOP_SAFE_PX = 38;  // Top breathing margin inside Page 2, 3, ...
-  const PAGE_BOT_SAFE_PX = 24;  // Bottom margin before page boundary
+  const PAGE_BOT_SAFE_PX = 34;  /* === [MOD-9.2.1] Extra bottom room for centered turn-over footer === */
 
   const PAPER_IDS = [
     'exam-paper',
@@ -38639,7 +38759,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
 
   function clearArtifacts(paper) {
-    paper.querySelectorAll('.exa-page-gap-overlay, .exa-page-num-tag').forEach((el) => el.remove());
+    paper.querySelectorAll('.exa-page-gap-overlay, .exa-page-num-tag, .exa-turn-over-note').forEach((el) => el.remove());
     paper.querySelectorAll('[data-exa-page-push="1"]').forEach((el) => {
       el.style.marginTop = el.dataset.exaOrigMt || '';
       delete el.dataset.exaPagePush;
@@ -38756,9 +38876,19 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         const gap = document.createElement('div');
         gap.className = 'exa-page-gap-overlay';
         gap.style.top = gapTop + 'px';
+        /* === [MOD-9.2.1 START] Centered "اقلب الورقة" / "Turn over" on non-final pages === */
+        const turnNote = document.createElement('div');
+        const isEnglishPaper = paper.id === 'eng-exam-paper';
+        turnNote.className = 'exa-turn-over-note' + (isEnglishPaper ? ' is-en' : '');
+        turnNote.dir = isEnglishPaper ? 'ltr' : 'rtl';
+        turnNote.style.top = Math.max(0, gapTop - 26) + 'px';
+        turnNote.textContent = isEnglishPaper ? 'Turn over' : 'اقلب الورقة';
+        paper.appendChild(turnNote);
+
         gap.innerHTML =
           `<span class="exa-page-gap-pill">نهاية الصفحة ${TO_AR_DIGITS(p)} &larr; بداية الصفحة ${TO_AR_DIGITS(p + 1)} من ${TO_AR_DIGITS(totalPages)}</span>`;
         paper.appendChild(gap);
+        /* === [MOD-9.2.1 END] === */
 
         const nextTag = document.createElement('div');
         nextTag.className = 'exa-page-num-tag is-inside';
@@ -38782,9 +38912,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (rafTimer) clearTimeout(rafTimer);
     rafTimer = setTimeout(() => {
       requestAnimationFrame(() => {
-        PAPER_IDS.forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) paginatePaper(el);
+        requestAnimationFrame(() => {
+          PAPER_IDS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) paginatePaper(el);
+          });
         });
       });
     }, typeof delayMs === 'number' ? delayMs : 90);
@@ -38801,7 +38933,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     // Trigger on view switches, template loads, edits, font changes, and resize
     document.addEventListener('click', (e) => {
-      if (e.target.closest('.hub-tile, .tab-btn, .btn-q-collapse, .btn-q-del, .btn-q-dup, .btn-add-q, .chip-btn, [data-exa-chip-target]')) {
+      if (e.target.closest('.hub-tile, .stage-tile, .tab-btn, .editor-tab-btn, .mode-pill-btn, .btn-q-collapse, .btn-q-del, .btn-q-dup, .btn-add-q, .chip-btn, .quick-chip, .sci-stage-btn, [data-exa-chip-target], .btn-float')) {
         schedulePaginateAll(160);
       }
     });
@@ -38922,7 +39054,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v9.1',
+      appVersion: 'v9.2',
       fields: [
         {
           id: 'whatsapp',
@@ -39484,23 +39616,28 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         <svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
       </div>
       <h3 class="ef-gate-title">تسجيل الدخول إلى ExaForm</h3>
-      <p class="ef-gate-sub">أدخل اسم المستخدم وكلمة المرور المفعّلة لبدء الاستخدام</p>
+      <p class="ef-gate-sub">أدخل بيانات حسابك للمتابعة</p>
     </div>
+    <!-- === [MOD-9.2.5 & MOD-9.2.6 START] Forgot Password Button & Anti-Keychain Inputs (no github.io save popup on iOS) === -->
     <div class="ef-field">
       <label for="inpLoginUser">اسم المستخدم</label>
       <div class="ef-input-wrap">
-        <input type="text" id="inpLoginUser" dir="ltr" autocomplete="username" placeholder="username" />
+        <input type="text" id="inpLoginUser" name="ef_acc_field_u" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="username" />
       </div>
     </div>
     <div class="ef-field">
-      <label for="inpLoginPass">كلمة المرور</label>
+      <div class="ef-field-label-row">
+        <label for="inpLoginPass">كلمة المرور</label>
+        <a class="ef-forgot-btn" id="btnForgotLoginPass" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">نسيت الرقم السري؟</a>
+      </div>
       <div class="ef-input-wrap">
-        <input type="password" id="inpLoginPass" dir="ltr" autocomplete="current-password" placeholder="••••••••" style="padding-left:44px;" />
+        <input type="text" id="inpLoginPass" name="ef_acc_field_p" class="ef-pass-masked" dir="ltr" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" placeholder="••••••••" style="padding-left:44px;" />
         <button type="button" class="ef-pass-toggle" id="btnToggleLoginPass" aria-label="إظهار أو إخفاء كلمة المرور">
           <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
         </button>
       </div>
     </div>
+    <!-- === [MOD-9.2.5 & MOD-9.2.6 END] === -->
     <div class="ef-gate-err" id="efLoginErr"></div>
     <button type="button" class="ef-btn-emerald" id="btnLoginSubmit">دخول وتفعيل التطبيق</button>
     <a class="ef-btn-sec" id="btnLoginWaRequest" href="https://wa.me/mrat9?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A3%D9%88%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20ExaForm." target="_blank" rel="noopener noreferrer">طلب اشتراك أو تفعيل عبر واتساب</a>
@@ -39514,7 +39651,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
       </div>
       <h3 class="ef-gate-title" id="efSubLockTitle">انتهى الاشتراك</h3>
-      <p class="ef-gate-sub" id="efSubLockDesc">انتهت صلاحية اشتراكك في ExaForm. يرجى طلب إعادة التفعيل للمتابعة.</p>
+      <p class="ef-gate-sub" id="efSubLockDesc">انتهت صلاحية اشتراكك، تواصل للتجديد.</p>
     </div>
     <div class="ef-sub-meta" id="efSubLockMeta"></div>
     <a class="ef-btn-emerald" id="btnSubRenewWa" href="https://wa.me/mrat9?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A3%D9%88%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20ExaForm." target="_blank" rel="noopener noreferrer">
@@ -39544,7 +39681,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     <div class="ef-sys-ico">
       <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
     </div>
-    <div class="ef-sys-meta" id="efNotifTimeMeta">إشعار من إدارة ExaForm</div>
+    <div class="ef-sys-meta" id="efNotifTimeMeta">إشعار جديد</div>
     <h3 class="ef-sys-title" id="efNotifTitle">إشعار جديد</h3>
     <div class="ef-sys-notes" id="efNotifBody"></div>
     <div class="ef-sys-actions">
@@ -39625,7 +39762,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-9.1.2 START] === */ EF_APP_VERSION = '9.1' /* === [MOD-9.1.2 END] === */;
+  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.2' /* === [MOD-9.2.9 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -39698,13 +39835,38 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   let subPollTimer = null;
   let activeAccountData = null;
 
+  /* === [MOD-9.2.5 & MOD-9.2.6 START] CSS Mask Toggle & Forgot Password WhatsApp Auto-Message === */
   if (btnToggleLoginPass && inpLoginPassEl) {
     btnToggleLoginPass.addEventListener('click', () => {
-      const show = inpLoginPassEl.type === 'password';
-      inpLoginPassEl.type = show ? 'text' : 'password';
-      btnToggleLoginPass.style.color = show ? 'var(--em-bright)' : 'var(--text-secondary)';
+      const isMasked = inpLoginPassEl.classList.contains('ef-pass-masked');
+      inpLoginPassEl.classList.toggle('ef-pass-masked', !isMasked);
+      btnToggleLoginPass.style.color = isMasked ? 'var(--em-bright)' : 'var(--text-secondary)';
     });
   }
+  const btnForgotLoginPass = document.getElementById('btnForgotLoginPass');
+  function buildForgotPassWhatsAppHref() {
+    const typedUser = (inpLoginUserEl && inpLoginUserEl.value ? inpLoginUserEl.value.trim() : '');
+    const sess = (typeof loadSession === 'function' ? loadSession() : null);
+    const uname = typedUser || (sess && sess.username ? sess.username : 'غير مكتوب');
+    const subName = (activeAccountData && (activeAccountData.displayName || activeAccountData.name || activeAccountData.subscriberName))
+      || (sess && (sess.displayName || sess.name || sess.subscriberName))
+      || '';
+    const msgLines = [
+      'مرحباً، نسيت الرقم السري لحسابي في تطبيق ExaForm وأرجو إعادة تعيينه وإرساله لي.',
+      'الاسم: ' + (subName || '(اكتب اسمك هنا)'),
+      'اسم المستخدم: ' + uname
+    ];
+    return `https://wa.me/${EF_DEV_WA}?text=${encodeURIComponent(msgLines.join('\n'))}`;
+  }
+  if (btnForgotLoginPass) {
+    const syncForgotWaHref = () => {
+      btnForgotLoginPass.href = buildForgotPassWhatsAppHref();
+    };
+    syncForgotWaHref();
+    if (inpLoginUserEl) inpLoginUserEl.addEventListener('input', syncForgotWaHref);
+    btnForgotLoginPass.addEventListener('click', syncForgotWaHref);
+  }
+  /* === [MOD-9.2.5 & MOD-9.2.6 END] === */
 
   function refreshSettingsUI() {
     const sess = loadSession();
@@ -39774,7 +39936,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       if (res.unconfigured) {
         activeAccountData = sess;
         if (sess.plan !== 'open' && sess.expiresAt && Date.now() >= sess.expiresAt) {
-          showSubLock('انتهى الاشتراك', 'انتهت صلاحية اشتراكك في ExaForm. يرجى طلب إعادة التفعيل للمتابعة.', sess.username);
+          showSubLock('انتهى الاشتراك', 'انتهت صلاحية اشتراكك، تواصل للتجديد.', sess.username);
         }
         return;
       }
@@ -39911,11 +40073,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         return;
       }
       if (acct.status === 'suspended') {
-        if (errEl) { errEl.textContent = 'هذا الحساب موقوف حالياً. يرجى التواصل مع المطور لإعادة التفعيل.'; errEl.classList.add('show'); }
+        if (errEl) { errEl.textContent = 'هذا الحساب موقوف، تواصل مع المطور.'; errEl.classList.add('show'); }
         return;
       }
       if (acct.plan !== 'open' && acct.expiresAt && Date.now() >= acct.expiresAt) {
-        if (errEl) { errEl.textContent = 'انتهت صلاحية اشتراك هذا الحساب. يرجى طلب التجديد عبر واتساب.'; errEl.classList.add('show'); }
+        if (errEl) { errEl.textContent = 'انتهت صلاحية الاشتراك، تواصل للتجديد.'; errEl.classList.add('show'); }
         return;
       }
       const sessionObj = {
@@ -39989,13 +40151,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (!stEl || !btn) return;
     const st = getNotifPermissionState();
     if (st === 'granted') {
-      stEl.textContent = 'مفعّلة — ستصلك الإشعارات والتحديثات تلقائياً';
+      stEl.textContent = 'مفعّلة';
       stEl.style.color = '#10b981';
       btn.textContent = 'مفعّل';
       btn.disabled = true;
       btn.style.opacity = '0.65';
     } else if (st === 'denied') {
-      stEl.textContent = 'موقفة من إعدادات الجهاز — اضغط لإعادة المحاولة';
+      stEl.textContent = 'موقفة من إعدادات الجهاز';
       stEl.style.color = '#f59e0b';
       btn.textContent = 'تفعيل';
       btn.disabled = false;
@@ -40021,7 +40183,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     try {
       const ignored = !!window.ExaFormNative.isBatteryOptimizationIgnored();
       if (ignored) {
-        stEl.textContent = 'مفعّل — الإشعارات تعمل حتى والتطبيق مغلق بالكامل';
+        stEl.textContent = 'مفعّل';
         stEl.style.color = '#10b981';
         btn.textContent = 'مفعّل';
         btn.disabled = true;
@@ -40217,7 +40379,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       const mEl = document.getElementById('efNotifTimeMeta');
       if (tEl) tEl.textContent = data.title;
       if (bEl) bEl.textContent = data.body || '';
-      if (mEl) mEl.textContent = data.sentAt ? ('إشعار ExaForm • ' + new Date(data.sentAt).toLocaleString('ar-IQ')) : 'إشعار من إدارة ExaForm';
+      if (mEl) mEl.textContent = data.sentAt ? ('إشعار ExaForm • ' + new Date(data.sentAt).toLocaleString('ar-IQ')) : 'إشعار جديد';
       if (ov) ov.classList.add('show');
       fireSystemNotification(data.title, data.body || '', nid);
     } catch (_) {} finally {
@@ -40313,7 +40475,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     }
     if (status === 'installing' || pct >= 100) {
       if (fill) { fill.classList.remove('indeterminate'); fill.style.width = '100%'; }
-      if (txt) txt.textContent = 'اكتمل التنزيل — جاري فتح شاشة التثبيت...';
+      if (txt) txt.textContent = 'اكتمل التنزيل، جاري فتح التثبيت...';
       if (pctEl) pctEl.textContent = '100%';
       if (btnDoUpd) { btnDoUpd.disabled = false; btnDoUpd.textContent = 'تثبيت التحديث الآن'; }
       return;
@@ -40377,7 +40539,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     try {
       updateNotifSettingsRow();
       if (getNotifPermissionState() === 'granted' && typeof window.showToast === 'function') {
-        window.showToast('تم تفعيل الإشعارات بنجاح');
+        window.showToast('تم تفعيل الإشعارات');
       }
     } catch (_) {}
   };
