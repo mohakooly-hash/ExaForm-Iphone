@@ -13553,26 +13553,56 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   background: transparent !important;
 }
 
-/* === [MOD-9.5.1 - MOD-9.5.3 START] Official Iraqi A4 Answers Studio (Split Editor + True Scaled A4 + Clean Print) === */
+/* === [MOD-9.6.1 - MOD-9.6.3 START] Scrollable Touch-First Answers Studio + Exact Exam-Paper Typography & A4 Print === */
+.ef93-seg.is-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+#ef94AnsQModal .ef93-modal-box,
+#ef94AnsHdrModal .ef93-modal-box {
+  max-height: min(88dvh, calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px));
+}
+#ef94AnsQModal .ef93-modal-body,
+#ef94AnsHdrModal .ef93-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
 #view-answers {
   display: none;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
   background: transparent !important;
 }
-#view-answers.active { display: flex; }
+#view-answers.active {
+  display: flex;
+}
+#view-answers > .home-header-wrap {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 20;
+}
 
 .ans-mobile-mode-bar {
   display: none;
+  flex: 0 0 auto;
   justify-content: center;
-  padding: 6px 12px 4px;
+  padding: 6px 12px 6px;
+  position: relative;
+  z-index: 15;
 }
 .ans-mode-pill-wrap {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: var(--card-bg, rgba(255,255,255,0.92));
-  border: 1px solid var(--border-color, rgba(15,23,42,0.12));
+  background: var(--surface, rgba(255,255,255,0.94));
+  border: 1px solid var(--border-soft, rgba(15,23,42,0.12));
   border-radius: 999px;
   padding: 4px;
   box-shadow: 0 4px 14px rgba(15,23,42,0.08);
@@ -13587,42 +13617,50 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   padding: 7px 16px;
   border-radius: 999px;
   cursor: pointer;
+  touch-action: manipulation;
   transition: all 0.16s ease;
   display: inline-flex;
   align-items: center;
   gap: 6px;
 }
 .ans-mode-pill-btn.active {
-  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  background: linear-gradient(135deg, var(--axis-bright, #7c3aed), var(--axis-deep, #5b32b8));
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+  box-shadow: 0 4px 12px rgba(91,50,184,0.28);
 }
 
 .ans-workspace {
-  flex: 1 1 auto;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(340px, 430px) 1fr;
   gap: 14px;
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 8px 14px 42px;
+  padding: 6px 14px 12px;
   box-sizing: border-box;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ans-editor-pane {
-  background: var(--card-bg, rgba(255,255,255,0.94));
-  border: 1px solid var(--border-color, rgba(15,23,42,0.1));
+  min-height: 0;
+  height: 100%;
+  background: var(--surface, rgba(255,255,255,0.95));
+  border: 1px solid var(--border-soft, rgba(15,23,42,0.1));
   border-radius: 18px;
   box-shadow: 0 10px 28px rgba(15,23,42,0.08);
-  padding: 12px;
+  padding: 10px 12px 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .ans-ed-tabs {
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 6px;
@@ -13640,12 +13678,27 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   padding: 8px 10px;
   border-radius: 9px;
   cursor: pointer;
+  touch-action: manipulation;
   transition: all 0.15s ease;
 }
 .ans-ed-tab.active {
-  background: var(--card-bg, #ffffff);
-  color: #1d4ed8;
+  background: var(--surface, #ffffff);
+  color: var(--axis-deep, #5b32b8);
   box-shadow: 0 2px 8px rgba(15,23,42,0.08);
+}
+
+.ans-ed-scroll {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  padding: 2px 2px 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .ans-ed-panel { display: none; flex-direction: column; gap: 10px; }
@@ -13659,13 +13712,15 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 }
 
 .ans-q-card {
-  background: var(--bg-soft, rgba(248,250,252,0.92));
-  border: 1px solid var(--border-color, rgba(15,23,42,0.1));
+  background: var(--surface-subtle, rgba(248,250,252,0.94));
+  border: 1px solid var(--border-soft, rgba(15,23,42,0.1));
   border-radius: 14px;
   padding: 10px 11px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 .ans-q-card-head {
   display: flex;
@@ -13680,28 +13735,28 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   gap: 6px;
   font-size: 13px;
   font-weight: 800;
-  color: #0f172a;
+  color: var(--text-primary, #0f172a);
 }
-[data-theme="dark"] .ans-q-badge { color: #f1f5f9; }
 .ans-q-card-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 .ans-mini-btn {
-  border: 1px solid var(--border-color, rgba(15,23,42,0.14));
-  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.16));
+  background: var(--surface, #ffffff);
   color: var(--text-primary, #1e293b);
   font-family: inherit;
   font-size: 11.5px;
   font-weight: 700;
-  min-height: 30px;
-  padding: 3px 9px;
-  border-radius: 8px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 9px;
   cursor: pointer;
+  touch-action: manipulation;
 }
-.ans-mini-btn.is-danger { color: #dc2626; border-color: rgba(220,38,38,0.28); }
-.ans-mini-btn.is-accent { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+.ans-mini-btn.is-danger { color: #dc2626; border-color: rgba(220,38,38,0.3); }
+.ans-mini-btn.is-accent { background: var(--axis-deep, #5b32b8); color: #ffffff; border-color: var(--axis-deep, #5b32b8); }
 
 .ans-q-card-summary {
   font-size: 12px;
@@ -13715,19 +13770,23 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 }
 
 .ans-preview-pane {
+  min-height: 0;
+  height: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-width: 0;
+  overflow: hidden;
 }
 .ans-preview-bar {
+  flex: 0 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: var(--card-bg, rgba(255,255,255,0.92));
-  border: 1px solid var(--border-color, rgba(15,23,42,0.1));
+  background: var(--surface, rgba(255,255,255,0.94));
+  border: 1px solid var(--border-soft, rgba(15,23,42,0.1));
   border-radius: 14px;
   padding: 7px 12px;
 }
@@ -13744,10 +13803,14 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 }
 
 .ans-preview-viewport {
+  flex: 1 1 0%;
+  min-height: 0;
   width: 100%;
-  overflow-x: auto;
-  overflow-y: visible;
-  padding: 10px 6px 32px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+  padding: 8px 6px 88px;
   display: block;
   box-sizing: border-box;
   text-align: center;
@@ -13759,56 +13822,75 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   overflow: visible;
 }
 
-/* Official Iraqi A4 Answer Sheet (210mm x 297mm = 794px x 1123px @ 96dpi) */
+/* Official Iraqi A4 Answer Sheet — Exact Match to .exam-paper (210mm x 297mm, --paper-font-family, --paper-font-size 13px) */
 .ans-paper-sheet {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 794px;
-  min-height: 1123px;
+  right: 0;
+  width: 210mm;
+  min-height: 297mm;
   flex-shrink: 0 !important;
   background: #ffffff;
   color: #000000;
-  padding: 34px 42px 42px;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  padding: 7mm 7mm 8mm;
+  box-shadow: 0 18px 46px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.08);
   border-radius: 3px;
+  display: flex;
+  flex-direction: column;
   direction: rtl;
-  font-family: 'Cairo', 'Tajawal', 'Tahoma', 'Arial', sans-serif;
-  font-size: var(--ans-font-size, 12.5pt);
-  line-height: 1.68;
-  font-weight: 700;
+  text-align: right;
+  font-family: var(--paper-font-family, 'Arial', 'Simplified Arabic', 'Tahoma', 'Traditional Arabic', sans-serif);
+  font-size: var(--ans-font-size, var(--paper-font-size, 13px));
+  line-height: 1.42;
+  font-weight: 400;
   box-sizing: border-box;
-  transform-origin: top left;
+  transform-origin: top right;
   -webkit-text-size-adjust: 100% !important;
   text-size-adjust: 100% !important;
 }
 .ans-paper-header {
   display: grid;
-  grid-template-columns: 1fr 1.65fr 1fr;
-  align-items: center;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
   gap: 10px;
-  padding: 0 4px 10px;
-  margin-bottom: 2px;
-  border-bottom: 2px solid #000000;
-  font-weight: 800;
+  padding: 0 2px 6px;
+  border-bottom: 1.8px solid #000000;
+  font-weight: 700;
   font-size: 1em;
-  line-height: 1.55;
+  line-height: 1.4;
   cursor: pointer;
-  border-radius: 4px;
+  touch-action: manipulation;
+  border-radius: 3px;
   transition: background 0.14s ease;
 }
-.ans-paper-header:hover { background: rgba(37, 99, 235, 0.05); }
-.ans-hdr-right,
-.ans-hdr-center,
+.ans-paper-header:hover { background: rgba(91, 50, 184, 0.05); }
+.ans-hdr-right {
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.4;
+  min-width: 120px;
+}
+.ans-hdr-center {
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.4;
+}
 .ans-hdr-left {
   text-align: center;
-  word-break: break-word;
+  font-weight: 700;
+  line-height: 1.4;
+  min-width: 115px;
 }
 
+.ans-questions-list {
+  display: flex;
+  flex-direction: column;
+}
 .ans-q-row {
-  padding: 10px 4px 12px;
-  border-bottom: 1.3px solid #000000;
+  padding: 6px 2px 7px;
+  border-bottom: 1.1px solid #000000;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background 0.12s ease;
   position: relative;
   page-break-inside: avoid;
@@ -13816,12 +13898,12 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   font-size: 1em;
 }
 .ans-q-row:last-child { border-bottom: none; }
-.ans-q-row:hover { background: rgba(37, 99, 235, 0.04); }
+.ans-q-row:hover { background: rgba(91, 50, 184, 0.04); }
 
 .ans-q-grid-side {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 16px;
+  gap: 14px;
   align-items: center;
 }
 .ans-q-main-col { min-width: 0; }
@@ -13833,12 +13915,12 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 }
 
 .ans-q-head {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1em;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 .ans-q-head.is-inline-row {
@@ -13846,12 +13928,12 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   align-items: center;
 }
 .ans-q-prefix {
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
 }
 .ans-q-body {
   padding-right: 18px;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1em;
 }
 .ans-q-body.is-inline-body {
@@ -13862,30 +13944,30 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 .ans-branch-content.is-horiz {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 26px;
+  gap: 4px 22px;
   align-items: center;
 }
 .ans-line-item {
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 .ans-line-item:last-child { margin-bottom: 0; }
 
 .ans-branch-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin-top: 6px;
+  gap: 8px;
+  margin-top: 4px;
   font-size: 1em;
 }
 .ans-branch-row:first-child { margin-top: 2px; }
 .ans-branch-lbl {
-  font-weight: 800;
+  font-weight: 700;
   white-space: nowrap;
-  min-width: 26px;
+  min-width: 24px;
 }
 .ans-branch-content {
   flex: 1 1 auto;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 1em;
   min-width: 0;
 }
@@ -13894,11 +13976,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  padding: 1px 12px;
-  border: 1.4px solid #000000;
-  font-weight: 800;
-  margin: 0 4px;
+  min-width: 34px;
+  padding: 0 10px;
+  border: 1.3px solid #000000;
+  font-weight: 700;
+  margin: 0 3px;
   line-height: 1.45;
   vertical-align: middle;
 }
@@ -13908,34 +13990,55 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   align-items: center;
   vertical-align: middle;
   line-height: 1.15;
-  margin: 0 6px;
-  font-weight: 800;
+  margin: 0 5px;
+  font-weight: 700;
 }
-.ans-frac-top { border-bottom: 1.4px solid #000000; padding: 0 6px 2px; }
-.ans-frac-bot { padding: 2px 6px 0; }
+.ans-frac-top { border-bottom: 1.3px solid #000000; padding: 0 5px 1px; }
+.ans-frac-bot { padding: 1px 5px 0; }
 
 .ans-chem-arrow {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   vertical-align: middle;
-  margin: 0 8px;
+  margin: 0 7px;
   line-height: 1.1;
 }
 .ans-chem-lbl {
-  font-size: 0.86em;
-  font-weight: 800;
+  font-size: 0.88em;
+  font-weight: 700;
   margin-bottom: 2px;
 }
 .ans-chem-line {
   display: inline-flex;
   align-items: center;
-  min-width: 72px;
-  height: 1.6px;
+  min-width: 64px;
+  height: 1.5px;
   background: #000000;
   position: relative;
 }
 .ans-chem-line::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: -3.5px;
+  border-top: 4.5px solid transparent;
+  border-bottom: 4.5px solid transparent;
+  border-right: 7px solid #000000;
+}
+
+.ans-pointer-arrow {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  width: min(100%, 220px);
+  min-width: 80px;
+  height: 1.6px;
+  background: #000000;
+  position: relative;
+  margin: 0 8px;
+}
+.ans-pointer-arrow::after {
   content: '';
   position: absolute;
   left: -1px;
@@ -13945,51 +14048,38 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   border-right: 8px solid #000000;
 }
 
-.ans-pointer-arrow {
-  display: inline-flex;
-  align-items: center;
-  vertical-align: middle;
-  width: min(100%, 240px);
-  min-width: 90px;
-  height: 1.8px;
-  background: #000000;
-  position: relative;
-  margin: 0 8px;
-}
-.ans-pointer-arrow::after {
-  content: '';
-  position: absolute;
-  left: -1px;
-  top: -4.5px;
-  border-top: 5.5px solid transparent;
-  border-bottom: 5.5px solid transparent;
-  border-right: 9px solid #000000;
-}
-
 .ans-q-img {
-  margin-top: 6px;
+  margin-top: 4px;
   max-width: 100%;
   height: auto;
   display: block;
 }
 .ans-paper-footer {
-  margin-top: 20px;
-  padding-top: 8px;
+  margin-top: auto;
+  padding-top: 14px;
   display: flex;
   justify-content: flex-end;
 }
 .ans-sig-box {
   text-align: center;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.96em;
-  min-width: 150px;
+  min-width: 140px;
 }
 
 @media (max-width: 960px) {
   .ans-mobile-mode-bar { display: flex; }
   .ans-workspace {
-    grid-template-columns: 1fr;
-    padding: 6px 10px 44px;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 10px 8px;
+    gap: 0;
+  }
+  .ans-editor-pane,
+  .ans-preview-pane {
+    flex: 1 1 0%;
+    min-height: 0;
+    width: 100%;
   }
   #view-answers:not(.ans-mode-preview) .ans-preview-pane { display: none; }
   #view-answers.ans-mode-preview .ans-editor-pane { display: none; }
@@ -14025,10 +14115,12 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     max-width: none !important;
     height: auto !important;
     min-height: 0 !important;
+    max-height: none !important;
     padding: 0 !important;
     margin: 0 !important;
     overflow: visible !important;
     background: #ffffff !important;
+    background-image: none !important;
     box-shadow: none !important;
     transform: none !important;
   }
@@ -14036,7 +14128,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     position: static !important;
     width: 100% !important;
     min-height: 0 !important;
-    padding: 5mm 7mm 7mm !important;
+    padding: 1mm 2mm 2mm !important;
     margin: 0 !important;
     transform: none !important;
     box-shadow: none !important;
@@ -14050,7 +14142,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     background: transparent !important;
   }
 }
-/* === [MOD-9.5.1 - MOD-9.5.3 END] === */
+/* === [MOD-9.6.1 - MOD-9.6.3 END] === */
 /* === [MOD-9.4.1 - MOD-9.4.4 END] === */
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
@@ -14151,7 +14243,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.5)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.6)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -14190,11 +14282,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -14308,11 +14400,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -14471,11 +14563,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -14745,11 +14837,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الأجوبة</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -14780,6 +14872,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
           <button type="button" class="ans-ed-tab" data-ans-tab="header">الترويسة والإعدادات</button>
         </div>
 
+        <div class="ans-ed-scroll" id="ans-ed-scroll">
         <div class="ans-ed-panel active" id="ans-panel-questions">
           <div class="ans-quick-strip">
             <button type="button" class="ef93-tool-chip is-accent" id="ans-btn-add-q">+ إضافة سؤال</button>
@@ -14827,7 +14920,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
           </div>
           <div class="ef93-item-card">
             <div class="ef93-item-row">
-              <span class="ef93-label" style="margin:0;">حجم خط ورقة الأجوبة: <strong id="ansFontSizeVal">12.5</strong> pt</span>
+              <span class="ef93-label" style="margin:0;">حجم خط الورقة (مطابق لورقة الأسئلة): <strong id="ansFontSizeVal">13</strong> px</span>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="ans-mini-btn" id="ansFontDec">−</button>
                 <button type="button" class="ans-mini-btn" id="ansFontInc">+</button>
@@ -14835,6 +14928,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             </div>
           </div>
         </div>
+      </div>
       </aside>
 
       <!-- Live Scaled A4 Preview Pane -->
@@ -14880,11 +14974,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -15381,11 +15475,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -15860,11 +15954,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -16312,11 +16406,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -16628,11 +16722,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -16931,11 +17025,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.5</span>
+                <span class="brand-sub">ExaForm &bull; v9.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
               </div>
             </div>
           </div>
@@ -24503,7 +24597,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         footerWish: 'Good luck',
         teacher: 'Teacher of English: ........................',
         paperFont: 'times',
-        fontSize: 12.5,
+        fontSize: 13,
         showAr: true,
         questions: [
           {
@@ -24694,7 +24788,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         footerWish: 'Good luck',
         teacher: 'Teacher of English: ........................',
         paperFont: 'times',
-        fontSize: 12.5,
+        fontSize: 13,
         showAr: false,
         questions: [
           {
@@ -40371,7 +40465,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v9.5',
+      appVersion: 'v9.6',
       fields: [
         {
           id: 'whatsapp',
@@ -41079,7 +41173,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.5' /* === [MOD-9.2.9 END] === */;
+  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.6' /* === [MOD-9.2.9 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -43852,7 +43946,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         const k = localStorage.key(i);
         if (k && k !== 'exaform_auth_session_v1') dump[k] = localStorage.getItem(k);
       }
-      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.5', exportedAt: new Date().toISOString(), data: dump }, null, 2);
+      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.6', exportedAt: new Date().toISOString(), data: dump }, null, 2);
       const fname = 'ExaForm_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -44562,7 +44656,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       teacher: s.teacher || '',
       prefixMode: 'gs',
       useArabicDigits: s.digits !== 'arabic',
-      fontSize: 12.5,
+      fontSize: 13,
       questions: [
         { mode: 'direct', layout: 'vertical', text: '١- اكتب الإجابة النموذجية للسؤال الأول هنا...', branches: [], img: '', imgPos: 'left', imgWidth: 38 },
         { mode: 'direct', layout: 'horizontal', text: '١- ....\n٢- ....\n٣- ....', branches: [], img: '', imgPos: 'left', imgWidth: 38 },
@@ -44574,7 +44668,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
   function loadAnsState() {
     const merged = Object.assign(defaultAnswersState(), readJson(ansStageKey(), {}) || {});
-    if (!merged.fontSize || isNaN(merged.fontSize)) merged.fontSize = 12.5;
+    if (!merged.fontSize || isNaN(merged.fontSize)) merged.fontSize = 13;
     return merged;
   }
   function saveAnsState(st) { writeJson(ansStageKey(), st); }
@@ -44605,7 +44699,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       if (el && document.activeElement !== el) el.value = val || '';
     });
     const fsVal = document.getElementById('ansFontSizeVal');
-    if (fsVal) fsVal.textContent = String(st.fontSize || 12.5);
+    if (fsVal) fsVal.textContent = String(st.fontSize || 13);
   }
 
   function renderAnsEditorList(st) {
@@ -44647,7 +44741,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     const dBtn = document.getElementById('ans-btn-digits');
     if (dBtn) dBtn.textContent = st.useArabicDigits ? '١٢٣' : '123';
 
-    paper.style.setProperty('--ans-font-size', (st.fontSize || 12.5) + 'pt');
+    paper.style.setProperty('--ans-font-size', (st.fontSize || 13) + 'px');
     syncAnsHeaderInputs(st);
     renderAnsEditorList(st);
 
@@ -44713,20 +44807,26 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     requestAnimationFrame(fitAnswersPaperScale);
   }
 
+  /* === [MOD-9.6.1 START] Exact 210mm A4 Scaling & Safe Modal Backdrop Close === */
   function fitAnswersPaperScale() {
     const vp = document.getElementById('ans-preview-wrap');
     const wrap = document.getElementById('ans-scale-wrap');
     const paper = document.getElementById('ans-exam-paper');
     if (!vp || !wrap || !paper) return;
     const avail = Math.max(260, vp.clientWidth - 16);
-    const paperW = 794;
+    const paperW = paper.offsetWidth || 794;
+    const paperH = Math.max(paper.offsetHeight || 1123, paper.scrollHeight || 1123);
     const baseScale = Math.min(1, avail / paperW);
-    const scale = Math.max(0.28, Math.min(1.4, baseScale * ansZoomMult));
+    const scale = Math.max(0.28, Math.min(1.5, baseScale * ansZoomMult));
     paper.style.transform = `scale(${scale.toFixed(4)})`;
-    const paperH = Math.max(1123, paper.scrollHeight);
     wrap.style.width = Math.round(paperW * scale) + 'px';
     wrap.style.height = Math.round(paperH * scale) + 'px';
   }
+  ['ef94AnsQModal', 'ef94AnsHdrModal'].forEach((mid) => {
+    const ov = document.getElementById(mid);
+    ov?.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('is-open'); });
+  });
+  /* === [MOD-9.6.1 END] === */
   window.addEventListener('resize', fitAnswersPaperScale);
 
   function setAnsMobileMode(mode) {
@@ -44774,18 +44874,20 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
   });
 
+  /* === [MOD-9.6.2 START] Exact Exam-Paper Font Size Step (10px - 18px) === */
   document.getElementById('ansFontDec')?.addEventListener('click', () => {
     const st = loadAnsState();
-    st.fontSize = Math.max(10.5, +((st.fontSize || 12.5) - 0.5).toFixed(1));
+    st.fontSize = Math.max(10, Math.round((st.fontSize || 13) - 1));
     saveAnsState(st);
     renderAnswersPaper();
   });
   document.getElementById('ansFontInc')?.addEventListener('click', () => {
     const st = loadAnsState();
-    st.fontSize = Math.min(15.5, +((st.fontSize || 12.5) + 0.5).toFixed(1));
+    st.fontSize = Math.min(18, Math.round((st.fontSize || 13) + 1));
     saveAnsState(st);
     renderAnswersPaper();
   });
+  /* === [MOD-9.6.2 END] === */
   document.getElementById('ans-zoom-out')?.addEventListener('click', () => {
     ansZoomMult = Math.max(0.6, +(ansZoomMult - 0.12).toFixed(2));
     fitAnswersPaperScale();
@@ -45007,10 +45109,26 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     saveAnsState(st);
     renderAnswersPaper();
   });
+  /* === [MOD-9.6.3 START] Smart Multi-Studio Exam Import === */
   document.getElementById('ans-btn-import-exam')?.addEventListener('click', () => {
-    openAnswersStudio('basic');
-    toast('تم جلب بيانات الترويسة والأسئلة');
+    const stg = window.EXA_ACTIVE_STAGE || 'primary';
+    const order = [
+      ['basic', 'axis_exam_builder_state_v3_7__' + stg],
+      ['science', 'exaform_science_state_v1__' + stg],
+      ['math', 'exaform_math_state_v3_7__' + stg],
+      ['english', 'exaform_eng_v3_7__' + stg],
+      ['chemistry', 'exaform_chemistry_state_v1'],
+      ['physics', 'exaform_physics_state_v1']
+    ];
+    let picked = 'basic';
+    for (const [k, key] of order) {
+      const d = readJson(key, null);
+      if (d && Array.isArray(d.questions) && d.questions.length > 0) { picked = k; break; }
+    }
+    openAnswersStudio(picked);
+    toast('تم جلب بيانات الترويسة والأسئلة من ورقة الامتحان');
   });
+  /* === [MOD-9.6.3 END] === */
   document.getElementById('ans-btn-reset')?.addEventListener('click', () => {
     saveAnsState(defaultAnswersState());
     renderAnswersPaper();
