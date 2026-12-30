@@ -13545,6 +13545,19 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 .ef94-set-tile-title { font-size: 13px; font-weight: 800; line-height: 1.3; }
 .ef94-set-tile-sub { font-size: 11px; font-weight: 600; color: var(--text-secondary, #64748b); line-height: 1.3; }
 
+/* === [MOD-9.7.1 & MOD-9.7.2 START] Root-Cause Modal Z-Index Layering & Consolidated Settings Dividers === */
+#ef94SettingsSheetModal {
+  z-index: 9400;
+}
+.ef97-set-divider {
+  margin: 12px 0 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft, rgba(15, 23, 42, 0.10));
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+}
+/* === [MOD-9.7.1 & MOD-9.7.2 END] === */
 /* Settings Modal container holding each card cleanly */
 #ef94SettingsSheetHost .ef93-set-card {
   border: none !important;
@@ -14243,7 +14256,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.6)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.7)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -14282,11 +14295,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -14400,11 +14413,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -14563,11 +14576,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -14596,13 +14609,13 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     <div class="home-view-body">
       <!-- === [MOD-7.4.1 START] KADRO-Parity Settings & Organization in ExaForm Identity === -->
       <div class="settings-hub-wrap" style="max-width:580px;width:100%;margin:0 auto;">
-        <!-- === [MOD-9.4.4 START] Compact 2-Column Small Settings Cards Grid === -->
+        <!-- === [MOD-9.7.2 START] Consolidated 4-Card Settings Grid (Short Titles, Zero Filler) === -->
         <div class="ef94-set-tiles" id="ef94SettingsTilesGrid">
           <button type="button" class="ef94-set-tile" data-set-card="account">
             <span class="ef94-set-tile-ico tone-emerald">
               <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             </span>
-            <span class="ef94-set-tile-title">الحساب والاشتراك</span>
+            <span class="ef94-set-tile-title">الحساب</span>
             <span class="ef94-set-tile-sub" id="ef94TileSubAcct">نشط</span>
           </button>
 
@@ -14610,96 +14623,72 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <span class="ef94-set-tile-ico tone-blue">
               <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
             </span>
-            <span class="ef94-set-tile-title">المدرسة والمعلم</span>
-            <span class="ef94-set-tile-sub" id="ef94TileSubProfile">البيانات الافتراضية</span>
+            <span class="ef94-set-tile-title">بيانات المدرسة</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubProfile">المدرسة والتوقيع</span>
           </button>
 
-          <button type="button" class="ef94-set-tile" data-set-card="typography">
+          <button type="button" class="ef94-set-tile" data-set-card="paper">
             <span class="ef94-set-tile-ico tone-violet">
               <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
             </span>
-            <span class="ef94-set-tile-title">الخط والأرقام والتذييل</span>
+            <span class="ef94-set-tile-title">تنسيق الورقة</span>
             <span class="ef94-set-tile-sub" id="ef94TileSubFont">13 pt • ١٢٣</span>
           </button>
 
-          <button type="button" class="ef94-set-tile" data-set-card="signature">
-            <span class="ef94-set-tile-ico">
-              <svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-            </span>
-            <span class="ef94-set-tile-title">التوقيع الإلكتروني</span>
-            <span class="ef94-set-tile-sub" id="ef94TileSubSig">غير مفعل</span>
-          </button>
-
-          <button type="button" class="ef94-set-tile" data-set-card="turnover">
-            <span class="ef94-set-tile-ico tone-amber">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/></svg>
-            </span>
-            <span class="ef94-set-tile-title">عبارة اقلب الورقة</span>
-            <span class="ef94-set-tile-sub" id="ef94TileSubTurn">مفعّلة</span>
-          </button>
-
-          <button type="button" class="ef94-set-tile" data-set-card="theme">
-            <span class="ef94-set-tile-ico tone-teal">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
-            </span>
-            <span class="ef94-set-tile-title">المظهر</span>
-            <span class="ef94-set-tile-sub" id="ef94TileSubTheme">فاتح</span>
-          </button>
-
-          <button type="button" class="ef94-set-tile" data-set-card="library">
-            <span class="ef94-set-tile-ico tone-blue">
+          <button type="button" class="ef94-set-tile" data-set-card="storage">
+            <span class="ef94-set-tile-ico tone-slate">
               <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
-            <span class="ef94-set-tile-title">الأرشيف وبنك الأسئلة</span>
-            <span class="ef94-set-tile-sub">الامتحانات والأسئلة</span>
-          </button>
-
-          <button type="button" class="ef94-set-tile" data-set-card="backup">
-            <span class="ef94-set-tile-ico tone-slate">
-              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            </span>
-            <span class="ef94-set-tile-title">النسخ الاحتياطي والذاكرة</span>
-            <span class="ef94-set-tile-sub">تصدير واستعادة</span>
+            <span class="ef94-set-tile-title">الأرشيف والنسخ</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubStorage">البنك والنسخ</span>
           </button>
         </div>
 
-        <!-- Hidden storage pool for the 8 setting sections (mounted live into #ef94SettingsSheetHost on tap) -->
+        <!-- Consolidated Storage Pool for the 4 Settings Sheets (All Original IDs Preserved) -->
         <div id="ef94SettingsPool" style="display:none;">
-          <div data-pool-card="account" data-pool-title="الحساب والاشتراك">
+          <!-- 1. الحساب والمظهر -->
+          <div data-pool-card="account" data-pool-title="الحساب">
             <div class="ef93-set-card">
               <div class="ef-acct-pill">
                 <span class="ef-acct-user" id="efSetAcctUser">—</span>
                 <span class="ef-acct-rem" id="efSetAcctRem">—</span>
               </div>
               <div class="ef93-item-row" style="font-size:12.5px;color:var(--text-secondary);">
-                <span>تاريخ الانتهاء: <strong id="ef93SubExpiryDate" style="color:var(--text-primary);">—</strong></span>
+                <span>الانتهاء: <strong id="ef93SubExpiryDate" style="color:var(--text-primary);">—</strong></span>
                 <span>المتبقي: <strong id="ef93SubDaysLeft" style="color:var(--text-primary);">—</strong></span>
                 <span class="ef93-badge" id="ef93SubStatusBadge">نشط</span>
               </div>
-              <a class="ef93-btn is-success" id="ef93BtnRenewWa" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">تجديد الاشتراك عبر واتساب</a>
+              <a class="ef93-btn is-success" id="ef93BtnRenewWa" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">تجديد الاشتراك</a>
               <button type="button" class="ef-btn-danger-soft" id="btnSwitchAccount">
                 <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-                تسجيل الخروج والدخول بحساب آخر
+                تبديل الحساب
               </button>
               <div id="efBgBatteryRow" class="ef-notif-status-row" style="display:none;">
                 <div style="text-align:right;min-width:0;flex:1;">
                   <div class="ef-notif-title">إشعارات الخلفية</div>
-                  <div class="ef-notif-sub" id="efBgBatteryStatus">السماح بالعمل دون قيود توفير البطارية</div>
+                  <div class="ef-notif-sub" id="efBgBatteryStatus">استثناء توفير البطارية</div>
                 </div>
                 <button type="button" id="btnBgBatteryAndroid" class="ef-sys-btn-primary" style="width:auto;min-height:38px;padding:8px 14px;font-size:11.5px;white-space:nowrap;">تفعيل</button>
+              </div>
+              <div class="ef97-set-divider">المظهر</div>
+              <div class="ef93-seg" id="ef93DefThemeSeg">
+                <button type="button" class="ef93-seg-btn is-active" data-theme-mode="light">فاتح</button>
+                <button type="button" class="ef93-seg-btn" data-theme-mode="dark">داكن</button>
+                <button type="button" class="ef93-seg-btn" data-theme-mode="auto">تلقائي</button>
               </div>
             </div>
           </div>
 
-          <div data-pool-card="profile" data-pool-title="البيانات الافتراضية للمعلم والمدرسة">
+          <!-- 2. بيانات المدرسة والتوقيع -->
+          <div data-pool-card="profile" data-pool-title="بيانات المدرسة">
             <div class="ef93-set-card">
               <div class="ef93-grid-2">
                 <div>
-                  <label class="ef93-label" for="ef93DefAdmin">الإدارة / المديرية</label>
-                  <input type="text" class="ef93-input" id="ef93DefAdmin" placeholder="إدارة مدرسة ..." />
+                  <label class="ef93-label" for="ef93DefAdmin">الإدارة</label>
+                  <input type="text" class="ef93-input" id="ef93DefAdmin" placeholder="إدارة ..." />
                 </div>
                 <div>
-                  <label class="ef93-label" for="ef93DefSchool">اسم المدرسة</label>
+                  <label class="ef93-label" for="ef93DefSchool">المدرسة</label>
                   <input type="text" class="ef93-input" id="ef93DefSchool" placeholder="اسم المدرسة" />
                 </div>
                 <div>
@@ -14712,49 +14701,15 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
                   </select>
                 </div>
                 <div>
-                  <label class="ef93-label" for="ef93DefTeacher">اسم المعلم / المدرس</label>
-                  <input type="text" class="ef93-input" id="ef93DefTeacher" placeholder="الاسم الكامل" />
+                  <label class="ef93-label" for="ef93DefTeacher">الاسم</label>
+                  <input type="text" class="ef93-input" id="ef93DefTeacher" placeholder="اسم المعلم أو المدرس" />
                 </div>
               </div>
-              <button type="button" class="ef93-btn is-primary" id="ef93BtnApplyDefaultsNow">حفظ وتطبيق على جميع النماذج</button>
-            </div>
-          </div>
+              <button type="button" class="ef93-btn is-primary" id="ef93BtnApplyDefaultsNow">حفظ وتطبيق</button>
 
-          <div data-pool-card="typography" data-pool-title="الخط والأرقام وعبارة التذييل">
-            <div class="ef93-set-card">
-              <div class="ef93-grid-2">
-                <div>
-                  <label class="ef93-label" for="ef93DefFont">خط ورقة الأسئلة</label>
-                  <select class="ef93-select" id="ef93DefFont">
-                    <option value="traditional">الخط العربي الأساسي</option>
-                    <option value="simplified">الخط العربي المبسط</option>
-                    <option value="arial">Arial / Tahoma</option>
-                    <option value="cairo">Cairo</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="ef93-label" for="ef93DefFontSize">حجم الخط (نقطة): <span id="ef93DefFontSizeVal">13</span></label>
-                  <input type="range" id="ef93DefFontSize" min="11" max="18" step="1" value="13" style="width:100%;accent-color:#dc2626;" />
-                </div>
-              </div>
-              <div>
-                <label class="ef93-label">نمط الأرقام الافتراضي</label>
-                <div class="ef93-seg is-2" id="ef93DefDigitsSeg">
-                  <button type="button" class="ef93-seg-btn is-active" data-digits="indian">الأرقام الهندية (١٢٣)</button>
-                  <button type="button" class="ef93-seg-btn" data-digits="arabic">الأرقام العربية (123)</button>
-                </div>
-              </div>
-              <div>
-                <label class="ef93-label" for="ef93DefWishes">العبارة الافتراضية لذيل الورقة</label>
-                <input type="text" class="ef93-input" id="ef93DefWishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية" />
-              </div>
-            </div>
-          </div>
-
-          <div data-pool-card="signature" data-pool-title="التوقيع الإلكتروني">
-            <div class="ef93-set-card">
+              <div class="ef97-set-divider">التوقيع</div>
               <div class="ef93-toggle-row">
-                <label for="ef93SigEnabled" style="font-size:12.5px;font-weight:700;">إظهار التوقيع تحت اسم المعلم</label>
+                <label for="ef93SigEnabled" style="font-size:12.5px;font-weight:700;">إظهار التوقيع تحت الاسم</label>
                 <input type="checkbox" id="ef93SigEnabled" />
               </div>
               <div id="ef93SigPreviewBox" style="display:none;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px;">
@@ -14767,56 +14722,73 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             </div>
           </div>
 
-          <div data-pool-card="turnover" data-pool-title="إعدادات عبارة اقلب الورقة">
+          <!-- 3. تنسيق الورقة (الخط، الأرقام، التذييل، اقلب الورقة) -->
+          <div data-pool-card="paper" data-pool-title="تنسيق الورقة">
             <div class="ef93-set-card">
+              <div class="ef93-grid-2">
+                <div>
+                  <label class="ef93-label" for="ef93DefFont">نوع الخط</label>
+                  <select class="ef93-select" id="ef93DefFont">
+                    <option value="traditional">العربي الأساسي</option>
+                    <option value="simplified">العربي المبسط</option>
+                    <option value="arial">Arial / Tahoma</option>
+                    <option value="cairo">Cairo</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="ef93-label" for="ef93DefFontSize">حجم الخط: <span id="ef93DefFontSizeVal">13</span></label>
+                  <input type="range" id="ef93DefFontSize" min="11" max="18" step="1" value="13" style="width:100%;accent-color:#dc2626;" />
+                </div>
+              </div>
+              <div>
+                <label class="ef93-label">الأرقام</label>
+                <div class="ef93-seg is-2" id="ef93DefDigitsSeg">
+                  <button type="button" class="ef93-seg-btn is-active" data-digits="indian">هندية (١٢٣)</button>
+                  <button type="button" class="ef93-seg-btn" data-digits="arabic">إنجليزية (123)</button>
+                </div>
+              </div>
+              <div>
+                <label class="ef93-label" for="ef93DefWishes">عبارة التذييل</label>
+                <input type="text" class="ef93-input" id="ef93DefWishes" placeholder="مع تمنياتي لكم بالنجاح" />
+              </div>
+
+              <div class="ef97-set-divider">عبارة اقلب الورقة</div>
               <div class="ef93-toggle-row">
-                <label for="ef93TurnEnabled" style="font-size:12.5px;font-weight:700;">إظهار العبارة عند تعدد الصفحات</label>
+                <label for="ef93TurnEnabled" style="font-size:12.5px;font-weight:700;">إظهار عند تعدد الصفحات</label>
                 <input type="checkbox" id="ef93TurnEnabled" checked />
               </div>
               <div class="ef93-grid-2">
                 <div>
-                  <label class="ef93-label" for="ef93TurnTextAr">النص بالعربية</label>
+                  <label class="ef93-label" for="ef93TurnTextAr">عربي</label>
                   <input type="text" class="ef93-input" id="ef93TurnTextAr" value="اقلب الورقة" />
                 </div>
                 <div>
-                  <label class="ef93-label" for="ef93TurnTextEn">النص بالإنجليزية</label>
+                  <label class="ef93-label" for="ef93TurnTextEn">إنجليزي</label>
                   <input type="text" class="ef93-input" id="ef93TurnTextEn" dir="ltr" value="Turn over" />
                 </div>
               </div>
               <div>
-                <label class="ef93-label" for="ef93TurnSize">حجم الخط: <span id="ef93TurnSizeVal">12</span> px</label>
+                <label class="ef93-label" for="ef93TurnSize">حجم العبارة: <span id="ef93TurnSizeVal">12</span> px</label>
                 <input type="range" id="ef93TurnSize" min="10" max="16" step="1" value="12" style="width:100%;accent-color:#dc2626;" />
               </div>
             </div>
           </div>
 
-          <div data-pool-card="theme" data-pool-title="المظهر الافتراضي">
+          <!-- 4. الأرشيف والنسخ الاحتياطي -->
+          <div data-pool-card="storage" data-pool-title="الأرشيف والنسخ">
             <div class="ef93-set-card">
-              <div class="ef93-seg" id="ef93DefThemeSeg">
-                <button type="button" class="ef93-seg-btn is-active" data-theme-mode="light">فاتح</button>
-                <button type="button" class="ef93-seg-btn" data-theme-mode="dark">داكن</button>
-                <button type="button" class="ef93-seg-btn" data-theme-mode="auto">تلقائي (النظام)</button>
-              </div>
-            </div>
-          </div>
+              <button type="button" class="ef93-btn is-primary" id="ef93BtnOpenArchiveSettings">الأرشيف</button>
+              <button type="button" class="ef93-btn" id="ef93BtnOpenBankSettings">بنك الأسئلة</button>
 
-          <div data-pool-card="library" data-pool-title="الأرشيف وبنك الأسئلة">
-            <div class="ef93-set-card">
-              <button type="button" class="ef93-btn is-primary" id="ef93BtnOpenArchiveSettings">أرشيف الامتحانات السابقة</button>
-              <button type="button" class="ef93-btn" id="ef93BtnOpenBankSettings">بنك الأسئلة الشخصي</button>
-            </div>
-          </div>
-
-          <div data-pool-card="backup" data-pool-title="النسخ الاحتياطي والذاكرة">
-            <div class="ef93-set-card">
-              <button type="button" class="ef93-btn is-primary" id="ef93BtnExportBackup">تصدير نسخة احتياطية شاملة</button>
+              <div class="ef97-set-divider">النسخ الاحتياطي</div>
+              <button type="button" class="ef93-btn is-primary" id="ef93BtnExportBackup">تصدير نسخة احتياطية</button>
               <button type="button" class="ef93-btn" id="ef93BtnImportBackup">استيراد نسخة احتياطية</button>
               <input type="file" id="ef93InpImportBackup" accept=".json" style="display:none;" />
-              <button type="button" class="ef93-btn is-danger" id="ef93BtnClearAllDrafts">مسح الذاكرة المؤقتة وتصفير المسودات</button>
+              <button type="button" class="ef93-btn is-danger" id="ef93BtnClearAllDrafts">مسح المسودات</button>
             </div>
           </div>
         </div>
-        <!-- === [MOD-9.4.4 END] === -->
+        <!-- === [MOD-9.7.2 END] === -->
       </div>
       <!-- === [MOD-7.4.1 END] === -->
     </div>
@@ -14837,11 +14809,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الأجوبة</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -14974,11 +14946,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -15475,11 +15447,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -15954,11 +15926,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -16406,11 +16378,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -16722,11 +16694,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -17025,11 +16997,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.6</span>
+                <span class="brand-sub">ExaForm &bull; v9.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
               </div>
             </div>
           </div>
@@ -40465,7 +40437,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v9.6',
+      appVersion: 'v9.7',
       fields: [
         {
           id: 'whatsapp',
@@ -41173,7 +41145,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.6' /* === [MOD-9.2.9 END] === */;
+  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.7' /* === [MOD-9.2.9 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -43946,7 +43918,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         const k = localStorage.key(i);
         if (k && k !== 'exaform_auth_session_v1') dump[k] = localStorage.getItem(k);
       }
-      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.6', exportedAt: new Date().toISOString(), data: dump }, null, 2);
+      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.7', exportedAt: new Date().toISOString(), data: dump }, null, 2);
       const fname = 'ExaForm_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -44579,7 +44551,40 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (chk) chk.checked = false;
     document.querySelectorAll('.ef93-paper-sig-wrap').forEach((n) => n.remove());
     sigPop.classList.remove('is-open');
-    syncCompactTileBadges();
+    /* === [MOD-9.7.1 START] Global Dynamic Modal Z-Index Stack Manager === */
+  let ef97TopModalZ = 9700;
+  function promoteModalToFront(el) {
+    if (!el || !el.style) return;
+    ef97TopModalZ += 10;
+    el.style.zIndex = String(ef97TopModalZ);
+  }
+  function isModalVisible(el) {
+    if (!el) return false;
+    if (el.classList.contains('is-open') || el.classList.contains('open') || el.classList.contains('active')) return true;
+    return false;
+  }
+  const ef97ModalSelector = '.ef93-modal-overlay, .modal-backdrop, .ef94-sig-pop, #ef-acct-modal, #efExitConfirmOverlay, #efDatePickerBackdrop';
+  const ef97Obs = new MutationObserver((muts) => {
+    muts.forEach((m) => {
+      if (m.type !== 'attributes' || !m.target || !m.target.matches) return;
+      const el = m.target;
+      if (!el.matches(ef97ModalSelector)) return;
+      const nowOpen = isModalVisible(el);
+      const wasOpen = el.getAttribute('data-ef97-open') === '1';
+      if (nowOpen && !wasOpen) {
+        el.setAttribute('data-ef97-open', '1');
+        promoteModalToFront(el);
+      } else if (!nowOpen && wasOpen) {
+        el.removeAttribute('data-ef97-open');
+      }
+    });
+  });
+  document.querySelectorAll(ef97ModalSelector).forEach((el) => {
+    ef97Obs.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+  });
+  /* === [MOD-9.7.1 END] === */
+
+  syncCompactTileBadges();
     toast('تم إخفاء التوقيع من الورقة');
   });
 
