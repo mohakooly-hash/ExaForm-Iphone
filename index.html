@@ -4265,6 +4265,10 @@ html[data-theme="dark"] .vmb-key.op {
 .tile-icon-circle.tone-lavender { color: var(--axis-bright); }
 .tile-icon-circle.tone-blue { color: #3b82f6; }
 .tile-icon-circle.tone-mint { color: #10b981; }
+/* === [MOD-9.9.4 START] Library Tile Violet Icon Color (Light & Dark) === */
+.tile-icon-circle.tone-violet { color: #7c3aed; }
+[data-theme="dark"] .tile-icon-circle.tone-violet { color: #a78bfa; }
+/* === [MOD-9.9.4 END] === */
 [data-theme="dark"] .tile-icon-circle.tone-lavender { color: #a78bfa; }
 [data-theme="dark"] .tile-icon-circle.tone-blue { color: #60a5fa; }
 [data-theme="dark"] .tile-icon-circle.tone-mint { color: #34d399; }
@@ -8236,6 +8240,187 @@ html[data-theme="dark"] #view-science .q-jump-pill[data-q-color="5"], html[data-
 /* === [MOD-5.8.1 END] === */
 /* === [MOD-5.7.1 END] === */
 
+/* === [MOD-10.0.1 START] Multi-Page A4 Separation & Turn-Over Support for Answers Sheet === */
+.ans-paper-sheet[data-exa-multipage="1"] {
+  position: relative !important;
+  overflow: visible !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.10) !important;
+}
+/* === [MOD-10.0.1 END] === */
+/* === [MOD-10.0.2 - MOD-10.0.5 START] Marks Audit Pill, Library Filters & Action Modals === */
+.ef10-marks-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.ef10-marks-pill:active { transform: scale(0.97); }
+.ef10-marks-pill.is-ok {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+.ef10-marks-pill.is-warn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+.ef10-marks-pill.is-neutral {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+html[data-theme="dark"] .ef10-marks-pill.is-ok {
+  background: rgba(22, 163, 74, 0.24);
+  color: #86efac;
+  border-color: rgba(134, 239, 172, 0.45);
+}
+html[data-theme="dark"] .ef10-marks-pill.is-warn {
+  background: rgba(220, 38, 38, 0.24);
+  color: #fca5a5;
+  border-color: rgba(252, 165, 165, 0.48);
+}
+html[data-theme="dark"] .ef10-marks-pill.is-neutral {
+  background: rgba(148, 163, 184, 0.18);
+  color: #e2e8f0;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.lib-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  backdrop-filter: blur(10px);
+}
+html[data-theme="dark"] .lib-filter-bar {
+  background: rgba(22, 27, 38, 0.84);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.lib-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.lib-stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+.lib-stage-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+.lib-stage-chip.is-active {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+html[data-theme="dark"] .lib-stage-chip {
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-theme="dark"] .lib-stage-chip.is-active {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
+.lib-subject-select {
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: inherit;
+  min-width: 135px;
+}
+html[data-theme="dark"] .lib-subject-select {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.lib-filter-count {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #475569;
+  margin-inline-start: auto;
+}
+html[data-theme="dark"] .lib-filter-count {
+  color: #cbd5e1;
+}
+.ef10-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.ef10-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(15, 23, 42, 0.14);
+  background: #f8fafc;
+  color: #0f172a;
+  cursor: pointer;
+  text-align: right;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.ef10-choice-btn:hover {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+.ef10-choice-btn strong { font-size: 14px; font-weight: 800; }
+.ef10-choice-btn span { font-size: 12px; color: #475569; }
+html[data-theme="dark"] .ef10-choice-btn {
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+html[data-theme="dark"] .ef10-choice-btn:hover {
+  border-color: #f87171;
+  background: rgba(220, 38, 38, 0.18);
+}
+html[data-theme="dark"] .ef10-choice-btn span { color: #cbd5e1; }
+.ef10-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+/* === [MOD-10.0.2 - MOD-10.0.5 END] === */
 /* === [MOD-9.2.1 START] Upgraded Multi-Page A4 Visual Sheet Separation & Centered Turn-Over Footer === */
 .exam-paper[data-exa-multipage="1"] {
   overflow: visible !important;
@@ -13836,6 +14021,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 }
 
 /* Official Iraqi A4 Answer Sheet — Exact Match to .exam-paper (210mm x 297mm, --paper-font-family, --paper-font-size 13px) */
+/* === [MOD-9.8.4 START] Remove Top Border/Line Above Answers Header & Match Exam Paper Sheet === */
 .ans-paper-sheet {
   position: absolute;
   top: 0;
@@ -13846,7 +14032,10 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   background: #ffffff;
   color: #000000;
   padding: 7mm 7mm 8mm;
-  box-shadow: 0 18px 46px -12px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 46px -12px rgba(15, 23, 42, 0.28);
+  border: none !important;
+  border-top: none !important;
+  outline: none !important;
   border-radius: 3px;
   display: flex;
   flex-direction: column;
@@ -13861,21 +14050,30 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   -webkit-text-size-adjust: 100% !important;
   text-size-adjust: 100% !important;
 }
+.ans-paper-sheet.is-ltr {
+  direction: ltr;
+  text-align: left;
+}
 .ans-paper-header {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: start;
   gap: 10px;
   padding: 0 2px 6px;
+  border: none;
+  border-top: none !important;
   border-bottom: 1.8px solid #000000;
+  outline: none !important;
+  box-shadow: none !important;
   font-weight: 700;
   font-size: 1em;
   line-height: 1.4;
   cursor: pointer;
   touch-action: manipulation;
-  border-radius: 3px;
+  border-radius: 0;
   transition: background 0.14s ease;
 }
+/* === [MOD-9.8.4 END] === */
 .ans-paper-header:hover { background: rgba(91, 50, 184, 0.05); }
 .ans-hdr-right {
   text-align: center;
@@ -14067,18 +14265,231 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   height: auto;
   display: block;
 }
+/* === [MOD-9.8.5 & MOD-9.8.8 START] Answers Footer Parity + Library View Styles === */
 .ans-paper-footer {
   margin-top: auto;
   padding-top: 14px;
   display: flex;
   justify-content: flex-end;
+  padding-left: 8px;
+}
+.ans-paper-sheet.is-ltr .ans-paper-footer {
+  justify-content: flex-end;
+  padding-left: 0;
+  padding-right: 8px;
 }
 .ans-sig-box {
   text-align: center;
   font-weight: 700;
-  font-size: 0.96em;
-  min-width: 140px;
+  font-size: 1em;
+  min-width: 155px;
+  line-height: 1.45;
+  cursor: pointer;
 }
+.ans-sig-box .paper-sign-space {
+  height: 22px;
+}
+.ans-mini-btn.is-sig-off {
+  background: rgba(220, 38, 38, 0.10);
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+.ans-mini-btn.is-sig-on {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+html[data-theme="dark"] .ans-mini-btn.is-sig-on {
+  color: #34d399;
+}
+#view-answers .brand-lockup { min-width: 0; }
+#view-answers .em-slide-viewport { min-width: 96px; }
+#view-answers .top-bar-actions { gap: 5px; flex-shrink: 0; }
+
+/* MOD-9.8.8: Library Hub View (#view-library) */
+#view-library {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: transparent !important;
+}
+#view-library.active { display: flex; }
+.lib-body {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px 86px;
+  max-width: 920px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.lib-two-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .lib-two-cards { grid-template-columns: 1fr; }
+}
+.lib-cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 18px;
+  border-radius: 22px;
+  background: var(--surface, rgba(255,255,255,0.92));
+  border: 1px solid var(--border-soft, rgba(15,23,42,0.10));
+  box-shadow: 0 12px 28px -12px rgba(15,23,42,0.14);
+  cursor: pointer;
+  text-align: center;
+  color: var(--text-primary, #0f172a);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  touch-action: manipulation;
+}
+.lib-cat-card:active { transform: scale(0.98); }
+.lib-cat-ico {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lib-cat-ico.is-q { background: rgba(59,130,246,0.12); color: #2563eb; }
+.lib-cat-ico.is-a { background: rgba(16,185,129,0.12); color: #059669; }
+.lib-cat-ico svg { width: 34px; height: 34px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lib-cat-title { font-size: 17px; font-weight: 800; }
+.lib-cat-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(91,50,184,0.10);
+  color: var(--axis-deep, #5b32b8);
+}
+html[data-theme="dark"] .lib-cat-count { background: rgba(167,139,250,0.18); color: #c4b5fd; }
+.lib-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.lib-items-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lib-item-card {
+  background: var(--surface, rgba(255,255,255,0.94));
+  border: 1px solid var(--border-soft, rgba(15,23,42,0.10));
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 14px -6px rgba(15,23,42,0.08);
+}
+.lib-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lib-item-title { font-size: 14px; font-weight: 800; color: var(--text-primary, #0f172a); }
+.lib-item-meta { font-size: 12px; font-weight: 600; color: var(--text-secondary, #64748b); }
+.lib-item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+/* === [MOD-9.8.5 & MOD-9.8.8 END] === */
+/* === [MOD-9.9.3 & MOD-9.9.6 & MOD-9.9.9 & MOD-9.9.11 START] Topbar Anti-Clip, Balanced Stage Hub, Quick Sig Toggle & Answers Marks === */
+.em-slide-viewport {
+  min-width: 112px !important;
+  max-width: 100%;
+  padding-inline: 2px !important;
+}
+#view-home .em-slide-viewport,
+#view-library .em-slide-viewport,
+#view-stage-hub .em-slide-viewport {
+  min-width: 138px !important;
+}
+#view-home .brand-name {
+  letter-spacing: 0.05em !important;
+}
+@media (max-width: 420px) {
+  #view-answers .em-slide-viewport {
+    min-width: 78px !important;
+  }
+  #view-answers .brand-name {
+    font-size: 13px !important;
+  }
+  #view-answers .brand-sub {
+    font-size: 9.5px !important;
+  }
+  #view-answers #ans-btn-print {
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+  }
+}
+
+/* MOD-9.9.6: Full-width balanced last odd card in Stage Hub & safe bottom scroll padding above toast/watermark */
+#view-stage-hub .home-view-body,
+#view-home .home-view-body {
+  padding-bottom: 112px !important;
+}
+#view-stage-hub #tile-open-answers {
+  grid-column: 1 / -1;
+}
+
+/* MOD-9.9.9: Quick Signature Toggle button in Question Studios preview-toolbar */
+.ef99-q-sig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  border: 1px solid var(--border-strong, rgba(15, 23, 42, 0.16));
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.ef99-q-sig-btn.is-sig-on {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+.ef99-q-sig-btn.is-sig-off {
+  background: rgba(220, 38, 38, 0.10);
+  color: #dc2626;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+html[data-theme="dark"] .ef99-q-sig-btn.is-sig-on { color: #34d399; }
+
+/* MOD-9.9.11: Optional per-question marks badge on Answers A4 sheet */
+.ans-q-head-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ans-q-marks-tag {
+  font-weight: 700;
+  font-size: 0.94em;
+  white-space: nowrap;
+  color: #000000;
+}
+/* === [MOD-9.9.3 & MOD-9.9.6 & MOD-9.9.9 & MOD-9.9.11 END] === */
 
 @media (max-width: 960px) {
   .ans-mobile-mode-bar { display: flex; }
@@ -14110,9 +14521,21 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
   body.print-target-answers .ef93-modal-overlay,
   body.print-target-answers .ef94-sig-pop,
   body.print-target-answers .ef-bg-dev-watermark,
-  body.print-target-answers .ef-global-version-wm {
+  body.print-target-answers .ef-global-version-wm,
+  body.print-target-answers .exa-page-gap-overlay,
+  body.print-target-answers .exa-page-num-tag,
+  body.print-target-answers .exa-turn-over-note {
     display: none !important;
   }
+  /* === [MOD-10.0.1 START] Clean Native Print Flow for Multi-Page Answers === */
+  body.print-target-answers #ans-exam-paper [data-exa-page-push="1"] {
+    margin-top: 0 !important;
+  }
+  body.print-target-answers #ans-exam-paper[data-exa-multipage="1"] {
+    min-height: 0 !important;
+    box-shadow: none !important;
+  }
+  /* === [MOD-10.0.1 END] === */
   body.print-target-answers,
   body.print-target-answers::before,
   body.print-target-answers::after,
@@ -14256,7 +14679,7 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.7)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v10.0)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -14295,11 +14718,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -14366,6 +14789,19 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
         </button>
         <!-- === [MOD-9.0.7 END] === -->
 
+        <!-- === [MOD-9.8.8 START] Home Screen Library Card (All Created Questions & Answers) === -->
+        <button type="button" class="app-tile" id="tile-open-library">
+          <div class="tile-icon-circle tone-violet">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 19a4 4 0 0 1 4-4h12l4 5h20a4 4 0 0 1 4 4v25a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V19z"/>
+              <path d="M20 31h24M20 38h18M20 45h12"/>
+            </svg>
+          </div>
+          <span class="tile-title">مكتبة الأسئلة والأجوبة</span>
+          <span class="tile-sub">جميع الأسئلة والأجوبة المنشأة</span>
+        </button>
+        <!-- === [MOD-9.8.8 END] === -->
+
         <button type="button" class="app-tile" id="tile-open-settings">
           <div class="tile-icon-circle tone-teal">
             <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -14413,11 +14849,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -14576,11 +15012,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -14794,6 +15230,90 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
     </div>
     </div>
   </section>
+  <!-- === [MOD-9.8.8 START] Dedicated Library View (Two Cards: Questions & Answers) === -->
+  <section id="view-library" class="app-view">
+    <div class="home-header-wrap">
+      <header class="top-brand-bar">
+        <div class="brand-lockup">
+          <button type="button" class="btn-float btn-sm" id="btn-back-from-library" title="العودة إلى الشاشة الرئيسية" style="padding:6px 11px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>رجوع</span>
+          </button>
+          <div class="em-brand-lockup" data-em-lockup="1">
+            <div class="em-logo-static"><svg viewBox="0 0 260 212" aria-hidden="true"><g fill="var(--em-deep)"><polygon points="48,18 85,18 102,48 48,48"/><polygon points="18,48 48,48 48,91 18,121"/><polygon points="18,121 48,121 48,164 18,164"/><polygon points="48,164 110,164 90,194 48,194"/><polygon points="147,18 205,18 205,48 164,48"/><polygon points="104,194 138,194 235,48 201,48"/></g><g fill="var(--em-bright)"><polygon points="18,48 48,18 48,48"/><polygon points="48,91 126,91 141,115 136,121 18,121"/><polygon points="18,164 48,164 48,194"/><polygon points="99,18 133,18 168,78 150,106"/><polygon points="194,126 234,194 200,194 176,154"/><polygon points="205,18 235,48 205,48"/></g></svg></div>
+            <div class="em-brand-divider"></div>
+            <div class="em-slide-viewport">
+              <div class="em-slide-panel em-panel-name is-active">
+                <span class="brand-name">المكتبة</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
+              </div>
+              <div class="em-slide-panel em-panel-clock" aria-hidden="true">
+                <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="top-bar-actions">
+          <button type="button" class="btn-float btn-icon" id="btn-theme-toggle-library" title="تبديل المظهر الفاتح والداكن">
+            <svg class="theme-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+            <svg class="theme-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <div class="lib-body">
+      <!-- Two main cards: Questions & Answers -->
+      <div id="lib-hub-cards" class="lib-two-cards">
+        <button type="button" class="lib-cat-card" id="lib-card-questions">
+          <div class="lib-cat-ico is-q">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+          </div>
+          <div class="lib-cat-title">الأسئلة</div>
+          <div class="lib-cat-count" id="lib-count-questions">0 ورقة</div>
+        </button>
+
+        <button type="button" class="lib-cat-card" id="lib-card-answers">
+          <div class="lib-cat-ico is-a">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="lib-cat-title">الأجوبة</div>
+          <div class="lib-cat-count" id="lib-count-answers">0 ورقة</div>
+        </button>
+      </div>
+
+      <!-- List sub-view -->
+      <div id="lib-list-pane" style="display:none;">
+        <!-- === [MOD-10.0.5 START] Library Search, Stage & Subject Filter Bar === -->
+        <div class="lib-list-head">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="ef93-btn" id="lib-btn-back-cats" style="min-height:34px;padding:4px 12px;font-size:12px;">رجوع</button>
+            <strong id="lib-list-title" style="font-size:15px;">الأسئلة</strong>
+          </div>
+          <input type="text" class="ef93-input" id="lib-search-input" placeholder="ابحث بالمادة أو العنوان أو الصف..." style="max-width:280px;min-height:34px;padding:6px 10px;" />
+        </div>
+        <div class="lib-filter-bar" id="lib-filter-bar">
+          <div class="lib-filter-row">
+            <div class="lib-stage-chips" id="lib-stage-filters" role="group" aria-label="تصفية حسب المرحلة">
+              <button type="button" class="lib-stage-chip is-active" data-lib-stage-filter="all">الكل</button>
+              <button type="button" class="lib-stage-chip" data-lib-stage-filter="primary">الابتدائية</button>
+              <button type="button" class="lib-stage-chip" data-lib-stage-filter="inter">المتوسطة</button>
+              <button type="button" class="lib-stage-chip" data-lib-stage-filter="prep">الإعدادية</button>
+            </div>
+            <select id="lib-subject-filter" class="lib-subject-select" aria-label="تصفية حسب المادة">
+              <option value="all">جميع المواد</option>
+            </select>
+            <span class="lib-filter-count" id="lib-filter-count"></span>
+          </div>
+        </div>
+        <!-- === [MOD-10.0.5 END] === -->
+        <div id="lib-items-host" class="lib-items-grid"></div>
+      </div>
+    </div>
+  </section>
+  <!-- === [MOD-9.8.8 END] === -->
+
   <!-- === [MOD-9.5.1 START] Official Iraqi A4 Answers Studio View (Split Editor + True Scaled A4 Preview) === -->
   <section id="view-answers" class="app-view">
     <div class="home-header-wrap">
@@ -14809,18 +15329,27 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الأجوبة</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
         </div>
         <div class="top-bar-actions">
           <button type="button" class="btn-float btn-sm" id="ans-btn-digits" title="تبديل نمط الأرقام">١٢٣</button>
-          <button type="button" class="btn-float btn-primary btn-sm" id="ans-btn-print">طباعة / PDF</button>
+          <!-- === [MOD-9.8.1 START] Match Questions Studio Print/Share Button === -->
+          <button type="button" class="btn-float btn-primary btn-sm" id="ans-btn-print" title="طباعة أو حفظ PDF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            <span>طباعة / مشاركة</span>
+          </button>
+          <!-- === [MOD-9.8.1 END] === -->
           <button type="button" class="btn-float btn-icon" id="btn-theme-toggle-answers" title="تبديل المظهر الفاتح والداكن">
             <svg class="theme-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
             <svg class="theme-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
@@ -14846,12 +15375,18 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
 
         <div class="ans-ed-scroll" id="ans-ed-scroll">
         <div class="ans-ed-panel active" id="ans-panel-questions">
+          <!-- === [MOD-9.8.7 START] Independent Answers Toolbar + Explicit Import & Save === -->
           <div class="ans-quick-strip">
             <button type="button" class="ef93-tool-chip is-accent" id="ans-btn-add-q">+ إضافة سؤال</button>
-            <button type="button" class="ef93-tool-chip" id="ans-btn-import-exam">جلب من الامتحان</button>
+            <button type="button" class="ef93-tool-chip" id="ans-btn-import-exam">استيراد أسئلة</button>
+            <button type="button" class="ef93-tool-chip" id="ans-btn-save-sheet">حفظ الورقة</button>
+            <!-- === [MOD-10.0.3 START] One-Click Clone as Second Attempt / Model B === -->
+            <button type="button" class="ef93-tool-chip" id="ans-btn-clone-variant">نسخ دور ثانٍ / B</button>
+            <!-- === [MOD-10.0.3 END] === -->
             <button type="button" class="ef93-tool-chip" id="ans-btn-prefix-mode">نمط: ج س١/</button>
-            <button type="button" class="ef93-tool-chip" id="ans-btn-reset">تصفير</button>
+            <button type="button" class="ef93-tool-chip" id="ans-btn-reset">ورقة جديدة</button>
           </div>
+          <!-- === [MOD-9.8.7 END] === -->
           <div id="ans-editor-q-list" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
 
@@ -14899,6 +15434,17 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
               </div>
             </div>
           </div>
+          <!-- === [MOD-9.8.6 START] Re-Show / Toggle Electronic Signature in Answers Settings === -->
+          <div class="ef93-item-card">
+            <div class="ef93-item-row">
+              <span class="ef93-label" style="margin:0;">التوقيع الإلكتروني في تذييل الأجوبة</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="ans-mini-btn" id="ans-btn-sig-toggle-ed">إظهار التوقيع</button>
+                <button type="button" class="ans-mini-btn" id="ans-btn-sig-edit-ed">رسم / تعديل</button>
+              </div>
+            </div>
+          </div>
+          <!-- === [MOD-9.8.6 END] === -->
         </div>
       </div>
       </aside>
@@ -14909,6 +15455,9 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
           <span class="ans-stage-hint">معاينة A4 مطابقة للطباعة — اضغط على الترويسة أو أي سؤال للتعديل الفوري</span>
           <div class="ans-preview-bar-group">
             <button type="button" class="ans-mini-btn" id="ans-btn-edit-hdr">تعديل الترويسة</button>
+            <!-- === [MOD-9.8.6 START] Direct Signature Toggle Button in Answers Preview Bar === -->
+            <button type="button" class="ans-mini-btn" id="ans-btn-toggle-sig">إظهار التوقيع</button>
+            <!-- === [MOD-9.8.6 END] === -->
             <button type="button" class="ans-mini-btn" id="ans-zoom-out">−</button>
             <button type="button" class="ans-mini-btn" id="ans-zoom-fit">ملاءمة A4</button>
             <button type="button" class="ans-mini-btn" id="ans-zoom-in">+</button>
@@ -14946,11 +15495,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -15447,11 +15996,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -15926,11 +16475,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -16378,11 +16927,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -16694,11 +17243,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -16997,11 +17546,11 @@ html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.0</span>
               </div>
             </div>
           </div>
@@ -19962,6 +20511,15 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     tempHost.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + pw + 'px;visibility:hidden;pointer-events:none;z-index:-1;';
     var measureClone = paperEl.cloneNode(true);
     measureClone.removeAttribute('id');
+    /* === [MOD-10.0.1 START] Strip preview-only pagination artifacts before PDF/PNG slicing === */
+    try {
+      measureClone.querySelectorAll('.exa-page-gap-overlay, .exa-page-num-tag, .exa-turn-over-note').forEach(function (n) { n.remove(); });
+      measureClone.querySelectorAll('[data-exa-page-push="1"]').forEach(function (n) {
+        n.style.marginTop = n.dataset.exaOrigMt || '';
+      });
+      measureClone.removeAttribute('data-exa-multipage');
+    } catch (_) {}
+    /* === [MOD-10.0.1 END] === */
     measureClone.style.width = pw + 'px';
     measureClone.style.minHeight = ph + 'px';
     measureClone.style.height = 'auto';
@@ -20064,6 +20622,19 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
           if (slices.length > 1) {
             var scale = W / pw;
+            /* === [MOD-10.0.1 START] Render Turn-Over Phrase on Non-Final Exported A4 Pages === */
+            var turnDefsExp = {};
+            try { turnDefsExp = JSON.parse(localStorage.getItem('exaform_v93_defaults_v1') || '{}') || {}; } catch (_) {}
+            if (pIdx < slices.length - 1 && turnDefsExp.turnEnabled !== false) {
+              var turnTxt = (dir === 'ltr') ? (turnDefsExp.turnTextEn || 'Turn over') : (turnDefsExp.turnTextAr || 'اقلب الورقة');
+              var tSz = Math.round((turnDefsExp.turnSize || 12) * scale);
+              ctx.fillStyle = '#111827';
+              ctx.font = '800 ' + tSz + 'px Arial, Cairo, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              ctx.fillText(turnTxt, W / 2, H - Math.round(25 * scale));
+            }
+            /* === [MOD-10.0.1 END] === */
             ctx.fillStyle = '#444444';
             ctx.font = '700 ' + Math.round(11 * scale) + 'px Arial, Cairo, sans-serif';
             ctx.textAlign = 'center';
@@ -20147,6 +20718,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       if (pSt.round) parts.push(pSt.round);
       if (pSt.gradeClass) parts.push('الصف_' + String(pSt.gradeClass).replace(/^الصف\s+/u, ''));
     /* === [MOD-4.7.1 END] === */
+    /* === [MOD-9.8.1 START] Answers Studio Smart Filename === */
+    } else if (mdl === 'answers' && typeof window.exaGetAnswersState === 'function') {
+      var aSt = window.exaGetAnswersState() || {};
+      var aSub = String(aSt.subject || '').replace(/^المادة\s*\/\s*/u, '').trim();
+      var aTitle = String(aSt.title || 'أجوبة').trim();
+      var aGrade = String(aSt.grade || '').replace(/^الصف\s*\/\s*/u, '').trim();
+      if (aTitle) parts.push(aTitle);
+      if (aSub) parts.push(aSub);
+      if (aGrade) parts.push('الصف_' + aGrade);
+    /* === [MOD-9.8.1 END] === */
     } else {
       parts.push(state.subject || 'أسئلة');
       parts.push(normalizeExamTypeForFilename(state.examTitle));
@@ -20295,11 +20876,19 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
   /* === [MOD-8.8.1 END] === */
 
+  /* === [MOD-9.8.1 & MOD-9.9.8 START] Unified Print & Share Modal + Auto-Save Exam to Library === */
   function openShareModal() {
     var fnEl = document.getElementById('share-auto-filename-val');
     if (fnEl) fnEl.textContent = buildSmartExamFilename('pdf');
+    var akRow = document.getElementById('ef93BtnShareAnswerKey');
+    if (akRow) akRow.style.display = (currentActiveModelForExport === 'answers') ? 'none' : '';
+    if (currentActiveModelForExport && currentActiveModelForExport !== 'answers' && typeof window.exaAutoSaveExamToLibrary === 'function') {
+      try { window.exaAutoSaveExamToLibrary(currentActiveModelForExport); } catch (_) {}
+    }
     document.getElementById('share-modal-backdrop').classList.add('open');
   }
+  window.exaOpenShareModal = openShareModal;
+  /* === [MOD-9.8.1 & MOD-9.9.8 END] === */
   /* === [MOD-2.3.2 END] === */
 
   function closeShareModal() {
@@ -20432,14 +21021,51 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           requestAnimationFrame(physStudio.fitPaperToViewport);
           setTimeout(physStudio.fitPaperToViewport, 80);
         }
+      /* === [MOD-9.8.1 START] Register Answers View as Active Export Model === */
+      } else if (viewId === 'view-answers') {
+        activeModel = 'answers';
+        currentActiveModelForExport = 'answers';
+        document.body.classList.add('print-target-answers');
+      } else {
+        document.body.classList.remove('print-target-answers');
       }
+      /* === [MOD-9.8.1 END] === */
     }
     exaSwitchView = switchAppView;
+    /* === [MOD-9.8.1 & MOD-9.8.2 START] Export Model Setter & Live Studio State Reader === */
+    /* === [MOD-10.0.4 START] Sync print-target-* Classes for Direct Library Print === */
+    window.exaSetExportModel = function (mdl) {
+      activeModel = mdl || 'basic';
+      currentActiveModelForExport = activeModel;
+      ['print-target-math', 'print-target-english', 'print-target-science', 'print-target-chemistry', 'print-target-physics', 'print-target-answers'].forEach(function (cls) {
+        document.body.classList.remove(cls);
+      });
+      if (activeModel !== 'basic') {
+        document.body.classList.add('print-target-' + activeModel);
+      }
+    };
+    /* === [MOD-10.0.4 END] === */
+    /* === [MOD-9.9.2 START] Reliable Live State Reader Across All 6 Studios (Including Chemistry & Physics) === */
+    window.exaGetLiveStudioState = function (studioKey) {
+      try {
+        var raw = null;
+        if (studioKey === 'basic' && typeof state !== 'undefined' && state) raw = state;
+        else if (studioKey === 'math' && typeof mathState !== 'undefined' && mathState) raw = mathState;
+        else if (studioKey === 'english' && typeof engState !== 'undefined' && engState) raw = engState;
+        else if (studioKey === 'science' && typeof sciState !== 'undefined' && sciState) raw = sciState;
+        else if (studioKey === 'chemistry' && window.chemStudio && typeof window.chemStudio.getState === 'function') raw = window.chemStudio.getState();
+        else if (studioKey === 'physics' && window.physStudio && typeof window.physStudio.getState === 'function') raw = window.physStudio.getState();
+        if (raw) return JSON.parse(JSON.stringify(raw));
+      } catch (e) {}
+      return null;
+    };
+    /* === [MOD-9.9.2 END] === */
+    /* === [MOD-9.8.1 & MOD-9.8.2 END] === */
     /* === [MOD-7.1.3 START] Expose Navigation & Theme Helpers Globally === */
     window.exaSwitchView = switchAppView;
     window.exaToggleTheme = toggleTheme;
     /* === [MOD-7.1.3 END] === */
-    /* === [MOD-7.1.3 START] Stage-Isolated Studio Navigation & Back Routing === */
+    /* === [MOD-7.1.3 & MOD-9.9.5 START] Stage-Isolated Studio Navigation & Library Smart Back Routing === */
     [
       ['btn-back-from-basic', 'view-stage-hub'],
       ['btn-back-from-math', 'view-stage-hub'],
@@ -20451,9 +21077,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       ['btn-back-from-settings', 'view-home']
     ].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
-      if (el) el.addEventListener('click', function () { switchAppView(pair[1]); });
+      if (el) el.addEventListener('click', function () {
+        if (pair[1] === 'view-stage-hub' && window.EXA_RETURN_VIEW === 'view-library') {
+          window.EXA_RETURN_VIEW = null;
+          if (typeof window.exaRefreshLibrary === 'function') window.exaRefreshLibrary();
+          switchAppView('view-library');
+          return;
+        }
+        switchAppView(pair[1]);
+      });
     });
-    /* === [MOD-7.1.3 END] === */
+    /* === [MOD-7.1.3 & MOD-9.9.5 END] === */
     
     document.getElementById('btn-theme-toggle-math').addEventListener('click', toggleTheme);
     /* === [MOD-1.4.4 END] === */
@@ -20487,6 +21121,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         chemStudio.renderDomToCanvases(function (canvases) { cb(canvasesToA4PdfBlob(canvases), buildSmartExamFilename('pdf', 'chemistry')); });
       } else if (activeModel === 'physics' && typeof physStudio !== 'undefined') {
         physStudio.renderDomToCanvases(function (canvases) { cb(canvasesToA4PdfBlob(canvases), buildSmartExamFilename('pdf', 'physics')); });
+      /* === [MOD-9.8.1 START] Render Answers Paper to A4 PDF === */
+      } else if (activeModel === 'answers') {
+        renderAnswersDomToCanvases(function (canvases) { cb(canvasesToA4PdfBlob(canvases), buildSmartExamFilename('pdf', 'answers')); });
+      /* === [MOD-9.8.1 END] === */
       } else {
         var canvases = renderPaperToCanvases();
         cb(canvasesToA4PdfBlob(canvases), buildSmartExamFilename('pdf', 'basic'));
@@ -20538,6 +21176,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           chemStudio.renderDomToCanvases(function (canvases) { exportStitchedPng(canvases, 'chemistry'); });
         } else if (activeModel === 'physics' && typeof physStudio !== 'undefined') {
           physStudio.renderDomToCanvases(function (canvases) { exportStitchedPng(canvases, 'physics'); });
+        /* === [MOD-9.8.1 START] Render Answers Paper to PNG === */
+        } else if (activeModel === 'answers') {
+          renderAnswersDomToCanvases(function (canvases) { exportStitchedPng(canvases, 'answers'); });
+        /* === [MOD-9.8.1 END] === */
         } else {
           exportStitchedPng(renderPaperToCanvases(), 'basic');
         }
@@ -20545,10 +21187,34 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
     /* === [MOD-2.3.2 & MOD-2.9.4 END] === */
 
+    /* === [MOD-9.8.1 START] Direct Print for Both Questions & Answers === */
+    function renderAnswersDomToCanvases(callback) {
+      var paperEl = document.getElementById('ans-exam-paper');
+      var aSt = (typeof window.exaGetAnswersState === 'function') ? (window.exaGetAnswersState() || {}) : {};
+      var fontVal = getComputedStyle(document.documentElement).getPropertyValue('--paper-font-family').trim() || "'Arial', 'Simplified Arabic', 'Tahoma', 'Traditional Arabic', sans-serif";
+      var sizeVal = (aSt.fontSize || 13) + 'px';
+      var isLtr = !!aSt.isEn;
+      renderDomPaperToCanvases(paperEl, {
+        dir: isLtr ? 'ltr' : 'rtl',
+        /* === [MOD-10.0.1 START] Clean Question/Footer Break Points for Multi-Page Answers PDF === */
+        breakSelector: '.ans-q-row, .ans-footer',
+        /* === [MOD-10.0.1 END] === */
+        inlineVars: '--paper-font-family:' + fontVal + ';--paper-font-size:' + sizeVal + ';--ans-font-size:' + sizeVal + ';',
+        extraStyle: '.ans-paper-sheet{position:static!important;width:794px!important;min-height:0!important;margin:0!important;box-shadow:none!important;border:none!important;border-top:none!important;border-radius:0!important;transform:none!important;} .ans-paper-header{border-top:none!important;}',
+        breakSelector: '.ans-q-row, .ans-paper-footer',
+        pageNumFormatter: function (p, total) { return isLtr ? ('Page ' + p + ' of ' + total) : ('صفحة ' + p + ' من ' + total); },
+        errorMsg: 'استخدم خيار الطباعة المباشرة لحفظ ملف PDF بأعلى وضوح'
+      }, callback);
+    }
     document.getElementById('btn-action-browser-print').addEventListener('click', function () {
       closeShareModal();
+      if (activeModel === 'answers') {
+        document.body.classList.remove('print-target-math', 'print-target-english', 'print-target-science', 'print-target-chemistry', 'print-target-physics');
+        document.body.classList.add('print-target-answers');
+      }
       setTimeout(function () { window.print(); }, 180);
     });
+    /* === [MOD-9.8.1 END] === */
     /* === [MOD-1.3.2 END] === */
 
     /* Mobile Editor / Preview Switch */
@@ -40067,14 +40733,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   const PAGE_TOP_SAFE_PX = 38;  // Top breathing margin inside Page 2, 3, ...
   const PAGE_BOT_SAFE_PX = 34;  /* === [MOD-9.2.1] Extra bottom room for centered turn-over footer === */
 
+  /* === [MOD-10.0.1 START] Include Answers Paper in Multi-Page Engine === */
   const PAPER_IDS = [
     'exam-paper',
     'math-exam-paper',
     'eng-exam-paper',
     'sci-exam-paper',
     'chem-exam-paper',
-    'phys-exam-paper'
+    'phys-exam-paper',
+    'ans-exam-paper'
   ];
+  /* === [MOD-10.0.1 END] === */
 
   const TO_AR_DIGITS = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
 
@@ -40094,11 +40763,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return s > 0.05 ? s : 1;
   }
 
+  /* === [MOD-10.0.1 START] Support Answers Preview Bar === */
   function getPreviewBar(paper) {
+    if (paper.id === 'ans-exam-paper') {
+      return document.querySelector('#view-answers .ans-preview-bar-group');
+    }
     const panel = paper.closest('.preview-panel, .panel-preview, section');
     if (!panel) return null;
     return panel.querySelector('.zoom-controls')?.parentElement || panel.querySelector('.preview-toolbar, .panel-header');
   }
+  /* === [MOD-10.0.1 END] === */
 
   function ensureCountPill(paper, pageCount, firstGapY) {
     const bar = getPreviewBar(paper);
@@ -40117,7 +40791,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       }
       pill.addEventListener('click', () => {
         const st = stateMap.get(paper);
-        const vp = paper.closest('.preview-viewport');
+        const vp = paper.closest('.preview-viewport, .ans-preview-viewport');
         if (!vp || !st || st.pages <= 1) return;
         const scale = getScaleFactor(paper);
         const nextIdx = ((st.lastJump || 0) % st.pages) + 1;
@@ -40152,9 +40826,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     paper.removeAttribute('data-exa-multipage');
   }
 
+  /* === [MOD-10.0.1 START] Support Answers Question & Footer Blocks === */
   function getFlowBlocks(paper) {
-    const qWrap = paper.querySelector('.paper-questions');
     const blocks = [];
+    if (paper.id === 'ans-exam-paper') {
+      paper.querySelectorAll('.ans-questions-list > .ans-q-row, :scope > .ans-q-row').forEach((el) => blocks.push(el));
+      const aFooter = paper.querySelector('.ans-footer');
+      if (aFooter) blocks.push(aFooter);
+      return blocks;
+    }
+    const qWrap = paper.querySelector('.paper-questions');
     if (qWrap) {
       qWrap.querySelectorAll(':scope > .paper-q-block').forEach((el) => blocks.push(el));
       const footer = paper.querySelector(':scope > .paper-footer');
@@ -40164,6 +40845,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     }
     return blocks;
   }
+  /* === [MOD-10.0.1 END] === */
 
   function paginatePaper(paper) {
     if (!paper || isUpdating.has(paper)) return;
@@ -40259,14 +40941,20 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         const gap = document.createElement('div');
         gap.className = 'exa-page-gap-overlay';
         gap.style.top = gapTop + 'px';
-        /* === [MOD-9.2.1 START] Centered "اقلب الورقة" / "Turn over" on non-final pages === */
+        /* === [MOD-9.2.1 & MOD-10.0.1 START] Centered "اقلب الورقة" / "Turn over" on non-final pages (incl. Answers) === */
         const turnNote = document.createElement('div');
-        const isEnglishPaper = paper.id === 'eng-exam-paper';
+        const isEnglishPaper = paper.id === 'eng-exam-paper' || (paper.id === 'ans-exam-paper' && paper.classList.contains('is-ltr'));
+        let turnDefs = {};
+        try { turnDefs = JSON.parse(localStorage.getItem('exaform_v93_defaults_v1') || '{}') || {}; } catch (_) {}
+        const turnEnabled = turnDefs.turnEnabled !== false;
         turnNote.className = 'exa-turn-over-note' + (isEnglishPaper ? ' is-en' : '');
         turnNote.dir = isEnglishPaper ? 'ltr' : 'rtl';
         turnNote.style.top = Math.max(0, gapTop - 26) + 'px';
-        turnNote.textContent = isEnglishPaper ? 'Turn over' : 'اقلب الورقة';
+        turnNote.style.fontSize = (turnDefs.turnSize || 12) + 'px';
+        if (!turnEnabled) turnNote.style.display = 'none';
+        turnNote.textContent = isEnglishPaper ? (turnDefs.turnTextEn || 'Turn over') : (turnDefs.turnTextAr || 'اقلب الورقة');
         paper.appendChild(turnNote);
+        /* === [MOD-10.0.1 END] === */
 
         gap.innerHTML =
           `<span class="exa-page-gap-pill">نهاية الصفحة ${TO_AR_DIGITS(p)} &larr; بداية الصفحة ${TO_AR_DIGITS(p + 1)} من ${TO_AR_DIGITS(totalPages)}</span>`;
@@ -40287,6 +40975,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         obs.observe(paper, { childList: true, subtree: true, characterData: true });
       }
       isUpdating.delete(paper);
+      /* === [MOD-10.0.1 START] Rescale Answers wrapper after multi-page height update === */
+      if (paper.id === 'ans-exam-paper' && typeof window.exaFitAnswersPaperScale === 'function') {
+        try { window.exaFitAnswersPaperScale(); } catch (_) {}
+      }
+      /* === [MOD-10.0.1 END] === */
     }
   }
 
@@ -40437,7 +41130,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v9.7',
+      appVersion: 'v10.0',
       fields: [
         {
           id: 'whatsapp',
@@ -41145,7 +41838,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.7' /* === [MOD-9.2.9 END] === */;
+  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.9' /* === [MOD-9.2.9 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -43918,7 +44611,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         const k = localStorage.key(i);
         if (k && k !== 'exaform_auth_session_v1') dump[k] = localStorage.getItem(k);
       }
-      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.7', exportedAt: new Date().toISOString(), data: dump }, null, 2);
+      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.9', exportedAt: new Date().toISOString(), data: dump }, null, 2);
       const fname = 'ExaForm_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -44427,6 +45120,12 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         <button type="button" class="ef93-seg-btn is-active" data-qmode="direct">إجابة مباشرة</button>
         <button type="button" class="ef93-seg-btn" data-qmode="branches">أفرع (أ / ب / ج)</button>
       </div>
+      <!-- === [MOD-9.9.11 START] Optional Per-Question Marks Input === -->
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label class="ef93-label" for="ansQMarksInput" style="margin:0;white-space:nowrap;">درجة السؤال (اختياري):</label>
+        <input type="text" class="ef93-input" id="ansQMarksInput" placeholder="مثلاً: 20 درجة (اتركه فارغاً للإخفاء)" style="min-height:34px;padding:5px 10px;" />
+      </div>
+      <!-- === [MOD-9.9.11 END] === -->
       <div class="ef93-seg is-3" id="ansQLayoutSeg">
         <button type="button" class="ef93-seg-btn is-active" data-qlayout="vertical">عمودي</button>
         <button type="button" class="ef93-seg-btn" data-qlayout="horizontal">أفقي</button>
@@ -44494,6 +45193,88 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 </div>
 <!-- === [MOD-9.5.2 END] === -->
 
+<!-- === [MOD-10.0.2 - MOD-10.0.4 START] v10.0 Modals (Clone Variant, Confirm Delete, Target Marks) === -->
+<div class="ef93-modal-overlay" id="ef10AnsCloneModal" role="dialog" aria-modal="true" aria-labelledby="ef10CloneTitle">
+  <div class="ef93-modal-box" style="max-width:420px;">
+    <div class="ef93-modal-head">
+      <h3 id="ef10CloneTitle">استنساخ ورقة الأجوبة</h3>
+      <button type="button" class="ef93-modal-close" id="ef10CloneClose" aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <p style="margin:0 0 8px;font-size:13px;color:var(--text-secondary);">اختر نوع النسخة الجديدة — ستُحفظ كورقة مستقلة مع بقاء الورقة الأصلية كما هي:</p>
+      <div class="ef10-choice-grid">
+        <button type="button" class="ef10-choice-btn" id="ef10CloneSecondBtn">
+          <strong>نسخة الدور الثاني</strong>
+          <span>تحديث الترويسة تلقائياً إلى الدور الثاني مع حفظ جميع الأسئلة والتنسيق</span>
+        </button>
+        <button type="button" class="ef10-choice-btn" id="ef10CloneModelBBtn">
+          <strong>نموذج بديل (نموذج B)</strong>
+          <span>إضافة وسم نموذج B للعنوان مع حفظ نسخة مستقلة جاهزة للتعديل</span>
+        </button>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" class="ef93-btn" id="ef10CloneCancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ef93-modal-overlay" id="ef10ConfirmModal" role="dialog" aria-modal="true" aria-labelledby="ef10ConfirmTitle">
+  <div class="ef93-modal-box" style="max-width:390px;">
+    <div class="ef93-modal-head">
+      <h3 id="ef10ConfirmTitle">تأكيد الحذف</h3>
+      <button type="button" class="ef93-modal-close" id="ef10ConfirmClose" aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <p id="ef10ConfirmMsg" style="margin:0 0 14px;font-size:13.5px;line-height:1.6;">هل أنت متأكد من حذف هذه الورقة؟</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="ef93-btn" id="ef10ConfirmCancel">إلغاء</button>
+        <button type="button" class="ef93-btn is-danger" id="ef10ConfirmOk">نعم، حذف</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ef93-modal-overlay" id="ef10TargetMarksModal" role="dialog" aria-modal="true" aria-labelledby="ef10TargetMarksTitle">
+  <div class="ef93-modal-box" style="max-width:390px;">
+    <div class="ef93-modal-head">
+      <h3 id="ef10TargetMarksTitle">الدرجة الكلية المعتمدة للتدقيق</h3>
+      <button type="button" class="ef93-modal-close" id="ef10TargetMarksClose" aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <label class="ef93-label" for="ef10TargetMarksInput">حدد الدرجة الكلية للامتحان (لمقارنة مجموع درجات الأسئلة بها):</label>
+      <input type="number" class="ef93-input" id="ef10TargetMarksInput" min="1" max="1000" step="1" value="100" />
+      <div class="ef10-preset-row">
+        <button type="button" class="ef93-tool-chip" data-ef10-target="100">100</button>
+        <button type="button" class="ef93-tool-chip" data-ef10-target="50">50</button>
+        <button type="button" class="ef93-tool-chip" data-ef10-target="40">40</button>
+        <button type="button" class="ef93-tool-chip" data-ef10-target="20">20</button>
+        <button type="button" class="ef93-tool-chip" data-ef10-target="15">15</button>
+        <button type="button" class="ef93-tool-chip" data-ef10-target="10">10</button>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" class="ef93-btn" id="ef10TargetMarksCancel">إلغاء</button>
+        <button type="button" class="ef93-btn is-primary" id="ef10TargetMarksSave">حفظ الدرجة الكلية</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- === [MOD-10.0.2 - MOD-10.0.4 END] === -->
+<!-- === [MOD-9.8.7 START] Independent Answers Import Questions Modal === -->
+<div class="ef93-modal-overlay" id="ef98AnsImportModal" role="dialog" aria-modal="true" aria-label="استيراد أسئلة للإجابة عنها">
+  <div class="ef93-modal-box">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">استيراد أسئلة للإجابة عنها</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef98AnsImportModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body" id="ef98AnsImportBody" style="display:flex;flex-direction:column;gap:10px;"></div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef98AnsImportModal">إغلاق</button>
+    </div>
+  </div>
+</div>
+<!-- === [MOD-9.8.7 END] === -->
+
 <script>
 /* === [MOD-9.4.1 - MOD-9.4.4 START] Signature Click-Resize, Compact Settings Tiles & Interactive Answers Studio === */
 (function () {
@@ -44543,15 +45324,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     sigPop.classList.remove('is-open');
     document.getElementById('ef93BtnOpenSigFromSettings')?.click();
   });
-  document.getElementById('ef94SigPopHide')?.addEventListener('click', () => {
-    const s = readJson(DEFS_KEY, {});
-    s.sigEnabled = false;
-    writeJson(DEFS_KEY, s);
-    const chk = document.getElementById('ef93SigEnabled');
-    if (chk) chk.checked = false;
-    document.querySelectorAll('.ef93-paper-sig-wrap').forEach((n) => n.remove());
-    sigPop.classList.remove('is-open');
-    /* === [MOD-9.7.1 START] Global Dynamic Modal Z-Index Stack Manager === */
+  /* === [MOD-9.7.1 START] Global Dynamic Modal Z-Index Stack Manager (Top-Level Active) === */
   let ef97TopModalZ = 9700;
   function promoteModalToFront(el) {
     if (!el || !el.style) return;
@@ -44560,8 +45333,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
   function isModalVisible(el) {
     if (!el) return false;
-    if (el.classList.contains('is-open') || el.classList.contains('open') || el.classList.contains('active')) return true;
-    return false;
+    return el.classList.contains('is-open') || el.classList.contains('open') || el.classList.contains('active');
   }
   const ef97ModalSelector = '.ef93-modal-overlay, .modal-backdrop, .ef94-sig-pop, #ef-acct-modal, #efExitConfirmOverlay, #efDatePickerBackdrop';
   const ef97Obs = new MutationObserver((muts) => {
@@ -44584,9 +45356,22 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   });
   /* === [MOD-9.7.1 END] === */
 
-  syncCompactTileBadges();
-    toast('تم إخفاء التوقيع من الورقة');
+  /* === [MOD-9.8.6 START] Hide Signature + Sync Re-Show Controls === */
+  document.getElementById('ef94SigPopHide')?.addEventListener('click', () => {
+    const s = readJson(DEFS_KEY, {});
+    s.sigEnabled = false;
+    writeJson(DEFS_KEY, s);
+    const chk = document.getElementById('ef93SigEnabled');
+    if (chk) chk.checked = false;
+    document.querySelectorAll('.ef93-paper-sig-wrap').forEach((n) => n.remove());
+    sigPop.classList.remove('is-open');
+    syncCompactTileBadges();
+    if (typeof syncAnsSigButtons === 'function') syncAnsSigButtons();
+    if (typeof syncAllStudioSigButtons === 'function') syncAllStudioSigButtons();
+    if (typeof renderAnswersPaper === 'function') renderAnswersPaper();
+    toast('تم إخفاء التوقيع — يمكنك إعادة إظهاره من زر إظهار التوقيع');
   });
+  /* === [MOD-9.8.6 END] === */
 
   /* ------------------------------------------------------------------
    * 2. MOD-9.4.4: Compact Settings Small Cards Grid Controller
@@ -44625,12 +45410,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (pSub) pSub.textContent = s.school || 'البيانات الافتراضية';
     const fSub = document.getElementById('ef94TileSubFont');
     if (fSub) fSub.textContent = (s.fontSize || 13) + ' pt • ' + (s.digits === 'arabic' ? '123' : '١٢٣');
-    const sgSub = document.getElementById('ef94TileSubSig');
-    if (sgSub) sgSub.textContent = (s.sigEnabled && s.sigData) ? 'مفعّل' : 'غير مفعّل';
-    const tSub = document.getElementById('ef94TileSubTurn');
-    if (tSub) tSub.textContent = s.turnEnabled === false ? 'مخفية' : (s.turnTextAr || 'اقلب الورقة');
-    const thSub = document.getElementById('ef94TileSubTheme');
-    if (thSub) thSub.textContent = s.themeMode === 'dark' ? 'داكن' : (s.themeMode === 'auto' ? 'تلقائي' : 'فاتح');
+    /* === [MOD-9.9.7 START] Removed obsolete pre-v9.7 tile badge references === */
+    /* === [MOD-9.9.7 END] === */
   }
 
   document.getElementById('ef94SettingsTilesGrid')?.addEventListener('click', (e) => {
@@ -44641,53 +45422,163 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   setModal?.addEventListener('click', (e) => { if (e.target === setModal) closeSettingsSheet(); });
   document.getElementById('tile-open-settings')?.addEventListener('click', () => setTimeout(syncCompactTileBadges, 100));
 
-  /* === [MOD-9.5.1 - MOD-9.5.3 START] Official Iraqi A4 Answers Studio Engine === */
+  /* === [MOD-9.5.1 - MOD-9.5.3 & MOD-9.8.1 - MOD-9.8.8 START] Official Iraqi A4 Answers Studio + Exact Question Mirroring + Library Hub === */
+  const ANS_ARCHIVE_KEY = 'exaform_v98_answers_archive_v1';
+  const EXAM_ARCHIVE_KEY = 'exaform_v93_archive_v1';
   let ansZoomMult = 1;
   let lastFocusedAnsTextarea = null;
 
-  function ansStageKey() { return ANS_KEY_BASE + '__' + (window.EXA_ACTIVE_STAGE || 'primary'); }
-  function defaultAnswersState() {
+  function ansStageKey(stageOverride) {
+    return ANS_KEY_BASE + '__' + (stageOverride || window.EXA_ACTIVE_STAGE || 'primary');
+  }
+  function defaultAnswersState(stageOverride) {
     const s = readJson(DEFS_KEY, {});
-    const st = window.EXA_ACTIVE_STAGE || 'primary';
-    const gradeDef = st === 'primary' ? 'الصف / السادس' : (st === 'intermediate' ? 'الصف / الثالث المتوسط' : 'الصف / السادس الإعدادي');
+    const st = stageOverride || window.EXA_ACTIVE_STAGE || 'primary';
+    const isPrim = st === 'primary';
+    const gradeDef = isPrim ? 'الصف / السادس' : (st === 'inter' ? 'الصف / الثالث المتوسط' : 'الصف / السادس الإعدادي');
+    const roleDef = s.role || (isPrim ? 'معلم المادة' : 'مدرس المادة');
     return {
+      id: '',
+      sourceType: 'standalone',
+      sourceStudio: '',
+      stage: st,
+      isEn: false,
       admin: s.admin || 'إدارة',
       school: s.school || 'مدرسة ...',
       title: 'أجوبة امتحانات نصف السنة',
       yearRound: 'للعام الدراسي ٢٠٢٥ - ٢٠٢٦ / الدور الأول',
       grade: gradeDef,
       subject: 'المادة / العلوم',
-      role: s.role || 'معلم المادة',
+      role: roleDef,
       teacher: s.teacher || '',
       prefixMode: 'gs',
       useArabicDigits: s.digits !== 'arabic',
-      fontSize: 13,
+      fontSize: s.fontSize || 13,
       questions: [
         { mode: 'direct', layout: 'vertical', text: '١- اكتب الإجابة النموذجية للسؤال الأول هنا...', branches: [], img: '', imgPos: 'left', imgWidth: 38 },
         { mode: 'direct', layout: 'horizontal', text: '١- ....\n٢- ....\n٣- ....', branches: [], img: '', imgPos: 'left', imgWidth: 38 },
-        { mode: 'branches', layout: 'vertical', text: '', branches: [{ label: 'أ', text: '١- ....\n٢- ....', layout: 'horizontal' }, { label: 'ب', text: 'إجابة الفرع ب...', layout: 'vertical' }], img: '', imgPos: 'left', imgWidth: 38 },
-        { mode: 'direct', layout: 'inline', text: '١- (....)\n٢- (....)\n٣- (....)', branches: [], img: '', imgPos: 'left', imgWidth: 38 },
-        { mode: 'direct', layout: 'vertical', text: 'إجابة السؤال الخامس...', branches: [], img: '', imgPos: 'left', imgWidth: 38 }
+        { mode: 'branches', layout: 'vertical', text: '', branches: [{ label: 'أ', text: '١- ....\n٢- ....', layout: 'horizontal' }, { label: 'ب', text: 'إجابة الفرع ب...', layout: 'vertical' }], img: '', imgPos: 'left', imgWidth: 38 }
       ]
     };
   }
-  function loadAnsState() {
-    const merged = Object.assign(defaultAnswersState(), readJson(ansStageKey(), {}) || {});
+  function loadAnsState(stageOverride) {
+    const merged = Object.assign(defaultAnswersState(stageOverride), readJson(ansStageKey(stageOverride), {}) || {});
     if (!merged.fontSize || isNaN(merged.fontSize)) merged.fontSize = 13;
     return merged;
   }
-  function saveAnsState(st) { writeJson(ansStageKey(), st); }
+  function saveAnsState(st, stageOverride) {
+    writeJson(ansStageKey(stageOverride || st.stage), st);
+  }
+  window.exaGetAnswersState = () => loadAnsState();
+
+  /* === [MOD-9.8.6 START] Sync Signature Toggle Buttons in Answers Preview & Editor === */
+  function syncAnsSigButtons() {
+    const s = readJson(DEFS_KEY, {});
+    const hasSig = !!s.sigData;
+    const isOn = !!(s.sigEnabled && s.sigData);
+    [document.getElementById('ans-btn-toggle-sig'), document.getElementById('ans-btn-sig-toggle-ed')].forEach((btn) => {
+      if (!btn) return;
+      btn.classList.remove('is-sig-on', 'is-sig-off');
+      if (!hasSig) {
+        btn.textContent = 'إضافة توقيع';
+      } else if (isOn) {
+        btn.textContent = 'إخفاء التوقيع';
+        btn.classList.add('is-sig-on');
+      } else {
+        btn.textContent = 'إظهار التوقيع';
+        btn.classList.add('is-sig-off');
+      }
+    });
+  }
+  function toggleAnsSignatureVisibility() {
+    const s = readJson(DEFS_KEY, {});
+    if (!s.sigData) {
+      document.getElementById('ef93BtnOpenSigFromSettings')?.click();
+      return;
+    }
+    s.sigEnabled = !s.sigEnabled;
+    writeJson(DEFS_KEY, s);
+    const chk = document.getElementById('ef93SigEnabled');
+    if (chk) chk.checked = !!s.sigEnabled;
+    syncCompactTileBadges();
+    syncAnsSigButtons();
+    renderAnswersPaper();
+    toast(s.sigEnabled ? 'تم إظهار التوقيع على الورقة' : 'تم إخفاء التوقيع من الورقة');
+  }
+  document.getElementById('ans-btn-toggle-sig')?.addEventListener('click', toggleAnsSignatureVisibility);
+  document.getElementById('ans-btn-sig-toggle-ed')?.addEventListener('click', toggleAnsSignatureVisibility);
+  document.getElementById('ans-btn-sig-edit-ed')?.addEventListener('click', () => {
+    document.getElementById('ef93BtnOpenSigFromSettings')?.click();
+  });
+  /* === [MOD-9.9.1 & MOD-9.9.9 START] Live Signature Refresh on Save/Clear + Quick Sig Toggle in All 6 Question Studios === */
+  function syncAllStudioSigButtons() {
+    const s = readJson(DEFS_KEY, {});
+    const hasSig = !!s.sigData;
+    const isOn = !!(s.sigEnabled && s.sigData);
+    document.querySelectorAll('.ef99-q-sig-btn').forEach((btn) => {
+      btn.classList.remove('is-sig-on', 'is-sig-off');
+      if (!hasSig) {
+        btn.textContent = 'إضافة توقيع';
+      } else if (isOn) {
+        btn.textContent = 'إخفاء التوقيع';
+        btn.classList.add('is-sig-on');
+      } else {
+        btn.textContent = 'إظهار التوقيع';
+        btn.classList.add('is-sig-off');
+      }
+    });
+  }
+  function injectQuickSigButtonsToQuestionStudios() {
+    ['view-basic', 'view-math', 'view-english', 'view-science', 'view-chemistry', 'view-physics'].forEach((vid) => {
+      const tb = document.querySelector('#' + vid + ' .preview-toolbar');
+      if (!tb || tb.querySelector('.ef99-q-sig-btn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ef99-q-sig-btn';
+      btn.title = 'إظهار أو إخفاء التوقيع الإلكتروني على الورقة';
+      btn.addEventListener('click', () => {
+        const s = readJson(DEFS_KEY, {});
+        if (!s.sigData) {
+          document.getElementById('ef93BtnOpenSigFromSettings')?.click();
+          return;
+        }
+        s.sigEnabled = !s.sigEnabled;
+        writeJson(DEFS_KEY, s);
+        const chk = document.getElementById('ef93SigEnabled');
+        if (chk) {
+          chk.checked = !!s.sigEnabled;
+          chk.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        syncAnsSigButtons();
+        syncAllStudioSigButtons();
+        renderAnswersPaper();
+        toast(s.sigEnabled ? 'تم إظهار التوقيع على الورقة' : 'تم إخفاء التوقيع من الورقة');
+      });
+      tb.appendChild(btn);
+    });
+    syncAllStudioSigButtons();
+  }
+  injectQuickSigButtonsToQuestionStudios();
+
+  // Bind to the REAL signature Save / Clear / Checkbox IDs (MOD-9.9.1)
+  document.getElementById('ef93BtnSigSave')?.addEventListener('click', () => {
+    setTimeout(() => { syncAnsSigButtons(); syncAllStudioSigButtons(); renderAnswersPaper(); }, 120);
+  });
+  document.getElementById('ef93BtnClearSigFromSettings')?.addEventListener('click', () => {
+    setTimeout(() => { syncAnsSigButtons(); syncAllStudioSigButtons(); renderAnswersPaper(); }, 120);
+  });
+  document.getElementById('ef93SigEnabled')?.addEventListener('change', () => {
+    setTimeout(() => { syncAnsSigButtons(); syncAllStudioSigButtons(); renderAnswersPaper(); }, 80);
+  });
+  /* === [MOD-9.9.1 & MOD-9.9.9 END] === */
+  /* === [MOD-9.8.6 END] === */
 
   function formatAnsRich(text, useAr) {
     let h = esc(text || '');
     if (useAr) h = toAr(h);
-    // Pointer arrow to diagram: << or <--
     h = h.replace(/&lt;&lt;|&lt;--/g, '<span class="ans-pointer-arrow" aria-hidden="true"></span>');
-    // Chemical reaction arrow with label above: ==حرارة==>
     h = h.replace(/==([^=]+)==&gt;/g, '<span class="ans-chem-arrow"><span class="ans-chem-lbl">$1</span><span class="ans-chem-line"></span></span>');
-    // Boxed values: [7000]
     h = h.replace(/\[([^\]]+)\]/g, '<span class="ans-boxed-val">$1</span>');
-    // Stacked fractions: {5/10}
     h = h.replace(/\{([^\/{}]+)\/([^{}]+)\}/g, '<span class="ans-frac"><span class="ans-frac-top">$1</span><span class="ans-frac-bot">$2</span></span>');
     return h;
   }
@@ -44710,13 +45601,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   function renderAnsEditorList(st) {
     const host = document.getElementById('ans-editor-q-list');
     if (!host) return;
-    const fmt = (v) => st.useArabicDigits ? toAr(v) : String(v);
+    const fmt = (v) => (st.useArabicDigits && !st.isEn) ? toAr(v) : String(v);
     host.innerHTML = (st.questions || []).map((q, idx) => {
       const qNum = fmt(idx + 1);
-      const prefix = st.prefixMode === 'gs' ? `ج س${qNum} /` : `س${qNum} /`;
+      const prefix = st.isEn ? `Q${qNum} /` : (st.prefixMode === 'gs' ? `ج س${qNum} /` : `س${qNum} /`);
       let previewTxt = '';
       if (q.mode === 'branches' && Array.isArray(q.branches) && q.branches.length) {
-        previewTxt = q.branches.map((b, bi) => `${b.label || AR_LETTERS[bi] || fmt(bi + 1)}/ ${(b.text || '').replace(/\n/g, '  ')}`).join('\n');
+        previewTxt = q.branches.map((b, bi) => `${b.label || (st.isEn ? String.fromCharCode(65 + bi) : AR_LETTERS[bi]) || fmt(bi + 1)}/ ${(b.text || '').replace(/\n/g, '  ')}`).join('\n');
       } else {
         previewTxt = (q.text || '(فارغ — اضغط للتعديل)');
       }
@@ -44740,44 +45631,50 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     const st = loadAnsState();
     const paper = document.getElementById('ans-exam-paper');
     if (!paper) return;
-    const fmt = (v) => st.useArabicDigits ? toAr(v) : String(v);
+    const useAr = !!st.useArabicDigits && !st.isEn;
+    const fmt = (v) => useAr ? toAr(v) : String(v);
     const pBtn = document.getElementById('ans-btn-prefix-mode');
-    if (pBtn) pBtn.textContent = st.prefixMode === 'gs' ? 'نمط: ج س١/' : 'نمط: س١/';
+    if (pBtn) pBtn.textContent = st.isEn ? 'نمط: Q1/' : (st.prefixMode === 'gs' ? 'نمط: ج س١/' : 'نمط: س١/');
     const dBtn = document.getElementById('ans-btn-digits');
-    if (dBtn) dBtn.textContent = st.useArabicDigits ? '١٢٣' : '123';
+    if (dBtn) dBtn.textContent = useAr ? '١٢٣' : '123';
 
+    paper.classList.toggle('is-ltr', !!st.isEn);
     paper.style.setProperty('--ans-font-size', (st.fontSize || 13) + 'px');
     syncAnsHeaderInputs(st);
+    syncAnsSigButtons();
     renderAnsEditorList(st);
 
     const qHtml = (st.questions || []).map((q, idx) => {
       const qNum = fmt(idx + 1);
-      const prefix = st.prefixMode === 'gs' ? `ج س${qNum}/` : `س${qNum} /`;
+      const prefix = st.isEn ? `Q${qNum} /` : (st.prefixMode === 'gs' ? `ج س${qNum}/` : `س${qNum} /`);
       let mainHtml = '';
 
       if (q.mode === 'branches' && Array.isArray(q.branches) && q.branches.length) {
         const brHtml = q.branches.map((b, bi) => {
-          const bLbl = (b.label || AR_LETTERS[bi] || fmt(bi + 1)) + ' /';
+          const bLbl = (b.label || (st.isEn ? String.fromCharCode(65 + bi) : AR_LETTERS[bi]) || fmt(bi + 1)) + ' /';
           const lines = String(b.text || '').split('\n').filter((x) => x.trim() !== '');
           const inner = b.layout === 'horizontal'
-            ? lines.map((ln) => `<span>${formatAnsRich(ln, st.useArabicDigits)}</span>`).join('')
-            : lines.map((ln) => `<div class="ans-line-item">${formatAnsRich(ln, st.useArabicDigits)}</div>`).join('');
+            ? lines.map((ln) => `<span>${formatAnsRich(ln, useAr)}</span>`).join('')
+            : lines.map((ln) => `<div class="ans-line-item">${formatAnsRich(ln, useAr)}</div>`).join('');
           return `<div class="ans-branch-row">
             <span class="ans-branch-lbl">${esc(bLbl)}</span>
-            <div class="ans-branch-content ${b.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">(اضغط للكتابة)</span>'}</div>
+            <div class="ans-branch-content ${b.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">............</span>'}</div>
           </div>`;
         }).join('');
-        mainHtml = `<div class="ans-q-head"><span class="ans-q-prefix">${esc(prefix)}</span></div>${brHtml}`;
+        const marksTag = (q.marks && String(q.marks).trim()) ? `<span class="ans-q-marks-tag">(${esc(fmt(String(q.marks).trim()))})</span>` : '';
+        mainHtml = `<div class="ans-q-head ans-q-head-bar"><span class="ans-q-prefix">${esc(prefix)}</span>${marksTag}</div>${brHtml}`;
       } else {
         const lines = String(q.text || '').split('\n').filter((x) => x.trim() !== '');
         if (q.layout === 'inline') {
-          const inner = lines.map((ln) => `<span>${formatAnsRich(ln, st.useArabicDigits)}</span>`).join('');
-          mainHtml = `<div class="ans-q-head is-inline-row"><span class="ans-q-prefix">${esc(prefix)}</span><div class="ans-q-body is-inline-body is-horiz">${inner || '<span style="color:#94a3b8;">(اضغط للكتابة)</span>'}</div></div>`;
+          const inner = lines.map((ln) => `<span>${formatAnsRich(ln, useAr)}</span>`).join('');
+          const marksTag = (q.marks && String(q.marks).trim()) ? `<span class="ans-q-marks-tag">(${esc(fmt(String(q.marks).trim()))})</span>` : '';
+          mainHtml = `<div class="ans-q-head is-inline-row ans-q-head-bar"><span class="ans-q-prefix">${esc(prefix)}</span><div class="ans-q-body is-inline-body is-horiz">${inner || '<span style="color:#94a3b8;">............</span>'}</div>${marksTag}</div>`;
         } else {
+          const marksTag = (q.marks && String(q.marks).trim()) ? `<span class="ans-q-marks-tag">(${esc(fmt(String(q.marks).trim()))})</span>` : '';
           const inner = q.layout === 'horizontal'
-            ? lines.map((ln) => `<span>${formatAnsRich(ln, st.useArabicDigits)}</span>`).join('')
-            : lines.map((ln) => `<div class="ans-line-item">${formatAnsRich(ln, st.useArabicDigits)}</div>`).join('');
-          mainHtml = `<div class="ans-q-head"><span class="ans-q-prefix">${esc(prefix)}</span></div><div class="ans-q-body ${q.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">(اضغط لكتابة الإجابة)</span>'}</div>`;
+            ? lines.map((ln) => `<span>${formatAnsRich(ln, useAr)}</span>`).join('')
+            : lines.map((ln) => `<div class="ans-line-item">${formatAnsRich(ln, useAr)}</div>`).join('');
+          mainHtml = `<div class="ans-q-head ans-q-head-bar"><span class="ans-q-prefix">${esc(prefix)}</span>${marksTag}</div><div class="ans-q-body ${q.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">............</span>'}</div>`;
         }
       }
 
@@ -44794,10 +45691,15 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       return `<div class="ans-q-row" data-ans-q="${idx}">${rowContent}</div>`;
     }).join('');
 
+    /* === [MOD-9.8.5 START] Always Show Teacher Role & Name in Answers Footer with Signature Directly Below === */
     const s = readJson(DEFS_KEY, {});
     const sigHtml = (s.sigEnabled && s.sigData)
       ? `<div class="ef93-paper-sig-wrap" data-ef94-sig-tap="1" title="اضغط للتحكم بحجم التوقيع"><img class="ef93-paper-sig-img" src="${s.sigData}" style="height:${s.sigSize || 44}px;" alt="" /></div>`
-      : '';
+      : '<div class="paper-sign-space"></div>';
+    const roleTxt = (st.role && st.role.trim()) ? st.role.trim() : (st.isEn ? 'Teacher' : ((window.EXA_ACTIVE_STAGE || 'primary') === 'primary' ? 'معلم المادة' : 'مدرس المادة'));
+    const teacherTxt = (st.teacher && st.teacher.trim()) ? st.teacher.trim() : '........................';
+    const footerHtml = `<div class="ans-paper-footer" id="ans-paper-footer"><div class="ans-sig-box" title="اضغط لتعديل اسم المعلم أو الترويسة"><div>${esc(roleTxt)}</div><div>${esc(teacherTxt)}</div>${sigHtml}</div></div>`;
+    /* === [MOD-9.8.5 END] === */
 
     paper.innerHTML = `
       <div class="ans-paper-header" id="ans-paper-header" title="اضغط لتعديل الترويسة">
@@ -44806,10 +45708,20 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         <div class="ans-hdr-left"><div>${esc(fmt(st.grade))}</div><div>${esc(fmt(st.subject))}</div></div>
       </div>
       <div class="ans-questions-list">${qHtml}</div>
-      ${st.teacher ? `<div class="ans-paper-footer"><div class="ans-sig-box"><div>${esc(st.role)}</div><div>${esc(st.teacher)}</div>${sigHtml}</div></div>` : (sigHtml ? `<div class="ans-paper-footer"><div class="ans-sig-box">${sigHtml}</div></div>` : '')}
+      ${footerHtml}
     `;
 
-    requestAnimationFrame(fitAnswersPaperScale);
+    /* === [MOD-10.0.1 & MOD-10.0.2 START] Trigger Multi-Page Pagination & Marks Audit on Answers === */
+    if (typeof window.exaUpdateMarksAudit === 'function') {
+      try { window.exaUpdateMarksAudit('answers'); } catch (_) {}
+    }
+    requestAnimationFrame(() => {
+      fitAnswersPaperScale();
+      if (typeof window.exaRefreshMultiPagePreview === 'function') {
+        try { window.exaRefreshMultiPagePreview(); } catch (_) {}
+      }
+    });
+    /* === [MOD-10.0.1 & MOD-10.0.2 END] === */
   }
 
   /* === [MOD-9.6.1 START] Exact 210mm A4 Scaling & Safe Modal Backdrop Close === */
@@ -44827,7 +45739,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     wrap.style.width = Math.round(paperW * scale) + 'px';
     wrap.style.height = Math.round(paperH * scale) + 'px';
   }
-  ['ef94AnsQModal', 'ef94AnsHdrModal'].forEach((mid) => {
+  /* === [MOD-10.0.1 START] Expose Answers Scale Helper === */
+  window.exaFitAnswersPaperScale = fitAnswersPaperScale;
+  /* === [MOD-10.0.1 END] === */
+  ['ef94AnsQModal', 'ef94AnsHdrModal', 'ef98AnsImportModal'].forEach((mid) => {
     const ov = document.getElementById(mid);
     ov?.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('is-open'); });
   });
@@ -44845,8 +45760,20 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (bPr) bPr.classList.toggle('active', isPrev);
     if (isPrev) {
       ansZoomMult = 1;
-      requestAnimationFrame(fitAnswersPaperScale);
-      setTimeout(fitAnswersPaperScale, 90);
+      /* === [MOD-10.0.1 START] Refresh Multi-Page Answers Preview When Switching to Preview on Mobile === */
+      requestAnimationFrame(() => {
+        fitAnswersPaperScale();
+        if (typeof window.exaRefreshMultiPagePreview === 'function') {
+          try { window.exaRefreshMultiPagePreview(); } catch (_) {}
+        }
+      });
+      setTimeout(() => {
+        if (typeof window.exaRefreshMultiPagePreview === 'function') {
+          try { window.exaRefreshMultiPagePreview(); } catch (_) {}
+        }
+        fitAnswersPaperScale();
+      }, 110);
+      /* === [MOD-10.0.1 END] === */
     }
   }
 
@@ -44862,7 +45789,6 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
   });
 
-  // Live header editing in structured editor pane
   document.querySelectorAll('#view-answers .ans-hdr-live').forEach((inp) => {
     inp.addEventListener('input', () => {
       const st = loadAnsState();
@@ -44906,7 +45832,6 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     fitAnswersPaperScale();
   });
 
-  // Structured Editor Question Card Actions
   document.getElementById('ans-editor-q-list')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-ed-act]');
     const card = e.target.closest('[data-ed-q]');
@@ -44939,34 +45864,228 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     }
   });
 
-  function openAnswersStudio(importFromStudio) {
-    if (importFromStudio) {
-      const st = loadAnsState();
-      const map = {
-        basic: 'axis_exam_builder_state_v3_7__' + (window.EXA_ACTIVE_STAGE || 'primary'),
-        math: 'exaform_math_state_v3_7__' + (window.EXA_ACTIVE_STAGE || 'primary'),
-        english: 'exaform_eng_v3_7__' + (window.EXA_ACTIVE_STAGE || 'primary'),
-        science: 'exaform_science_state_v1__' + (window.EXA_ACTIVE_STAGE || 'primary'),
-        chemistry: 'exaform_chemistry_state_v1',
-        physics: 'exaform_physics_state_v1'
-      };
-      const src = readJson(map[importFromStudio], null);
-      if (src) {
-        if (src.schoolName || src.school) st.school = src.schoolName || src.school;
-        if (src.examTitle) st.title = 'أجوبة ' + src.examTitle;
-        if (src.subjectName || src.subject) st.subject = 'المادة / ' + (src.subjectName || src.subject);
-        if (src.gradeName || src.grade) st.grade = 'الصف / ' + (src.gradeName || src.grade);
-        if (src.teacherName || src.teacher) st.teacher = src.teacherName || src.teacher;
-        if (Array.isArray(src.questions) && src.questions.length) {
-          st.questions = src.questions.map((q) => {
-            const br = Array.isArray(q.branches) ? q.branches : [];
-            if (br.length) {
-              return { mode: 'branches', layout: 'vertical', text: '', branches: br.map((_, bi) => ({ label: AR_LETTERS[bi] || String(bi + 1), text: '', layout: 'vertical' })), img: '', imgPos: 'left', imgWidth: 38 };
-            }
-            return { mode: 'direct', layout: 'vertical', text: '', branches: [], img: '', imgPos: 'left', imgWidth: 38 };
+  /* === [MOD-9.8.2 & MOD-9.8.3 START] Exact Question-Mirrored Grader Answer Sheet & Inherited Header ("أسئلة" -> "أجوبة") === */
+  function convertExamTitleToAnswers(rawTitle, isEn) {
+    const t = String(rawTitle || '').trim();
+    if (isEn) {
+      if (!t) return 'Model Answers';
+      if (/questions/i.test(t)) return t.replace(/questions/ig, 'Answers');
+      if (/examination/i.test(t)) return t.replace(/examination/ig, 'Answers');
+      if (/exam/i.test(t)) return t.replace(/exam/ig, 'Answers');
+      return 'Answers - ' + t;
+    }
+    if (!t) return 'أجوبة الامتحان';
+    if (/أسئلة|اسئلة/.test(t)) return t.replace(/أسئلة|اسئلة/g, 'أجوبة');
+    if (/^أجوبة/.test(t)) return t;
+    return 'أجوبة ' + t;
+  }
+
+  function countBlanksInText(str) {
+    const s = String(str || '');
+    const m = s.match(/\.{3,}|_{3,}|…+|\(\s*\)/g);
+    return m ? m.length : 0;
+  }
+
+  function buildBlankLineForItem(itemText, idxNum, isTrueFalse, isEn) {
+    const numStr = isEn ? String(idxNum) : toAr(idxNum);
+    if (isTrueFalse) return `${numStr}- (          )`;
+    const blanks = countBlanksInText(itemText);
+    if (blanks >= 2) {
+      return `${numStr}- ` + Array(Math.min(blanks, 4)).fill('............').join(isEn ? ' , ' : ' ، ');
+    }
+    return `${numStr}- ............`;
+  }
+
+  function extractTextLinesForBranch(rawText, isEn) {
+    const txt = String(rawText || '').trim();
+    if (!txt) return '............';
+    const rawLines = txt.split('\n').map((x) => x.trim()).filter(Boolean);
+    // Check if text has numbered subpoints like 1- or ١-
+    const numbered = rawLines.filter((ln) => /^([0-9٠-٩]+)[\-\.\)\/]/.test(ln));
+    if (numbered.length >= 2) {
+      return numbered.map((ln, idx) => buildBlankLineForItem(ln, idx + 1, false, isEn)).join('\n');
+    }
+    const blanks = countBlanksInText(txt);
+    if (blanks >= 2) {
+      return Array(Math.min(blanks, 5)).fill(0).map((_, idx) => `${isEn ? (idx + 1) : toAr(idx + 1)}- ............`).join('\n');
+    }
+    return '............';
+  }
+
+  function mirrorSingleExamQuestion(q, isEn) {
+    if (!q || typeof q !== 'object') {
+      return { mode: 'direct', layout: 'vertical', text: '............', branches: [], img: '', imgPos: 'left', imgWidth: 38, marks: typeof inheritedMarks !== 'undefined' ? inheritedMarks : '' };
+    }
+    const qMode = String(q.mode || q.qType || '').toLowerCase();
+    const rawMark = q.grade || q.marks || q.totalMarks || q.score || '';
+    const inheritedMarks = rawMark ? (isEn ? (String(rawMark).includes('M') ? String(rawMark) : (String(rawMark) + 'M')) : (String(rawMark).includes('درج') ? String(rawMark) : (String(rawMark) + ' درجة'))) : '';
+    const isTF = qMode === 'truefalse' || qMode === 'tf' || /صح|خطأ|true.*false|yes.*no/i.test(String(q.title || q.titleEn || ''));
+
+    // 1. Branches (أ / ب / ج or A / B)
+    const rawBranches = Array.isArray(q.branches) ? q.branches : (Array.isArray(q.subQuestions) ? q.subQuestions : []);
+    if (rawBranches.length > 0) {
+      const mappedBranches = rawBranches.map((b, bi) => {
+        const lbl = b.label || (isEn ? String.fromCharCode(65 + bi) : (AR_LETTERS[bi] || String(bi + 1)));
+        const brTF = isTF || /صح|خطأ|true.*false|yes.*no/i.test(String(b.title || b.titleEn || b.text || ''));
+        let brText = '';
+        if (Array.isArray(b.items) && b.items.length > 0) {
+          brText = b.items.map((it, ii) => {
+            const itStr = typeof it === 'string' ? it : (it && (it.text || it.prompt || it.left || it.math) || '');
+            return buildBlankLineForItem(itStr, ii + 1, brTF, isEn);
+          }).join('\n');
+        } else if (Array.isArray(b.pairs) && b.pairs.length > 0) {
+          brText = b.pairs.map((_, ii) => `${isEn ? (ii + 1) : toAr(ii + 1)}- (     ) ............`).join('\n');
+        } else {
+          brText = extractTextLinesForBranch(b.text || b.prompt || '', isEn);
+        }
+        return { label: lbl, text: brText, layout: 'vertical' };
+      });
+      return { mode: 'branches', layout: 'vertical', text: '', branches: mappedBranches, img: '', imgPos: 'left', imgWidth: 38, marks: typeof inheritedMarks !== 'undefined' ? inheritedMarks : '' };
+    }
+
+    // 2. Compare table (قارن بين)
+    if (qMode === 'compare' || (Array.isArray(q.cmpRows) && q.cmpRows.length > 0)) {
+      const hA = q.cmpHeadA || 'الأول';
+      const hB = q.cmpHeadB || 'الثاني';
+      const rowsCnt = Math.max(2, (q.cmpRows && q.cmpRows.length) || 3);
+      const lines = [`المقارنة بين (${hA}) و (${hB}):`];
+      for (let i = 0; i < rowsCnt; i++) {
+        lines.push(`${isEn ? (i + 1) : toAr(i + 1)}- ............  /  ............`);
+      }
+      return { mode: 'direct', layout: 'vertical', text: lines.join('\n'), branches: [], img: '', imgPos: 'left', imgWidth: 38, marks: typeof inheritedMarks !== 'undefined' ? inheritedMarks : '' };
+    }
+
+    // 3. Matching (صل بين القائمتين)
+    if (qMode === 'match' || (Array.isArray(q.pairs) && q.pairs.length > 0)) {
+      const pairs = Array.isArray(q.pairs) ? q.pairs : (Array.isArray(q.items) ? q.items : []);
+      const lines = pairs.map((_, ii) => `${isEn ? (ii + 1) : toAr(ii + 1)}- (     ) ............`);
+      return { mode: 'direct', layout: 'vertical', text: lines.join('\n') || '١- (     ) ............', branches: [], img: '', imgPos: 'left', imgWidth: 38, marks: typeof inheritedMarks !== 'undefined' ? inheritedMarks : '' };
+    }
+
+    // 4. Numbered items / points / blanks / choices / math items
+    if (Array.isArray(q.items) && q.items.length > 0) {
+      const lines = [];
+      q.items.forEach((it, ii) => {
+        const itStr = typeof it === 'string' ? it : (it && (it.text || it.prompt || it.math || '') || '');
+        lines.push(buildBlankLineForItem(itStr, ii + 1, isTF, isEn));
+        if (it && Array.isArray(it.subpoints) && it.subpoints.length > 0) {
+          it.subpoints.forEach((sp, si) => {
+            const subLbl = isEn ? String.fromCharCode(97 + si) : (AR_LETTERS[si] || toAr(si + 1));
+            lines.push(`   ${subLbl}- ............`);
           });
         }
-        saveAnsState(st);
+      });
+      return { mode: 'direct', layout: 'vertical', text: lines.join('\n'), branches: [], img: '', imgPos: 'left', imgWidth: 38, marks: typeof inheritedMarks !== 'undefined' ? inheritedMarks : '' };
+    }
+
+    // 5. Direct single question
+    const directTxt = extractTextLinesForBranch(q.text || q.body || q.title || '', isEn);
+    return { mode: 'direct', layout: 'vertical', text: directTxt, branches: [], img: '', imgPos: 'left', imgWidth: 38, marks: typeof inheritedMarks !== 'undefined' ? inheritedMarks : '' };
+  }
+
+  function buildMirroredAnswerStateFromExam(studioKey, src, stageOverride) {
+    const isEn = studioKey === 'english';
+    const stg = stageOverride || (src && src.stage) || window.EXA_ACTIVE_STAGE || 'primary';
+    const base = defaultAnswersState(stg);
+    if (!src) return base;
+
+    base.sourceType = 'from_exam';
+    base.sourceStudio = studioKey || 'basic';
+    base.stage = stg;
+    base.isEn = isEn;
+    base.useArabicDigits = isEn ? false : (src.useArabicDigits !== undefined ? !!src.useArabicDigits : true);
+    base.fontSize = src.paperFontSize || src.fontSize || base.fontSize || 13;
+
+    // Header inheritance (MOD-9.8.3): exact same header, converting only أسئلة -> أجوبة
+    base.admin = src.adminLine || src.admin || (isEn ? (src.bism || 'Republic of Iraq') : 'إدارة');
+    base.school = src.schoolName || src.school || base.school;
+    base.title = convertExamTitleToAnswers(src.examTitle || src.title || '', isEn);
+
+    const yStart = src.yearStart || '2025';
+    const yEnd = src.yearEnd || '2026';
+    const roundTxt = src.round ? (' / ' + src.round) : '';
+    base.yearRound = isEn
+      ? `Academic Year ${yStart} - ${yEnd}${roundTxt}`
+      : `للعام الدراسي ${yStart} - ${yEnd}${roundTxt}`;
+
+    const rawGrade = String(src.gradeClass || src.gradeName || src.grade || '').trim();
+    if (rawGrade) {
+      base.grade = isEn
+        ? (/^Grade/i.test(rawGrade) ? rawGrade : ('Grade: ' + rawGrade))
+        : (/^الصف/.test(rawGrade) ? rawGrade : ('الصف / ' + rawGrade));
+    }
+    const rawSubj = String(src.subjectName || src.subject || (isEn ? 'English' : '')).trim();
+    if (rawSubj) {
+      base.subject = isEn
+        ? (/^Subject/i.test(rawSubj) ? rawSubj : ('Subject: ' + rawSubj))
+        : (/^المادة/.test(rawSubj) ? rawSubj : ('المادة / ' + rawSubj));
+    }
+
+    base.role = src.teacherRole || (isEn ? 'Teacher of English' : (stg === 'primary' ? 'معلم المادة' : 'مدرس المادة'));
+    const rawTeacher = String(src.teacherName || src.teacher || '').replace(/^Teacher of English:\s*/i, '').trim();
+    base.teacher = rawTeacher && !/^\.+$/.test(rawTeacher) ? rawTeacher : '';
+
+    if (Array.isArray(src.questions) && src.questions.length > 0) {
+      base.questions = src.questions.map((q) => mirrorSingleExamQuestion(q, isEn));
+    }
+    return base;
+  }
+
+  function readLiveOrStoredStudio(studioKey, stageOverride) {
+    const stg = stageOverride || window.EXA_ACTIVE_STAGE || 'primary';
+    if ((!stageOverride || stageOverride === (window.EXA_ACTIVE_STAGE || 'primary')) && typeof window.exaGetLiveStudioState === 'function') {
+      const live = window.exaGetLiveStudioState(studioKey);
+      if (live && Array.isArray(live.questions) && live.questions.length) return live;
+    }
+    const map = {
+      basic: 'axis_exam_builder_state_v3_7__' + stg,
+      math: 'exaform_math_state_v3_7__' + stg,
+      english: 'exaform_eng_v3_7__' + stg,
+      science: 'exaform_science_state_v1__' + stg,
+      chemistry: 'exaform_chemistry_state_v1',
+      physics: 'exaform_physics_state_v1'
+    };
+    return readJson(map[studioKey], null);
+  }
+  /* === [MOD-9.8.2 & MOD-9.8.3 END] === */
+
+  function saveCurrentAnswersToArchive(silent) {
+    const st = loadAnsState();
+    const list = readJson(ANS_ARCHIVE_KEY, []);
+    const nowId = st.id || ('ans_' + Date.now());
+    st.id = nowId;
+    saveAnsState(st);
+    const entry = {
+      id: nowId,
+      title: st.title || 'ورقة أجوبة',
+      subject: st.subject || '',
+      grade: st.grade || '',
+      stage: st.stage || window.EXA_ACTIVE_STAGE || 'primary',
+      qCount: Array.isArray(st.questions) ? st.questions.length : 0,
+      date: new Date().toLocaleDateString('ar-IQ'),
+      updatedAt: Date.now(),
+      state: JSON.parse(JSON.stringify(st))
+    };
+    const idx = list.findIndex((x) => x.id === nowId);
+    if (idx >= 0) list[idx] = entry;
+    else list.unshift(entry);
+    writeJson(ANS_ARCHIVE_KEY, list.slice(0, 120));
+    if (!silent) toast('تم حفظ ورقة الأجوبة في المكتبة');
+  }
+
+  /* === [MOD-9.9.2 & MOD-9.9.5 & MOD-9.9.8 START] Active-Stage Mirrored Save + Library Smart Back + Auto-Save Exam to Library === */
+  function openAnswersStudio(importFromStudio, customStateObj, startMode) {
+    const activeStg = window.EXA_ACTIVE_STAGE || 'primary';
+    if (customStateObj) {
+      const copy = JSON.parse(JSON.stringify(customStateObj));
+      copy.stage = activeStg;
+      saveAnsState(copy, activeStg);
+    } else if (importFromStudio) {
+      const src = readLiveOrStoredStudio(importFromStudio);
+      if (src) {
+        const mirrored = buildMirroredAnswerStateFromExam(importFromStudio, src, activeStg);
+        mirrored.stage = activeStg;
+        saveAnsState(mirrored, activeStg);
       }
     }
     if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-answers');
@@ -44974,22 +46093,58 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       document.querySelectorAll('.app-view').forEach((v) => v.classList.remove('active'));
       document.getElementById('view-answers')?.classList.add('active');
     }
-    setAnsMobileMode('edit');
-    setTimeout(renderAnswersPaper, 60);
+    if (typeof window.exaSetExportModel === 'function') window.exaSetExportModel('answers');
+    setAnsMobileMode(startMode || 'edit');
+    renderAnswersPaper();
+    setTimeout(fitAnswersPaperScale, 60);
   }
   window.exaOpenAnswersStudio = openAnswersStudio;
 
-  // Wire Stage Hub "الأجوبة" tile
-  document.getElementById('tile-open-answers')?.addEventListener('click', () => openAnswersStudio(null));
+  window.exaAutoSaveExamToLibrary = function (studioKey) {
+    const src = readLiveOrStoredStudio(studioKey);
+    if (!src || !Array.isArray(src.questions) || !src.questions.length) return;
+    const stg = src.stage || window.EXA_ACTIVE_STAGE || 'primary';
+    const ttl = String(src.examTitle || src.title || 'أسئلة امتحانية').trim();
+    const sub = String(src.subject || src.subjectName || STUDIO_LABELS_AR[studioKey] || studioKey).trim();
+    const autoId = 'auto_' + studioKey + '_' + stg + '_' + ttl.slice(0, 24);
+    const list = readJson(EXAM_ARCHIVE_KEY, []);
+    const entry = {
+      id: autoId,
+      title: ttl,
+      subject: sub,
+      stage: stg,
+      studio: studioKey,
+      qCount: src.questions.length,
+      date: new Date().toLocaleDateString('ar-IQ'),
+      state: JSON.parse(JSON.stringify(src))
+    };
+    const idx = list.findIndex((x) => x.id === autoId);
+    if (idx >= 0) list[idx] = entry;
+    else list.unshift(entry);
+    writeJson(EXAM_ARCHIVE_KEY, list.slice(0, 120));
+  };
+
+  // Independent Answers Card in Stage Hub (MOD-9.8.7): always opens independent Answers workspace
+  document.getElementById('tile-open-answers')?.addEventListener('click', () => {
+    window.EXA_RETURN_VIEW = null;
+    openAnswersStudio(null, null, 'edit');
+  });
   document.getElementById('btn-back-from-answers')?.addEventListener('click', () => {
+    if (window.EXA_RETURN_VIEW === 'view-library') {
+      window.EXA_RETURN_VIEW = null;
+      refreshLibraryCounts();
+      if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-library');
+      return;
+    }
     if (typeof window.exaOpenStageHub === 'function') window.exaOpenStageHub(window.EXA_ACTIVE_STAGE || 'primary');
     else if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-stage-hub');
   });
+  /* === [MOD-9.9.2 & MOD-9.9.5 & MOD-9.9.8 END] === */
   document.getElementById('btn-theme-toggle-answers')?.addEventListener('click', () => {
     if (typeof window.exaToggleTheme === 'function') window.exaToggleTheme();
   });
 
-  // Redirect "نموذج الإجابة" chips & share button to Answers Studio with auto-import
+  // Redirect "نموذج الإجابة للمصحح" from Print/Share Modal & toolbar chips -> Exact Mirrored Answers Studio (MOD-9.8.2)
   document.addEventListener('click', (e) => {
     const akChip = e.target.closest('[data-ef93-act="ak"]');
     const akShare = e.target.closest('#ef93BtnShareAnswerKey');
@@ -45000,13 +46155,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       let cur = 'basic';
       ['basic', 'math', 'english', 'science', 'chemistry', 'physics'].forEach((k) => {
         const v = document.getElementById('view-' + k);
-        if (v && getComputedStyle(v).display !== 'none') cur = k;
+        if (v && v.classList.contains('active')) cur = k;
       });
-      openAnswersStudio(cur);
+      openAnswersStudio(cur, null, 'preview');
+      toast('تم تجهيز نموذج الإجابة المطابق للأسئلة والترويسة');
     }
   }, true);
 
-  // Tap on paper header or question row -> open editor modal directly
   let editingQIdx = 0;
   let editingQDraft = null;
   function openAnsHdrModal() {
@@ -45063,6 +46218,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     document.getElementById('ansQModalTitle').textContent = 'تعديل إجابة السؤال ' + toAr(idx + 1);
     const directTa = document.getElementById('ansQDirectText');
     directTa.value = editingQDraft.text || '';
+    const marksInp = document.getElementById('ansQMarksInput');
+    if (marksInp) marksInp.value = editingQDraft.marks || '';
     lastFocusedAnsTextarea = directTa;
     document.querySelectorAll('#ansQModeSeg .ef93-seg-btn').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-qmode') === (editingQDraft.mode || 'direct')));
     document.querySelectorAll('#ansQLayoutSeg .ef93-seg-btn').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-qlayout') === (editingQDraft.layout || 'vertical')));
@@ -45088,7 +46245,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
   document.getElementById('ans-exam-paper')?.addEventListener('click', (e) => {
     if (e.target.closest('[data-ef94-sig-tap="1"]')) return;
-    if (e.target.closest('#ans-paper-header')) { openAnsHdrModal(); return; }
+    if (e.target.closest('#ans-paper-header') || e.target.closest('#ans-paper-footer')) { openAnsHdrModal(); return; }
     const row = e.target.closest('[data-ans-q]');
     if (row) openAnsQModal(parseInt(row.getAttribute('data-ans-q'), 10));
   });
@@ -45102,6 +46259,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     renderAnswersPaper();
     openAnsQModal(st.questions.length - 1);
   });
+  document.getElementById('ans-btn-save-sheet')?.addEventListener('click', () => saveCurrentAnswersToArchive(false));
   document.getElementById('ans-btn-prefix-mode')?.addEventListener('click', () => {
     const st = loadAnsState();
     st.prefixMode = st.prefixMode === 'gs' ? 's' : 'gs';
@@ -45114,48 +46272,108 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     saveAnsState(st);
     renderAnswersPaper();
   });
-  /* === [MOD-9.6.3 START] Smart Multi-Studio Exam Import === */
-  document.getElementById('ans-btn-import-exam')?.addEventListener('click', () => {
+
+  /* === [MOD-9.8.7 START] Explicit Import Questions Picker (Active Studios + Archived Exams + Blank Independent Sheet) === */
+  function openAnsImportModal() {
+    const body = document.getElementById('ef98AnsImportBody');
+    const modal = document.getElementById('ef98AnsImportModal');
+    if (!body || !modal) return;
     const stg = window.EXA_ACTIVE_STAGE || 'primary';
-    const order = [
-      ['basic', 'axis_exam_builder_state_v3_7__' + stg],
-      ['science', 'exaform_science_state_v1__' + stg],
-      ['math', 'exaform_math_state_v3_7__' + stg],
-      ['english', 'exaform_eng_v3_7__' + stg],
-      ['chemistry', 'exaform_chemistry_state_v1'],
-      ['physics', 'exaform_physics_state_v1']
+    const studios = [
+      ['basic', 'المواد العربية'],
+      ['math', 'الرياضيات'],
+      ['english', 'اللغة الإنكليزية'],
+      ['science', 'العلوم'],
+      ['chemistry', 'الكيمياء'],
+      ['physics', 'الفيزياء']
     ];
-    let picked = 'basic';
-    for (const [k, key] of order) {
-      const d = readJson(key, null);
-      if (d && Array.isArray(d.questions) && d.questions.length > 0) { picked = k; break; }
+    let htmlParts = '<div class="ef93-label">استيراد من استوديوهات الأسئلة الحالية:</div>';
+    let foundAny = false;
+    studios.forEach(([sk, name]) => {
+      const d = readLiveOrStoredStudio(sk, stg);
+      if (d && Array.isArray(d.questions) && d.questions.length) {
+        foundAny = true;
+        const sub = d.subject || d.subjectName || name;
+        const ttl = d.examTitle || d.title || 'أسئلة الامتحان';
+        htmlParts += `<div class="ef93-item-card">
+          <div class="ef93-item-row">
+            <div><strong>${esc(sub)}</strong><div style="font-size:11.5px;color:var(--text-secondary);">${esc(ttl)} • ${toAr(d.questions.length)} أسئلة</div></div>
+            <button type="button" class="ef93-btn is-primary" data-imp-studio="${sk}" style="min-height:32px;padding:4px 12px;font-size:12px;">استيراد</button>
+          </div>
+        </div>`;
+      }
+    });
+    if (!foundAny) {
+      htmlParts += '<div class="ef93-item-card" style="color:var(--text-secondary);font-size:12px;">لا توجد أوراق أسئلة نشطة حالياً في هذه المرحلة.</div>';
     }
-    openAnswersStudio(picked);
-    toast('تم جلب بيانات الترويسة والأسئلة من ورقة الامتحان');
+
+    const arch = readJson(EXAM_ARCHIVE_KEY, []);
+    if (arch.length) {
+      htmlParts += '<div class="ef93-label" style="margin-top:6px;">استيراد من الأسئلة المحفوظة في الأرشيف:</div>';
+      arch.slice(0, 20).forEach((it) => {
+        htmlParts += `<div class="ef93-item-card">
+          <div class="ef93-item-row">
+            <div><strong>${esc(it.title || 'امتحان محفوظ')}</strong><div style="font-size:11.5px;color:var(--text-secondary);">${esc(it.subject || '')} • ${toAr(it.qCount || 0)} أسئلة</div></div>
+            <button type="button" class="ef93-btn" data-imp-arch="${esc(it.id)}" style="min-height:32px;padding:4px 12px;font-size:12px;">استيراد</button>
+          </div>
+        </div>`;
+      });
+    }
+    body.innerHTML = htmlParts;
+    modal.classList.add('is-open');
+  }
+  document.getElementById('ans-btn-import-exam')?.addEventListener('click', openAnsImportModal);
+  document.getElementById('ef98AnsImportBody')?.addEventListener('click', (e) => {
+    const sBtn = e.target.closest('[data-imp-studio]');
+    if (sBtn) {
+      const sk = sBtn.getAttribute('data-imp-studio');
+      const src = readLiveOrStoredStudio(sk);
+      if (src) {
+        const mirrored = buildMirroredAnswerStateFromExam(sk, src);
+        saveAnsState(mirrored);
+        renderAnswersPaper();
+        document.getElementById('ef98AnsImportModal')?.classList.remove('is-open');
+        toast('تم استيراد الأسئلة وترويستها بنجاح');
+      }
+      return;
+    }
+    const aBtn = e.target.closest('[data-imp-arch]');
+    if (aBtn) {
+      const id = aBtn.getAttribute('data-imp-arch');
+      const arch = readJson(EXAM_ARCHIVE_KEY, []);
+      const found = arch.find((x) => x.id === id);
+      if (found && found.state) {
+        const mirrored = buildMirroredAnswerStateFromExam(found.studio || 'basic', found.state, found.stage);
+        saveAnsState(mirrored);
+        renderAnswersPaper();
+        document.getElementById('ef98AnsImportModal')?.classList.remove('is-open');
+        toast('تم استيراد الأسئلة المحفوظة وترويستها');
+      }
+    }
   });
-  /* === [MOD-9.6.3 END] === */
+  /* === [MOD-9.8.7 END] === */
+
   document.getElementById('ans-btn-reset')?.addEventListener('click', () => {
-    saveAnsState(defaultAnswersState());
+    const fresh = defaultAnswersState();
+    fresh.id = 'ans_' + Date.now();
+    saveAnsState(fresh);
     renderAnswersPaper();
-    toast('تم تصفير ورقة الأجوبة');
+    toast('تم إنشاء ورقة أجوبة مستقلة جديدة');
   });
 
-  // Bulletproof Native A4 Print / PDF (iPhone Safari/PWA, Android APK & Desktop)
+  /* === [MOD-9.8.1 START] Wire Answers Top Print/Share Button to Unified Print/Share Modal === */
   document.getElementById('ans-btn-print')?.addEventListener('click', () => {
     renderAnswersPaper();
-    document.body.classList.remove('print-target-math', 'print-target-english', 'print-target-science', 'print-target-chemistry', 'print-target-physics');
-    document.body.classList.add('print-target-answers');
-    const cleanup = () => {
-      document.body.classList.remove('print-target-answers');
-      window.removeEventListener('afterprint', cleanup);
-      requestAnimationFrame(fitAnswersPaperScale);
-    };
-    window.addEventListener('afterprint', cleanup);
-    setTimeout(() => {
-      window.print();
-      setTimeout(cleanup, 1200);
-    }, 120);
+    saveCurrentAnswersToArchive(true);
+    if (typeof window.exaSetExportModel === 'function') window.exaSetExportModel('answers');
+    if (typeof window.exaOpenShareModal === 'function') {
+      window.exaOpenShareModal();
+    } else {
+      document.body.classList.add('print-target-answers');
+      setTimeout(() => window.print(), 120);
+    }
   });
+  /* === [MOD-9.8.1 END] === */
 
   // Save Header Modal
   document.getElementById('ansBtnSaveHdr')?.addEventListener('click', () => {
@@ -45273,6 +46491,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   document.getElementById('ansBtnSaveQ')?.addEventListener('click', () => {
     const st = loadAnsState();
     editingQDraft.text = document.getElementById('ansQDirectText').value;
+    const marksInp = document.getElementById('ansQMarksInput');
+    editingQDraft.marks = marksInp ? marksInp.value.trim() : '';
     st.questions[editingQIdx] = editingQDraft;
     saveAnsState(st);
     document.getElementById('ef94AnsQModal').classList.remove('is-open');
@@ -45285,7 +46505,659 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     document.getElementById('ef94AnsQModal').classList.remove('is-open');
     renderAnswersPaper();
   });
-  /* === [MOD-9.5.1 - MOD-9.5.3 END] === */
+
+  /* === [MOD-9.8.8 START] Home Screen Library Hub Controller (Two Cards: Questions & Answers) === */
+  const STAGE_NAMES_AR = { primary: 'المرحلة الابتدائية', inter: 'المرحلة المتوسطة', prep: 'المرحلة الإعدادية' };
+  const STUDIO_LABELS_AR = {
+    basic: 'المواد العربية', math: 'الرياضيات', english: 'اللغة الإنكليزية',
+    science: 'العلوم', chemistry: 'الكيمياء', physics: 'الفيزياء'
+  };
+  let libCurrentCat = null; // null | 'questions' | 'answers'
+
+  function collectAllCreatedQuestions() {
+    const items = [];
+    // 1. Archived exams
+    const arch = readJson(EXAM_ARCHIVE_KEY, []);
+    arch.forEach((it) => {
+      items.push({
+        kind: 'archive',
+        id: it.id,
+        title: it.title || 'أسئلة محفوظة',
+        subject: it.subject || (STUDIO_LABELS_AR[it.studio] || ''),
+        stage: it.stage || 'primary',
+        studio: it.studio || 'basic',
+        qCount: it.qCount || (it.state && it.state.questions ? it.state.questions.length : 0),
+        date: it.date || '',
+        state: it.state || null
+      });
+    });
+    // 2. Active saved studio states across all 3 stages
+    const stages = ['primary', 'inter', 'prep'];
+    const isolatedStudios = [
+      ['basic', 'axis_exam_builder_state_v3_7'],
+      ['math', 'exaform_math_state_v3_7'],
+      ['english', 'exaform_eng_v3_7'],
+      ['science', 'exaform_science_state_v1']
+    ];
+    stages.forEach((stg) => {
+      isolatedStudios.forEach(([sk, baseK]) => {
+        const d = readJson(baseK + '__' + stg, null);
+        if (d && Array.isArray(d.questions) && d.questions.length > 0) {
+          items.push({
+            kind: 'active',
+            id: 'active__' + sk + '__' + stg,
+            title: d.examTitle || d.title || 'أسئلة امتحانية',
+            subject: d.subject || d.subjectName || STUDIO_LABELS_AR[sk],
+            stage: stg,
+            studio: sk,
+            qCount: d.questions.length,
+            date: 'ورقة نشطة',
+            state: d
+          });
+        }
+      });
+    });
+    [['chemistry', 'exaform_chemistry_state_v1'], ['physics', 'exaform_physics_state_v1']].forEach(([sk, key]) => {
+      const d = readJson(key, null);
+      if (d && Array.isArray(d.questions) && d.questions.length > 0) {
+        items.push({
+          kind: 'active',
+          id: 'active__' + sk,
+          title: d.examTitle || d.title || 'أسئلة امتحانية',
+          subject: d.subject || STUDIO_LABELS_AR[sk],
+          stage: d.stage || 'prep',
+          studio: sk,
+          qCount: d.questions.length,
+          date: 'ورقة نشطة',
+          state: d
+        });
+      }
+    });
+    return items;
+  }
+
+  function collectAllCreatedAnswers() {
+    const items = [];
+    const seenIds = new Set();
+    const arch = readJson(ANS_ARCHIVE_KEY, []);
+    arch.forEach((it) => {
+      seenIds.add(it.id);
+      items.push({
+        kind: 'archive',
+        id: it.id,
+        title: it.title || 'ورقة أجوبة',
+        subject: it.subject || '',
+        grade: it.grade || '',
+        stage: it.stage || 'primary',
+        qCount: it.qCount || (it.state && it.state.questions ? it.state.questions.length : 0),
+        date: it.date || '',
+        state: it.state || null
+      });
+    });
+    ['primary', 'inter', 'prep'].forEach((stg) => {
+      const d = readJson(ANS_KEY_BASE + '__' + stg, null);
+      if (d && Array.isArray(d.questions) && d.questions.length > 0 && (!d.id || !seenIds.has(d.id))) {
+        items.push({
+          kind: 'active',
+          id: 'ans_active__' + stg,
+          title: d.title || 'ورقة أجوبة',
+          subject: d.subject || '',
+          grade: d.grade || '',
+          stage: stg,
+          qCount: d.questions.length,
+          date: 'ورقة نشطة',
+          state: d
+        });
+      }
+    });
+    return items;
+  }
+
+  function refreshLibraryCounts() {
+    const qCnt = collectAllCreatedQuestions().length;
+    const aCnt = collectAllCreatedAnswers().length;
+    const qEl = document.getElementById('lib-count-questions');
+    const aEl = document.getElementById('lib-count-answers');
+    if (qEl) qEl.textContent = toAr(qCnt) + ' ورقة';
+    if (aEl) aEl.textContent = toAr(aCnt) + ' ورقة';
+  }
+
+  function showLibraryHubCards() {
+    libCurrentCat = null;
+    refreshLibraryCounts();
+    const hub = document.getElementById('lib-hub-cards');
+    const listPane = document.getElementById('lib-list-pane');
+    if (hub) hub.style.display = 'grid';
+    if (listPane) listPane.style.display = 'none';
+  }
+
+  /* === [MOD-10.0.2 - MOD-10.0.5 START] Library Stage/Subject Filters, Quick Print/Delete, Clone Variant & Marks Audit === */
+  let libStageFilter = 'all';
+  let libSubjectFilter = 'all';
+  let pendingConfirmFn = null;
+  let pendingCloneTarget = null;
+  let pendingCloneCallback = null;
+
+  function openEf10Confirm(msg, onConfirm) {
+    const ov = document.getElementById('ef10ConfirmModal');
+    const msgEl = document.getElementById('ef10ConfirmMsg');
+    if (!ov) { if (onConfirm) onConfirm(); return; }
+    if (msgEl) msgEl.textContent = msg || 'هل أنت متأكد من الحذف؟';
+    pendingConfirmFn = onConfirm;
+    ov.classList.add('is-open');
+  }
+  function closeEf10Confirm() {
+    document.getElementById('ef10ConfirmModal')?.classList.remove('is-open');
+    pendingConfirmFn = null;
+  }
+  document.getElementById('ef10ConfirmClose')?.addEventListener('click', closeEf10Confirm);
+  document.getElementById('ef10ConfirmCancel')?.addEventListener('click', closeEf10Confirm);
+  document.getElementById('ef10ConfirmModal')?.addEventListener('click', (e) => { if (e.target.id === 'ef10ConfirmModal') closeEf10Confirm(); });
+  document.getElementById('ef10ConfirmOk')?.addEventListener('click', () => {
+    const fn = pendingConfirmFn;
+    closeEf10Confirm();
+    if (typeof fn === 'function') fn();
+  });
+
+  /* --- MOD-10.0.3: One-Click Clone Answer Sheet as Second Attempt / Model B --- */
+  function cloneAnswerSheetVariant(sourceState, variantType) {
+    const clone = JSON.parse(JSON.stringify(sourceState || loadAnsState()));
+    clone.id = 'ans_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    if (variantType === 'second') {
+      const yr = String(clone.yearRound || '');
+      if (clone.isEn) {
+        if (/first\s*attempt/i.test(yr)) clone.yearRound = yr.replace(/first\s*attempt/i, 'Second Attempt');
+        else if (!/second\s*attempt/i.test(yr)) clone.yearRound = (yr ? yr + ' / ' : '') + 'Second Attempt';
+      } else {
+        if (/الدور\s*الأول|الدور\s*الاول/.test(yr)) clone.yearRound = yr.replace(/الدور\s*الأول|الدور\s*الاول/g, 'الدور الثاني');
+        else if (!/الدور\s*الثاني/.test(yr)) clone.yearRound = (yr ? yr + ' / ' : '') + 'الدور الثاني';
+      }
+    } else if (variantType === 'modelB') {
+      const tt = String(clone.title || 'أجوبة الامتحان');
+      if (clone.isEn) {
+        if (/model\s*a/i.test(tt)) clone.title = tt.replace(/model\s*a/i, 'Model B');
+        else if (!/model\s*b/i.test(tt)) clone.title = tt + ' (Model B)';
+      } else {
+        if (/نموذج\s*(A|أ)/i.test(tt)) clone.title = tt.replace(/نموذج\s*(A|أ)/ig, 'نموذج B');
+        else if (!/نموذج\s*B/i.test(tt)) clone.title = tt + ' (نموذج B)';
+      }
+    }
+    const arch = readJson(ANS_ARCHIVE_KEY, []);
+    arch.unshift({
+      id: clone.id,
+      title: clone.title || 'ورقة أجوبة',
+      subject: clone.subject || '',
+      grade: clone.grade || '',
+      stage: clone.stage || window.EXA_ACTIVE_STAGE || 'primary',
+      qCount: (clone.questions || []).length,
+      date: new Date().toLocaleDateString('ar-IQ'),
+      state: clone
+    });
+    writeJson(ANS_ARCHIVE_KEY, arch.slice(0, 60));
+    return clone;
+  }
+
+  function openAnsCloneModal(sourceState, onCloned) {
+    pendingCloneTarget = sourceState || loadAnsState();
+    pendingCloneCallback = onCloned || null;
+    document.getElementById('ef10AnsCloneModal')?.classList.add('is-open');
+  }
+  function closeAnsCloneModal() {
+    document.getElementById('ef10AnsCloneModal')?.classList.remove('is-open');
+    pendingCloneTarget = null;
+    pendingCloneCallback = null;
+  }
+  document.getElementById('ef10CloneClose')?.addEventListener('click', closeAnsCloneModal);
+  document.getElementById('ef10CloneCancel')?.addEventListener('click', closeAnsCloneModal);
+  document.getElementById('ef10AnsCloneModal')?.addEventListener('click', (e) => { if (e.target.id === 'ef10AnsCloneModal') closeAnsCloneModal(); });
+  document.getElementById('ans-btn-clone-variant')?.addEventListener('click', () => {
+    openAnsCloneModal(loadAnsState(), (cloned, vType) => {
+      saveAnsState(cloned, cloned.stage);
+      renderAnswersPaper();
+      refreshLibraryCounts();
+      toast(vType === 'second' ? 'تم إنشاء وحفظ نسخة الدور الثاني للأجوبة' : 'تم إنشاء وحفظ نموذج B للأجوبة');
+    });
+  });
+  document.getElementById('ef10CloneSecondBtn')?.addEventListener('click', () => {
+    const src = pendingCloneTarget;
+    const cb = pendingCloneCallback;
+    closeAnsCloneModal();
+    const cloned = cloneAnswerSheetVariant(src, 'second');
+    if (typeof cb === 'function') cb(cloned, 'second');
+  });
+  document.getElementById('ef10CloneModelBBtn')?.addEventListener('click', () => {
+    const src = pendingCloneTarget;
+    const cb = pendingCloneCallback;
+    closeAnsCloneModal();
+    const cloned = cloneAnswerSheetVariant(src, 'modelB');
+    if (typeof cb === 'function') cb(cloned, 'modelB');
+  });
+
+  /* --- MOD-10.0.5: Dynamic Subject Filter + Stage Chips + Search --- */
+  function normalizeSubjLabel(s) {
+    return String(s || '').replace(/^المادة\s*[/:：-]\s*/i, '').replace(/^Subject\s*[/:：-]\s*/i, '').trim();
+  }
+  function syncSubjectDropdown(items) {
+    const sel = document.getElementById('lib-subject-filter');
+    if (!sel) return;
+    const subjects = Array.from(new Set(items.map((x) => normalizeSubjLabel(x.subject)).filter(Boolean)));
+    const prev = libSubjectFilter;
+    sel.innerHTML = '<option value="all">جميع المواد</option>' + subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+    if (prev !== 'all' && subjects.includes(prev)) {
+      sel.value = prev;
+    } else {
+      libSubjectFilter = 'all';
+      sel.value = 'all';
+    }
+  }
+
+  function renderLibraryList() {
+    const host = document.getElementById('lib-items-host');
+    const search = (document.getElementById('lib-search-input')?.value || '').trim().toLowerCase();
+    const countBadge = document.getElementById('lib-filter-count');
+    if (!host) return;
+    if (libCurrentCat === 'questions') {
+      const rawAll = collectAllCreatedQuestions();
+      syncSubjectDropdown(rawAll);
+      const all = rawAll.filter((it) => {
+        if (libStageFilter !== 'all' && (it.stage || 'primary') !== libStageFilter) return false;
+        if (libSubjectFilter !== 'all' && normalizeSubjLabel(it.subject) !== libSubjectFilter) return false;
+        if (search && !(it.title + ' ' + it.subject + ' ' + (STAGE_NAMES_AR[it.stage] || '') + ' ' + (it.date || '')).toLowerCase().includes(search)) return false;
+        return true;
+      });
+      if (countBadge) countBadge.textContent = `عرض ${toAr(all.length)} من ${toAr(rawAll.length)}`;
+      if (!all.length) {
+        host.innerHTML = '<div class="lib-item-card" style="text-align:center;color:var(--text-secondary);">لا توجد أوراق أسئلة مطابقة للتصفية الحالية.</div>';
+        return;
+      }
+      host.innerHTML = all.map((it, i) => `
+        <div class="lib-item-card" data-lib-q-idx="${i}">
+          <div class="lib-item-top">
+            <div>
+              <div class="lib-item-title">${esc(it.title)}</div>
+              <div class="lib-item-meta">${esc(it.subject)} • ${esc(STAGE_NAMES_AR[it.stage] || '')} • ${toAr(it.qCount)} أسئلة • ${esc(it.date)}</div>
+            </div>
+            <span class="ef93-badge">${it.kind === 'archive' ? 'محفوظة' : 'نشطة'}</span>
+          </div>
+          <div class="lib-item-actions">
+            <button type="button" class="ef93-btn is-primary" data-lib-act="open-q" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">فتح الورقة</button>
+            <button type="button" class="ef93-btn" data-lib-act="print-q" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">طباعة / مشاركة</button>
+            <button type="button" class="ef93-btn" data-lib-act="make-ans" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">إنشاء أجوبة</button>
+            ${it.kind === 'archive' ? `<button type="button" class="ef93-btn is-danger" data-lib-act="del-q" data-lib-id="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:12px;">حذف</button>` : ''}
+          </div>
+        </div>`).join('');
+    } else if (libCurrentCat === 'answers') {
+      const rawAll = collectAllCreatedAnswers();
+      syncSubjectDropdown(rawAll);
+      const all = rawAll.filter((it) => {
+        if (libStageFilter !== 'all' && (it.stage || 'primary') !== libStageFilter) return false;
+        if (libSubjectFilter !== 'all' && normalizeSubjLabel(it.subject) !== libSubjectFilter) return false;
+        if (search && !(it.title + ' ' + it.subject + ' ' + (it.grade || '') + ' ' + (STAGE_NAMES_AR[it.stage] || '') + ' ' + (it.date || '')).toLowerCase().includes(search)) return false;
+        return true;
+      });
+      if (countBadge) countBadge.textContent = `عرض ${toAr(all.length)} من ${toAr(rawAll.length)}`;
+      if (!all.length) {
+        host.innerHTML = '<div class="lib-item-card" style="text-align:center;color:var(--text-secondary);">لا توجد أوراق أجوبة مطابقة للتصفية الحالية.</div>';
+        return;
+      }
+      host.innerHTML = all.map((it) => `
+        <div class="lib-item-card">
+          <div class="lib-item-top">
+            <div>
+              <div class="lib-item-title">${esc(it.title)}</div>
+              <div class="lib-item-meta">${esc(it.subject)} ${it.grade ? '• ' + esc(it.grade) : ''} • ${esc(STAGE_NAMES_AR[it.stage] || '')} • ${toAr(it.qCount)} أسئلة • ${esc(it.date)}</div>
+            </div>
+            <span class="ef93-badge">${it.kind === 'archive' ? 'محفوظة' : 'نشطة'}</span>
+          </div>
+          <div class="lib-item-actions">
+            <button type="button" class="ef93-btn is-primary" data-lib-act="open-a" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">فتح الورقة</button>
+            <button type="button" class="ef93-btn" data-lib-act="print-a" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">طباعة / مشاركة</button>
+            <button type="button" class="ef93-btn" data-lib-act="clone-a" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">نسخ دور ثانٍ / B</button>
+            ${it.kind === 'archive' ? `<button type="button" class="ef93-btn is-danger" data-lib-act="del-a" data-lib-id="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:12px;">حذف</button>` : ''}
+          </div>
+        </div>`).join('');
+    }
+  }
+
+  function loadQuestionItemIntoStudio(id, kind, studio, stage) {
+    window.EXA_ACTIVE_STAGE = stage;
+    if (kind === 'archive') {
+      const arch = readJson(EXAM_ARCHIVE_KEY, []);
+      const found = arch.find((x) => x.id === id);
+      if (found && found.state) {
+        const storageMap = {
+          basic: 'axis_exam_builder_state_v3_7__' + stage,
+          math: 'exaform_math_state_v3_7__' + stage,
+          english: 'exaform_eng_v3_7__' + stage,
+          science: 'exaform_science_state_v1__' + stage,
+          chemistry: 'exaform_chemistry_state_v1',
+          physics: 'exaform_physics_state_v1'
+        };
+        writeJson(storageMap[studio] || storageMap.basic, found.state);
+      }
+    }
+    if (studio === 'basic' && typeof window.exaLoadBasicIsolatedStage === 'function') window.exaLoadBasicIsolatedStage(stage);
+    else if (studio === 'math' && typeof window.exaLoadMathIsolatedStage === 'function') window.exaLoadMathIsolatedStage(stage);
+    else if (studio === 'english' && typeof window.exaLoadEngIsolatedStage === 'function') window.exaLoadEngIsolatedStage(stage);
+    else if (studio === 'science' && typeof window.exaLoadSciIsolatedStage === 'function') window.exaLoadSciIsolatedStage(stage);
+  }
+
+  function openLibraryCategory(cat) {
+    libCurrentCat = cat;
+    libStageFilter = 'all';
+    libSubjectFilter = 'all';
+    document.querySelectorAll('#lib-stage-filters .lib-stage-chip').forEach((c) => {
+      c.classList.toggle('is-active', c.getAttribute('data-lib-stage-filter') === 'all');
+    });
+    const hub = document.getElementById('lib-hub-cards');
+    const listPane = document.getElementById('lib-list-pane');
+    const titleEl = document.getElementById('lib-list-title');
+    const searchEl = document.getElementById('lib-search-input');
+    if (hub) hub.style.display = 'none';
+    if (listPane) listPane.style.display = 'block';
+    if (titleEl) titleEl.textContent = cat === 'questions' ? 'جميع الأسئلة المنشأة' : 'جميع الأجوبة المنشأة';
+    if (searchEl) searchEl.value = '';
+    renderLibraryList();
+  }
+
+  document.getElementById('tile-open-library')?.addEventListener('click', () => {
+    showLibraryHubCards();
+    if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-library');
+  });
+  document.getElementById('btn-back-from-library')?.addEventListener('click', () => {
+    if (libCurrentCat) { showLibraryHubCards(); return; }
+    if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-home');
+  });
+  document.getElementById('btn-theme-toggle-library')?.addEventListener('click', () => {
+    if (typeof window.exaToggleTheme === 'function') window.exaToggleTheme();
+  });
+  document.getElementById('lib-card-questions')?.addEventListener('click', () => openLibraryCategory('questions'));
+  document.getElementById('lib-card-answers')?.addEventListener('click', () => openLibraryCategory('answers'));
+  document.getElementById('lib-btn-back-cats')?.addEventListener('click', showLibraryHubCards);
+  document.getElementById('lib-search-input')?.addEventListener('input', renderLibraryList);
+  document.getElementById('lib-stage-filters')?.addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-lib-stage-filter]');
+    if (!chip) return;
+    libStageFilter = chip.getAttribute('data-lib-stage-filter') || 'all';
+    document.querySelectorAll('#lib-stage-filters .lib-stage-chip').forEach((c) => {
+      c.classList.toggle('is-active', c === chip);
+    });
+    renderLibraryList();
+  });
+  document.getElementById('lib-subject-filter')?.addEventListener('change', (e) => {
+    libSubjectFilter = e.target.value || 'all';
+    renderLibraryList();
+  });
+
+  document.getElementById('lib-items-host')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-lib-act]');
+    if (!btn) return;
+    const act = btn.getAttribute('data-lib-act');
+    const id = btn.getAttribute('data-lib-id');
+    const kind = btn.getAttribute('data-lib-kind');
+    const studio = btn.getAttribute('data-lib-studio') || 'basic';
+    const stage = btn.getAttribute('data-lib-stage') || 'primary';
+
+    if (act === 'open-q') {
+      window.EXA_RETURN_VIEW = 'view-library';
+      loadQuestionItemIntoStudio(id, kind, studio, stage);
+      if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-' + studio);
+      return;
+    }
+
+    if (act === 'print-q') {
+      loadQuestionItemIntoStudio(id, kind, studio, stage);
+      if (typeof window.exaSetExportModel === 'function') window.exaSetExportModel(studio);
+      if (typeof window.exaOpenShareModal === 'function') window.exaOpenShareModal();
+      return;
+    }
+
+    if (act === 'make-ans') {
+      window.EXA_ACTIVE_STAGE = stage;
+      window.EXA_RETURN_VIEW = 'view-library';
+      const allQ = collectAllCreatedQuestions();
+      const found = allQ.find((x) => x.id === id);
+      if (found && found.state) {
+        const mirrored = buildMirroredAnswerStateFromExam(studio, found.state, stage);
+        openAnswersStudio(null, mirrored, 'preview');
+        toast('تم إنشاء ورقة أجوبة مطابقة لهذه الأسئلة');
+      }
+      return;
+    }
+
+    if (act === 'del-q') {
+      openEf10Confirm('هل أنت متأكد من حذف ورقة الأسئلة هذه من المكتبة؟', () => {
+        const arch = readJson(EXAM_ARCHIVE_KEY, []).filter((x) => x.id !== id);
+        writeJson(EXAM_ARCHIVE_KEY, arch);
+        renderLibraryList();
+        refreshLibraryCounts();
+        toast('تم حذف ورقة الأسئلة من المكتبة');
+      });
+      return;
+    }
+
+    if (act === 'open-a') {
+      window.EXA_ACTIVE_STAGE = stage;
+      window.EXA_RETURN_VIEW = 'view-library';
+      const allA = collectAllCreatedAnswers();
+      const found = allA.find((x) => x.id === id);
+      if (found && found.state) {
+        openAnswersStudio(null, found.state, 'preview');
+      }
+      return;
+    }
+
+    if (act === 'print-a') {
+      window.EXA_ACTIVE_STAGE = stage;
+      const allA = collectAllCreatedAnswers();
+      const found = allA.find((x) => x.id === id);
+      if (found && found.state) {
+        saveAnsState(found.state, stage);
+        renderAnswersPaper();
+        if (typeof window.exaSetExportModel === 'function') window.exaSetExportModel('answers');
+        if (typeof window.exaOpenShareModal === 'function') window.exaOpenShareModal();
+      }
+      return;
+    }
+
+    if (act === 'clone-a') {
+      const allA = collectAllCreatedAnswers();
+      const found = allA.find((x) => x.id === id);
+      if (found && found.state) {
+        openAnsCloneModal(found.state, (cloned, vType) => {
+          renderLibraryList();
+          refreshLibraryCounts();
+          toast(vType === 'second' ? 'تمت إضافة نسخة الدور الثاني إلى المكتبة' : 'تمت إضافة نموذج B إلى المكتبة');
+        });
+      }
+      return;
+    }
+
+    if (act === 'del-a') {
+      openEf10Confirm('هل أنت متأكد من حذف ورقة الأجوبة هذه من المكتبة؟', () => {
+        const arch = readJson(ANS_ARCHIVE_KEY, []).filter((x) => x.id !== id);
+        writeJson(ANS_ARCHIVE_KEY, arch);
+        renderLibraryList();
+        refreshLibraryCounts();
+        toast('تم حذف ورقة الأجوبة');
+      });
+    }
+  });
+
+  /* --- MOD-10.0.2: Automatic Total Marks Sum Checker Across All 6 Question Studios + Answers --- */
+  const TARGET_MARKS_KEY = 'exaform_v10_target_marks_v1';
+  let activeTargetMarksStudio = 'basic';
+
+  function parseNumericMark(raw) {
+    if (raw === null || raw === undefined) return 0;
+    const norm = String(raw)
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/،/g, '.');
+    const m = norm.match(/\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : 0;
+  }
+
+  function getTargetTotalMarks(studioKey) {
+    const map = readJson(TARGET_MARKS_KEY, {});
+    const k = (studioKey || 'basic') + '__' + (window.EXA_ACTIVE_STAGE || 'primary');
+    const val = parseFloat(map[k]);
+    return (val && val > 0) ? val : 100;
+  }
+  function setTargetTotalMarks(studioKey, val) {
+    const map = readJson(TARGET_MARKS_KEY, {});
+    const k = (studioKey || 'basic') + '__' + (window.EXA_ACTIVE_STAGE || 'primary');
+    map[k] = val;
+    writeJson(TARGET_MARKS_KEY, map);
+  }
+
+  function computeStudioMarksSum(studioKey) {
+    let st = null;
+    if (studioKey === 'answers') {
+      st = loadAnsState();
+    } else if (typeof window.exaGetLiveStudioState === 'function') {
+      st = window.exaGetLiveStudioState(studioKey);
+    }
+    if (!st || !Array.isArray(st.questions)) return { sum: 0, count: 0, withMarks: 0, useAr: true };
+    let sum = 0;
+    let withMarks = 0;
+    st.questions.forEach((q) => {
+      if (!q) return;
+      let val = 0;
+      if (q.marks !== undefined && String(q.marks).trim() !== '') val = parseNumericMark(q.marks);
+      else if (q.mark !== undefined && String(q.mark).trim() !== '') val = parseNumericMark(q.mark);
+      else if (q.score !== undefined && String(q.score).trim() !== '') val = parseNumericMark(q.score);
+      else if (q.degree !== undefined && String(q.degree).trim() !== '') val = parseNumericMark(q.degree);
+      if (val > 0) {
+        sum += val;
+        withMarks += 1;
+      }
+    });
+    sum = Math.round(sum * 100) / 100;
+    const isEn = studioKey === 'english' || !!st.isEn;
+    const useAr = !isEn && (st.useArabicDigits !== false);
+    return { sum, count: st.questions.length, withMarks, useAr };
+  }
+
+  const MARKS_HOST_MAP = [
+    { key: 'basic', viewId: 'view-basic', paperId: 'exam-paper' },
+    { key: 'math', viewId: 'view-math', paperId: 'math-exam-paper' },
+    { key: 'english', viewId: 'view-english', paperId: 'eng-exam-paper' },
+    { key: 'science', viewId: 'view-science', paperId: 'sci-exam-paper' },
+    { key: 'chemistry', viewId: 'view-chemistry', paperId: 'chem-exam-paper' },
+    { key: 'physics', viewId: 'view-physics', paperId: 'phys-exam-paper' },
+    { key: 'answers', viewId: 'view-answers', paperId: 'ans-exam-paper' }
+  ];
+
+  function ensureMarksPill(entry) {
+    const view = document.getElementById(entry.viewId);
+    if (!view) return null;
+    const host = entry.key === 'answers'
+      ? view.querySelector('.ans-preview-bar-group')
+      : view.querySelector('.preview-toolbar-left');
+    if (!host) return null;
+    let pill = host.querySelector(`.ef10-marks-pill[data-marks-studio="${entry.key}"]`);
+    if (!pill) {
+      pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'ef10-marks-pill is-neutral';
+      pill.setAttribute('data-marks-studio', entry.key);
+      pill.title = 'اضغط لتحديد الدرجة الكلية المعتمدة للتدقيق';
+      pill.addEventListener('click', () => {
+        activeTargetMarksStudio = entry.key;
+        const inp = document.getElementById('ef10TargetMarksInput');
+        if (inp) inp.value = String(getTargetTotalMarks(entry.key));
+        document.getElementById('ef10TargetMarksModal')?.classList.add('is-open');
+      });
+      host.appendChild(pill);
+    }
+    return pill;
+  }
+
+  function updateMarksAuditForStudio(studioKey) {
+    const list = studioKey
+      ? MARKS_HOST_MAP.filter((x) => x.key === studioKey)
+      : MARKS_HOST_MAP;
+    list.forEach((entry) => {
+      const pill = ensureMarksPill(entry);
+      if (!pill) return;
+      const info = computeStudioMarksSum(entry.key);
+      const target = getTargetTotalMarks(entry.key);
+      const fmtN = (v) => info.useAr ? toAr(v) : String(v);
+      pill.classList.remove('is-ok', 'is-warn', 'is-neutral');
+      if (info.withMarks === 0) {
+        pill.classList.add('is-neutral');
+        pill.textContent = `الدرجات: ${fmtN(0)} / ${fmtN(target)}`;
+      } else if (Math.abs(info.sum - target) < 0.001) {
+        pill.classList.add('is-ok');
+        pill.textContent = `المجموع: ${fmtN(info.sum)} / ${fmtN(target)} ✓`;
+      } else if (info.sum < target) {
+        const diff = Math.round((target - info.sum) * 100) / 100;
+        pill.classList.add('is-warn');
+        pill.textContent = `المجموع: ${fmtN(info.sum)} / ${fmtN(target)} (ناقص ${fmtN(diff)})`;
+      } else {
+        const diff = Math.round((info.sum - target) * 100) / 100;
+        pill.classList.add('is-warn');
+        pill.textContent = `المجموع: ${fmtN(info.sum)} / ${fmtN(target)} (زيادة ${fmtN(diff)})`;
+      }
+    });
+  }
+  window.exaUpdateMarksAudit = updateMarksAuditForStudio;
+
+  // Wire Target Marks modal controls
+  function closeTargetMarksModal() {
+    document.getElementById('ef10TargetMarksModal')?.classList.remove('is-open');
+  }
+  document.getElementById('ef10TargetMarksClose')?.addEventListener('click', closeTargetMarksModal);
+  document.getElementById('ef10TargetMarksCancel')?.addEventListener('click', closeTargetMarksModal);
+  document.getElementById('ef10TargetMarksModal')?.addEventListener('click', (e) => { if (e.target.id === 'ef10TargetMarksModal') closeTargetMarksModal(); });
+  document.querySelectorAll('[data-ef10-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById('ef10TargetMarksInput');
+      if (inp) inp.value = btn.getAttribute('data-ef10-target') || '100';
+    });
+  });
+  document.getElementById('ef10TargetMarksSave')?.addEventListener('click', () => {
+    const inp = document.getElementById('ef10TargetMarksInput');
+    const v = parseFloat(inp?.value || '100');
+    if (!v || v <= 0) { toast('يرجى إدخال درجة كلية صحيحة'); return; }
+    setTargetTotalMarks(activeTargetMarksStudio, v);
+    closeTargetMarksModal();
+    updateMarksAuditForStudio(activeTargetMarksStudio);
+    toast('تم تحديث الدرجة الكلية للتدقيق إلى ' + toAr(v));
+  });
+
+  // Reactive MutationObservers on all 6 Question papers so marks audit updates live
+  MARKS_HOST_MAP.filter((x) => x.key !== 'answers').forEach((entry) => {
+    const paperEl = document.getElementById(entry.paperId);
+    if (!paperEl || typeof MutationObserver === 'undefined') return;
+    let tmr = null;
+    const mo = new MutationObserver(() => {
+      clearTimeout(tmr);
+      tmr = setTimeout(() => updateMarksAuditForStudio(entry.key), 90);
+    });
+    mo.observe(paperEl, { childList: true, subtree: true, characterData: true });
+  });
+  setTimeout(() => updateMarksAuditForStudio(), 300);
+  /* === [MOD-10.0.2 - MOD-10.0.5 END] === */
+  window.exaRefreshLibrary = function () {
+    refreshLibraryCounts();
+    if (libCurrentCat) renderLibraryList();
+  };
+  /* === [MOD-9.9.10 START] Refresh Library & Answers After Backup Import === */
+  document.getElementById('ef93InpImportBackup')?.addEventListener('change', () => {
+    setTimeout(() => {
+      refreshLibraryCounts();
+      if (libCurrentCat) renderLibraryList();
+      syncAnsSigButtons();
+      syncAllStudioSigButtons();
+      renderAnswersPaper();
+    }, 350);
+  });
+  /* === [MOD-9.9.10 END] === */
+  /* === [MOD-9.8.8 END] === */
+
+  /* === [MOD-9.5.1 - MOD-9.5.3 & MOD-9.8.1 - MOD-9.8.8 END] === */
 
   syncCompactTileBadges();
 })();
