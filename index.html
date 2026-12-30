@@ -13425,7 +13425,7 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
   cursor: pointer;
 }
 
-/* Print preview container inside Answer Key / Examiner Sheet */
+/* Print preview container inside Answer Key */
 .ef93-a4-preview {
   background: #ffffff;
   color: #111827;
@@ -13453,6 +13453,265 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
   text-align: center;
 }
 /* === [MOD-9.3.1 - MOD-9.3.9 END] === */
+
+/* === [MOD-9.4.1 - MOD-9.4.4 START] Signature Click-Resize, Compact Settings Grid & Interactive Answers Studio === */
+.ef93-paper-sig-wrap {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 4px auto 0 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  border-radius: 6px;
+  padding: 2px 4px;
+  transition: outline 0.14s ease, background 0.14s ease;
+}
+.ef93-paper-sig-wrap:hover {
+  outline: 1.5px dashed #dc2626;
+  background: rgba(220, 38, 38, 0.05);
+}
+.ef93-paper-sig-img {
+  max-height: none !important;
+  width: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+.ef94-sig-pop {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9850;
+  width: min(340px, calc(100vw - 24px));
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.18));
+  border-radius: 18px;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.28);
+  padding: 12px 14px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  direction: rtl;
+}
+.ef94-sig-pop.is-open { display: flex; }
+
+/* Compact 2-Column Settings Small Tiles Grid (MOD-9.4.4) */
+.ef94-set-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.ef94-set-tile {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border-strong, rgba(15,23,42,0.11));
+  border-radius: 18px;
+  padding: 15px 12px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.05);
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+  color: var(--text-primary, #0f172a);
+}
+.ef94-set-tile:active { transform: scale(0.97); }
+.ef94-set-tile:hover { border-color: rgba(220, 38, 38, 0.35); }
+.ef94-set-tile-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+}
+.ef94-set-tile-ico.tone-blue { background: rgba(37,99,235,0.10); color: #2563eb; }
+.ef94-set-tile-ico.tone-emerald { background: rgba(5,150,105,0.10); color: #059669; }
+.ef94-set-tile-ico.tone-amber { background: rgba(217,119,6,0.10); color: #d97706; }
+.ef94-set-tile-ico.tone-violet { background: rgba(124,58,237,0.10); color: #7c3aed; }
+.ef94-set-tile-ico.tone-teal { background: rgba(13,148,136,0.10); color: #0d9488; }
+.ef94-set-tile-ico.tone-slate { background: rgba(71,85,105,0.10); color: #475569; }
+html[data-theme="dark"] .ef94-set-tile-ico.tone-slate { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+.ef94-set-tile-ico svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ef94-set-tile-title { font-size: 13px; font-weight: 800; line-height: 1.3; }
+.ef94-set-tile-sub { font-size: 11px; font-weight: 600; color: var(--text-secondary, #64748b); line-height: 1.3; }
+
+/* Settings Modal container holding each card cleanly */
+#ef94SettingsSheetHost .ef93-set-card {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+/* === Dedicated Interactive Answers Studio (#view-answers) — Matching Iraqi Official Answer Sheets === */
+#view-answers {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  background: transparent !important;
+}
+#view-answers.active { display: flex; }
+.ans-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px 4px;
+  max-width: 860px;
+  width: 100%;
+  margin: 0 auto;
+}
+.ans-stage-hint {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary, #64748b);
+  padding: 2px 12px 6px;
+}
+.ans-preview-wrap {
+  flex: 1 1 auto;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: 8px 10px 64px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background-color: var(--bg-page, #f3f5fa);
+}
+.ans-paper-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  background: #ffffff;
+  color: #000000;
+  padding: 10mm 11mm 12mm;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  border-radius: 3px;
+  direction: rtl;
+  font-family: 'Traditional Arabic', 'Amiri', 'Times New Roman', Tahoma, sans-serif;
+  font-size: 14pt;
+  line-height: 1.65;
+  position: relative;
+  box-sizing: border-box;
+  transform-origin: top center;
+}
+.ans-paper-header {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #000000;
+  font-weight: 800;
+  font-size: 13.5pt;
+  line-height: 1.45;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.ans-paper-header:hover { background: rgba(37, 99, 235, 0.05); }
+.ans-hdr-right { text-align: right; }
+.ans-hdr-center { text-align: center; }
+.ans-hdr-left { text-align: left; }
+.ans-q-row {
+  padding: 10px 4px 12px;
+  border-bottom: 1.3px solid #000000;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  position: relative;
+}
+.ans-q-row:last-child { border-bottom: none; }
+.ans-q-row:hover { background: rgba(220, 38, 38, 0.04); }
+.ans-q-head {
+  font-weight: 800;
+  font-size: 14.5pt;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ans-q-body {
+  padding-right: 14px;
+  font-weight: 700;
+}
+.ans-q-body.is-horiz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: center;
+}
+.ans-branch-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+.ans-branch-lbl {
+  font-weight: 800;
+  white-space: nowrap;
+  min-width: 26px;
+}
+.ans-branch-content {
+  flex: 1 1 auto;
+  font-weight: 700;
+}
+.ans-branch-content.is-horiz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  align-items: center;
+}
+.ans-boxed-val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 1px 10px;
+  border: 1.4px solid #000000;
+  font-weight: 800;
+  margin: 0 3px;
+}
+.ans-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.15;
+  margin: 0 5px;
+  font-weight: 800;
+}
+.ans-frac-top { border-bottom: 1.4px solid #000000; padding: 0 5px 1px; }
+.ans-frac-bot { padding: 1px 5px 0; }
+.ans-q-img {
+  margin-top: 6px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.ans-paper-footer {
+  margin-top: 18px;
+  padding-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+.ans-sig-box {
+  text-align: center;
+  font-weight: 800;
+  font-size: 13pt;
+  min-width: 150px;
+}
+/* === [MOD-9.4.1 - MOD-9.4.4 END] === */
 </style>
   <!-- === [MOD-7.4.5 START] PWA & iOS Standalone Meta Tags === -->
   <!-- === [MOD-7.8.1 START] Edge-to-Edge iOS Standalone Status Bar & Dynamic Theme Color === -->
@@ -13552,7 +13811,7 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.3)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v9.4)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -13591,11 +13850,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -13709,11 +13968,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-8.8.11 START] Remove Duplicate Stage Name in Topbar === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span><!-- === [MOD-8.8.11 END] === -->
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -13835,6 +14094,22 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
           <span class="tile-title" id="stage-tile-physics-title">نموذج الفيزياء</span>
           <span class="tile-sub" id="stage-tile-physics-sub">قوانين ودوائر الفيزياء</span>
         </button>
+
+        <!-- === [MOD-9.4.3 START] Dedicated Answers Sheet Tile (Available in All 3 Stages) === -->
+        <button type="button" class="app-tile" id="tile-open-answers" data-studio-view="view-answers">
+          <div class="tile-icon-circle tone-emerald">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 7h18l8 8v24a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z"/>
+              <path d="M30 7v8h8"/>
+              <line x1="14" y1="21" x2="34" y2="21"/>
+              <line x1="14" y1="28" x2="34" y2="28"/>
+              <path d="M15 35l3.5 3.5L26 31" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <span class="tile-title" id="stage-tile-answers-title">الأجوبة</span>
+          <span class="tile-sub" id="stage-tile-answers-sub">إنشاء أوراق الأجوبة</span>
+        </button>
+        <!-- === [MOD-9.4.3 END] === -->
       </div>
     </div>
   </section>
@@ -13856,11 +14131,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -13888,58 +14163,104 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
 
     <div class="home-view-body">
       <!-- === [MOD-7.4.1 START] KADRO-Parity Settings & Organization in ExaForm Identity === -->
-      <div class="settings-hub-wrap">
-        <div class="ef-set-card">
-          <div class="ef-set-section">
-            <div class="ef-set-row">
-              <div class="ef-set-ico">
-                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-              </div>
-              <div class="ef-set-info">
-                <div class="ef-set-name">الحساب وتبديل المستخدم</div>
-                <div class="ef-set-desc">تسجيل الخروج وتبديل الحساب</div>
-              </div>
-            </div>
-            <div class="ef-acct-pill">
-              <span class="ef-acct-user" id="efSetAcctUser">—</span>
-              <span class="ef-acct-rem" id="efSetAcctRem">—</span>
-            </div>
-            <button type="button" class="ef-btn-danger-soft" id="btnSwitchAccount">
-              <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-              تسجيل الخروج والدخول بحساب آخر
-            </button>
+      <div class="settings-hub-wrap" style="max-width:580px;width:100%;margin:0 auto;">
+        <!-- === [MOD-9.4.4 START] Compact 2-Column Small Settings Cards Grid === -->
+        <div class="ef94-set-tiles" id="ef94SettingsTilesGrid">
+          <button type="button" class="ef94-set-tile" data-set-card="account">
+            <span class="ef94-set-tile-ico tone-emerald">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">الحساب والاشتراك</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubAcct">نشط</span>
+          </button>
 
-            <!-- === [MOD-9.2.4] Removed notifications toggle row from Settings === -->
+          <button type="button" class="ef94-set-tile" data-set-card="profile">
+            <span class="ef94-set-tile-ico tone-blue">
+              <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">المدرسة والمعلم</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubProfile">البيانات الافتراضية</span>
+          </button>
 
-            <div id="efBgBatteryRow" class="ef-notif-status-row" style="display:none;">
-              <div style="text-align:right;min-width:0;flex:1;">
-                <div class="ef-notif-title">إشعارات الخلفية (والتطبيق مغلق)</div>
-                <div class="ef-notif-sub" id="efBgBatteryStatus">السماح بالعمل دون قيود توفير البطارية</div>
-              </div>
-              <button type="button" id="btnBgBatteryAndroid" class="ef-sys-btn-primary" style="width:auto;min-height:38px;padding:8px 14px;font-size:11.5px;white-space:nowrap;">تفعيل</button>
-            </div>
-          </div>
+          <button type="button" class="ef94-set-tile" data-set-card="typography">
+            <span class="ef94-set-tile-ico tone-violet">
+              <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">الخط والأرقام والتذييل</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubFont">13 pt • ١٢٣</span>
+          </button>
 
-          <!-- === [MOD-9.3.9 START] Complete 9-Item Live Settings Suite === -->
-          <div class="ef93-set-grid" id="ef93SettingsRoot">
-            <!-- 1. Subscription Details + Quick WhatsApp Renewal -->
+          <button type="button" class="ef94-set-tile" data-set-card="signature">
+            <span class="ef94-set-tile-ico">
+              <svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">التوقيع الإلكتروني</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubSig">غير مفعل</span>
+          </button>
+
+          <button type="button" class="ef94-set-tile" data-set-card="turnover">
+            <span class="ef94-set-tile-ico tone-amber">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">عبارة اقلب الورقة</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubTurn">مفعّلة</span>
+          </button>
+
+          <button type="button" class="ef94-set-tile" data-set-card="theme">
+            <span class="ef94-set-tile-ico tone-teal">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">المظهر</span>
+            <span class="ef94-set-tile-sub" id="ef94TileSubTheme">فاتح</span>
+          </button>
+
+          <button type="button" class="ef94-set-tile" data-set-card="library">
+            <span class="ef94-set-tile-ico tone-blue">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">الأرشيف وبنك الأسئلة</span>
+            <span class="ef94-set-tile-sub">الامتحانات والأسئلة</span>
+          </button>
+
+          <button type="button" class="ef94-set-tile" data-set-card="backup">
+            <span class="ef94-set-tile-ico tone-slate">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </span>
+            <span class="ef94-set-tile-title">النسخ الاحتياطي والذاكرة</span>
+            <span class="ef94-set-tile-sub">تصدير واستعادة</span>
+          </button>
+        </div>
+
+        <!-- Hidden storage pool for the 8 setting sections (mounted live into #ef94SettingsSheetHost on tap) -->
+        <div id="ef94SettingsPool" style="display:none;">
+          <div data-pool-card="account" data-pool-title="الحساب والاشتراك">
             <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">حالة الاشتراك والتجديد</span>
-                <span class="ef93-badge" id="ef93SubStatusBadge">نشط</span>
+              <div class="ef-acct-pill">
+                <span class="ef-acct-user" id="efSetAcctUser">—</span>
+                <span class="ef-acct-rem" id="efSetAcctRem">—</span>
               </div>
               <div class="ef93-item-row" style="font-size:12.5px;color:var(--text-secondary);">
                 <span>تاريخ الانتهاء: <strong id="ef93SubExpiryDate" style="color:var(--text-primary);">—</strong></span>
                 <span>المتبقي: <strong id="ef93SubDaysLeft" style="color:var(--text-primary);">—</strong></span>
+                <span class="ef93-badge" id="ef93SubStatusBadge">نشط</span>
               </div>
               <a class="ef93-btn is-success" id="ef93BtnRenewWa" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">تجديد الاشتراك عبر واتساب</a>
-            </div>
-
-            <!-- 2. Default School & Teacher Profile -->
-            <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">البيانات الافتراضية للمعلم والمدرسة</span>
+              <button type="button" class="ef-btn-danger-soft" id="btnSwitchAccount">
+                <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                تسجيل الخروج والدخول بحساب آخر
+              </button>
+              <div id="efBgBatteryRow" class="ef-notif-status-row" style="display:none;">
+                <div style="text-align:right;min-width:0;flex:1;">
+                  <div class="ef-notif-title">إشعارات الخلفية</div>
+                  <div class="ef-notif-sub" id="efBgBatteryStatus">السماح بالعمل دون قيود توفير البطارية</div>
+                </div>
+                <button type="button" id="btnBgBatteryAndroid" class="ef-sys-btn-primary" style="width:auto;min-height:38px;padding:8px 14px;font-size:11.5px;white-space:nowrap;">تفعيل</button>
               </div>
+            </div>
+          </div>
+
+          <div data-pool-card="profile" data-pool-title="البيانات الافتراضية للمعلم والمدرسة">
+            <div class="ef93-set-card">
               <div class="ef93-grid-2">
                 <div>
                   <label class="ef93-label" for="ef93DefAdmin">الإدارة / المديرية</label>
@@ -13965,12 +14286,10 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
               </div>
               <button type="button" class="ef93-btn is-primary" id="ef93BtnApplyDefaultsNow">حفظ وتطبيق على جميع النماذج</button>
             </div>
+          </div>
 
-            <!-- 3. Default Paper Font & Size -->
+          <div data-pool-card="typography" data-pool-title="الخط والأرقام وعبارة التذييل">
             <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">نوع الخط وحجمه الافتراضي</span>
-              </div>
               <div class="ef93-grid-2">
                 <div>
                   <label class="ef93-label" for="ef93DefFont">خط ورقة الأسئلة</label>
@@ -13986,50 +14305,38 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
                   <input type="range" id="ef93DefFontSize" min="11" max="18" step="1" value="13" style="width:100%;accent-color:#dc2626;" />
                 </div>
               </div>
+              <div>
+                <label class="ef93-label">نمط الأرقام الافتراضي</label>
+                <div class="ef93-seg is-2" id="ef93DefDigitsSeg">
+                  <button type="button" class="ef93-seg-btn is-active" data-digits="indian">الأرقام الهندية (١٢٣)</button>
+                  <button type="button" class="ef93-seg-btn" data-digits="arabic">الأرقام العربية (123)</button>
+                </div>
+              </div>
+              <div>
+                <label class="ef93-label" for="ef93DefWishes">العبارة الافتراضية لذيل الورقة</label>
+                <input type="text" class="ef93-input" id="ef93DefWishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية" />
+              </div>
             </div>
+          </div>
 
-            <!-- 4. Default Digit Style -->
+          <div data-pool-card="signature" data-pool-title="التوقيع الإلكتروني">
             <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">نمط الأرقام الافتراضي</span>
-              </div>
-              <div class="ef93-seg is-2" id="ef93DefDigitsSeg">
-                <button type="button" class="ef93-seg-btn is-active" data-digits="indian">الأرقام الهندية (١٢٣)</button>
-                <button type="button" class="ef93-seg-btn" data-digits="arabic">الأرقام العربية (123)</button>
-              </div>
-            </div>
-
-            <!-- 5. Default Footer Wishes Phrase -->
-            <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">العبارة الافتراضية لذيل الورقة</span>
-              </div>
-              <input type="text" class="ef93-input" id="ef93DefWishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية" />
-            </div>
-
-            <!-- 6. Electronic Signature -->
-            <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">التوقيع الإلكتروني في ذيل الورقة</span>
-              </div>
               <div class="ef93-toggle-row">
-                <label for="ef93SigEnabled" style="font-size:12.5px;font-weight:700;">إظهار التوقيع تلقائياً في الورقة</label>
+                <label for="ef93SigEnabled" style="font-size:12.5px;font-weight:700;">إظهار التوقيع تحت اسم المعلم</label>
                 <input type="checkbox" id="ef93SigEnabled" />
               </div>
               <div id="ef93SigPreviewBox" style="display:none;text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:8px;">
-                <img id="ef93SigPreviewImg" alt="التوقيع" style="max-height:52px;width:auto;" />
+                <img id="ef93SigPreviewImg" alt="التوقيع" style="max-height:56px;width:auto;" />
               </div>
               <div class="ef93-item-row">
                 <button type="button" class="ef93-btn is-primary" id="ef93BtnOpenSigFromSettings">رسم أو رفع توقيع</button>
                 <button type="button" class="ef93-btn is-danger" id="ef93BtnClearSigFromSettings">حذف التوقيع</button>
               </div>
             </div>
+          </div>
 
-            <!-- 7. Turn-Over Footer Settings -->
+          <div data-pool-card="turnover" data-pool-title="إعدادات عبارة اقلب الورقة">
             <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">إعدادات عبارة «اقلب الورقة»</span>
-              </div>
               <div class="ef93-toggle-row">
                 <label for="ef93TurnEnabled" style="font-size:12.5px;font-weight:700;">إظهار العبارة عند تعدد الصفحات</label>
                 <input type="checkbox" id="ef93TurnEnabled" checked />
@@ -14049,43 +14356,90 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
                 <input type="range" id="ef93TurnSize" min="10" max="16" step="1" value="12" style="width:100%;accent-color:#dc2626;" />
               </div>
             </div>
+          </div>
 
-            <!-- 8. Default Theme -->
+          <div data-pool-card="theme" data-pool-title="المظهر الافتراضي">
             <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">المظهر الافتراضي</span>
-              </div>
               <div class="ef93-seg" id="ef93DefThemeSeg">
                 <button type="button" class="ef93-seg-btn is-active" data-theme-mode="light">فاتح</button>
                 <button type="button" class="ef93-seg-btn" data-theme-mode="dark">داكن</button>
                 <button type="button" class="ef93-seg-btn" data-theme-mode="auto">تلقائي (النظام)</button>
               </div>
             </div>
+          </div>
 
-            <!-- 9. Archive, Full Backup & Clear Cache -->
+          <div data-pool-card="library" data-pool-title="الأرشيف وبنك الأسئلة">
             <div class="ef93-set-card">
-              <div class="ef93-set-head">
-                <span class="ef93-set-title">الأرشيف والنسخ الاحتياطي والذاكرة</span>
-              </div>
-              <div class="ef93-grid-2">
-                <button type="button" class="ef93-btn" id="ef93BtnOpenArchiveSettings">أرشيف الامتحانات السابقة</button>
-                <button type="button" class="ef93-btn" id="ef93BtnOpenBankSettings">بنك الأسئلة الشخصي</button>
-                <button type="button" class="ef93-btn is-primary" id="ef93BtnExportBackup">تصدير نسخة احتياطية شاملة</button>
-                <button type="button" class="ef93-btn" id="ef93BtnImportBackup">استيراد نسخة احتياطية</button>
-              </div>
+              <button type="button" class="ef93-btn is-primary" id="ef93BtnOpenArchiveSettings">أرشيف الامتحانات السابقة</button>
+              <button type="button" class="ef93-btn" id="ef93BtnOpenBankSettings">بنك الأسئلة الشخصي</button>
+            </div>
+          </div>
+
+          <div data-pool-card="backup" data-pool-title="النسخ الاحتياطي والذاكرة">
+            <div class="ef93-set-card">
+              <button type="button" class="ef93-btn is-primary" id="ef93BtnExportBackup">تصدير نسخة احتياطية شاملة</button>
+              <button type="button" class="ef93-btn" id="ef93BtnImportBackup">استيراد نسخة احتياطية</button>
               <input type="file" id="ef93InpImportBackup" accept=".json" style="display:none;" />
               <button type="button" class="ef93-btn is-danger" id="ef93BtnClearAllDrafts">مسح الذاكرة المؤقتة وتصفير المسودات</button>
             </div>
           </div>
-          <!-- === [MOD-9.3.9 END] === -->
-                    <!-- === [MOD-9.0.8 START] Removed 3 Bottom Settings Meta Chips === -->
-          <!-- === [MOD-9.0.8 END] === -->
         </div>
+        <!-- === [MOD-9.4.4 END] === -->
       </div>
       <!-- === [MOD-7.4.1 END] === -->
     </div>
     </div>
   </section>
+  <!-- === [MOD-9.4.3 START] Dedicated Interactive Answers Sheet Studio View (Per Stage) === -->
+  <section id="view-answers" class="app-view">
+    <div class="home-header-wrap">
+      <header class="top-brand-bar">
+        <div class="brand-lockup">
+          <button type="button" class="btn-float btn-sm" id="btn-back-from-answers" title="رجوع" style="padding:6px 11px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            <span>رجوع</span>
+          </button>
+          <div class="em-brand-lockup" data-em-lockup="1">
+            <div class="em-logo-static"><svg viewBox="0 0 260 212" aria-hidden="true"><g fill="var(--em-deep)"><polygon points="48,18 85,18 102,48 48,48"/><polygon points="18,48 48,48 48,91 18,121"/><polygon points="18,121 48,121 48,164 18,164"/><polygon points="48,164 110,164 90,194 48,194"/><polygon points="147,18 205,18 205,48 164,48"/><polygon points="104,194 138,194 235,48 201,48"/></g><g fill="var(--em-bright)"><polygon points="18,48 48,18 48,48"/><polygon points="48,91 126,91 141,115 136,121 18,121"/><polygon points="18,164 48,164 48,194"/><polygon points="99,18 133,18 168,78 150,106"/><polygon points="194,126 234,194 200,194 176,154"/><polygon points="205,18 235,48 205,48"/></g></svg></div>
+            <div class="em-brand-divider"></div>
+            <div class="em-slide-viewport">
+              <div class="em-slide-panel em-panel-name is-active">
+                <span class="brand-name">الأجوبة</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
+              </div>
+              <div class="em-slide-panel em-panel-clock" aria-hidden="true">
+                <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="top-bar-actions">
+          <button type="button" class="btn-float btn-sm" id="ans-btn-digits" title="تبديل نمط الأرقام">١٢٣</button>
+          <button type="button" class="btn-float btn-primary btn-sm" id="ans-btn-print">طباعة / PDF</button>
+          <button type="button" class="btn-float btn-icon" id="btn-theme-toggle-answers" title="تبديل المظهر الفاتح والداكن">
+            <svg class="theme-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+            <svg class="theme-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <div class="ans-toolbar">
+      <button type="button" class="ef93-tool-chip is-accent" id="ans-btn-add-q">+ إضافة سؤال</button>
+      <button type="button" class="ef93-tool-chip" id="ans-btn-edit-hdr">تعديل الترويسة</button>
+      <button type="button" class="ef93-tool-chip" id="ans-btn-import-exam">جلب من ورقة الامتحان</button>
+      <button type="button" class="ef93-tool-chip" id="ans-btn-prefix-mode">نمط: ج س١</button>
+      <button type="button" class="ef93-tool-chip" id="ans-btn-reset">تصفير</button>
+    </div>
+    <div class="ans-stage-hint">اضغط مباشرة على الترويسة أو أي سؤال في الورقة أدناه لكتابة الإجابة وتنسيقها</div>
+
+    <div class="ans-preview-wrap" id="ans-preview-wrap">
+      <div class="ans-paper-sheet" id="ans-exam-paper"></div>
+    </div>
+  </section>
+  <!-- === [MOD-9.4.3 END] === -->
+
   <!-- === [MOD-7.1.6 END] === -->
 
   <!-- === [MOD-1.4.4 START] Basic Model Sub-View (Existing Full Exam Engine) === -->
@@ -14108,11 +14462,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -14609,11 +14963,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -15088,11 +15442,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -15540,11 +15894,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -15856,11 +16210,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -16159,11 +16513,11 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v9.3</span>
+                <span class="brand-sub">ExaForm &bull; v9.4</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v9.3</span>
+                <span class="em-clk-sub">EXAFORM &bull; v9.4</span>
               </div>
             </div>
           </div>
@@ -16658,14 +17012,10 @@ html[data-theme="dark"] .ef93-badge { background: rgba(96,165,250,0.18); color: 
           <span class="row-main">حفظ أو مشاركة كصورة PNG</span>
           <span class="row-sub">صورة جاهزة للإرسال والطباعة</span>
         </button>
-        <!-- === [MOD-9.3.10 START] Answer Key & Examiner Score Sheet Actions in Print/Share Modal === -->
+        <!-- === [MOD-9.3.10 START] Answer Key Action in Print/Share Modal === -->
         <button type="button" class="picker-row-btn" id="ef93BtnShareAnswerKey">
           <span class="row-main">نموذج الإجابة للمصحح</span>
           <span class="row-sub">رقم السؤال والإجابة النموذجية والدرجة مباشرة بدون نص السؤال</span>
-        </button>
-        <button type="button" class="picker-row-btn" id="ef93BtnShareExaminerSheet">
-          <span class="row-main">ورقة الفاحص (سجل الدرجات)</span>
-          <span class="row-sub">جدول رصد درجات الطلاب مطابق لأسئلة الورقة الحالية</span>
         </button>
         <!-- === [MOD-9.3.10 END] === -->
         <button type="button" class="picker-row-btn" id="btn-action-browser-print">
@@ -39603,7 +39953,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      appVersion: 'v9.3',
+      appVersion: 'v9.4',
       fields: [
         {
           id: 'whatsapp',
@@ -40311,7 +40661,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.3' /* === [MOD-9.2.9 END] === */;
+  const /* === [MOD-9.2.9 START] === */ EF_APP_VERSION = '9.4' /* === [MOD-9.2.9 END] === */;
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -42082,43 +42432,6 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   </div>
 </div>
 
-<!-- Modal 6: Examiner Score Sheet / Grading Register -->
-<div class="ef93-modal-overlay" id="ef93ExaminerModal" role="dialog" aria-modal="true" aria-label="ورقة الفاحص">
-  <div class="ef93-modal-box is-wide">
-    <div class="ef93-modal-head">
-      <h3 class="ef93-modal-title">ورقة الفاحص (سجل الدرجات)</h3>
-      <button type="button" class="ef93-modal-close" data-ef93-close="ef93ExaminerModal">&times;</button>
-    </div>
-    <div class="ef93-modal-body">
-      <div class="ef93-grid-2">
-        <div>
-          <label class="ef93-label" for="ef93ExRows">عدد صفوف الطلاب</label>
-          <select class="ef93-select" id="ef93ExRows">
-            <option value="20">20 طالب</option>
-            <option value="25" selected>25 طالب</option>
-            <option value="30">30 طالب</option>
-            <option value="35">35 طالب</option>
-            <option value="40">40 طالب</option>
-          </select>
-        </div>
-        <div>
-          <label class="ef93-label" for="ef93ExTitle">عنوان السجل</label>
-          <input type="text" class="ef93-input" id="ef93ExTitle" value="ورقة الفاحص — سجل الدرجات" />
-        </div>
-      </div>
-      <div>
-        <label class="ef93-label" for="ef93ExNames">أسماء الطلاب (اختياري — اسم في كل سطر)</label>
-        <textarea class="ef93-textarea" id="ef93ExNames" placeholder="اتركه فارغاً لطباعة جدول جاهز للتعبئة اليدوية..."></textarea>
-      </div>
-      <div class="ef93-a4-preview" id="ef93ExPreviewHtml"></div>
-    </div>
-    <div class="ef93-modal-foot">
-      <button type="button" class="ef93-btn" data-ef93-close="ef93ExaminerModal">إغلاق</button>
-      <button type="button" class="ef93-btn is-primary" id="ef93BtnPrintExaminer">طباعة / حفظ PDF لورقة الفاحص</button>
-    </div>
-  </div>
-</div>
-
 <!-- Modal 7: Electronic Teacher Signature Pad -->
 <div class="ef93-modal-overlay" id="ef93SigModal" role="dialog" aria-modal="true" aria-label="التوقيع الإلكتروني">
   <div class="ef93-modal-box">
@@ -42467,22 +42780,25 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (!paper) return;
 
     const s = getSettings();
-    // 1. Electronic Signature inside footer
+    /* === [MOD-9.4.1 START] Signature Strictly Under Teacher Name + Tap to Resize === */
     paper.querySelectorAll('.ef93-paper-sig-wrap').forEach((n) => n.remove());
     if (s.sigEnabled && s.sigData) {
-      const footer = paper.querySelector('.paper-footer .paper-sig-box, .paper-footer .paper-signature, .paper-footer, .eng-footer-row');
-      if (footer) {
+      const sigHost = paper.querySelector('.paper-signature-box') || paper.querySelector('.eng-footer-teacher') || paper.querySelector('.ans-sig-box') || paper.querySelector('.paper-footer');
+      if (sigHost) {
         const wrap = document.createElement('div');
         wrap.className = 'ef93-paper-sig-wrap';
+        wrap.title = 'اضغط للتحكم بحجم التوقيع';
+        wrap.setAttribute('data-ef94-sig-tap', '1');
         const img = document.createElement('img');
         img.className = 'ef93-paper-sig-img';
         img.src = s.sigData;
-        img.style.maxHeight = (s.sigSize || 44) + 'px';
+        img.style.height = (s.sigSize || 44) + 'px';
         img.alt = '';
         wrap.appendChild(img);
-        footer.appendChild(wrap);
+        sigHost.appendChild(wrap);
       }
     }
+    /* === [MOD-9.4.1 END] === */
 
     // 2. Group A / B badge
     paper.querySelectorAll('.ef93-paper-group-badge').forEach((n) => n.remove());
@@ -42855,49 +43171,6 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
 
   /* --------------------------------------------------------------------------
-   * I. MOD-9.3.6: EXAMINER SCORE SHEET (ورقة الفاحص)
-   * -------------------------------------------------------------------------- */
-  function buildExaminerHtml() {
-    const sk = getActiveStudioKey();
-    const data = extractExamMetaAndQuestions(sk);
-    const h = data.header;
-    const count = parseInt(document.getElementById('ef93ExRows').value, 10) || 25;
-    const title = (document.getElementById('ef93ExTitle').value || 'ورقة الفاحص — سجل الدرجات').trim();
-    const names = (document.getElementById('ef93ExNames').value || '').split('\n').map((x) => x.trim()).filter(Boolean);
-    const qs = data.questions.length ? data.questions : [{ label: 'س١' }, { label: 'س٢' }, { label: 'س٣' }, { label: 'س٤' }, { label: 'س٥' }];
-    const rows = [];
-    for (let i = 0; i < count; i++) {
-      rows.push(`<tr>
-        <td class="center" style="width:32px;">${toArDigits(i + 1)}</td>
-        <td style="min-width:150px;">${esc(names[i] || '')}</td>
-        ${qs.map(() => '<td></td>').join('')}
-        <td style="width:60px;"></td>
-        <td style="width:90px;"></td>
-      </tr>`);
-    }
-    return `
-      <h2>${esc(title)}</h2>
-      <div class="meta">
-        <span>${esc(h.school)}</span>
-        <span>${esc(h.subject)} — ${esc(h.grade)}</span>
-        <span>${esc(h.examTitle)}</span>
-      </div>
-      <table>
-        <thead><tr>
-          <th>ت</th><th>اسم الطالب</th>
-          ${qs.map((q) => `<th>${esc(q.label)}</th>`).join('')}
-          <th>المجموع</th><th>ملاحظات</th>
-        </tr></thead>
-        <tbody>${rows.join('')}</tbody>
-      </table>
-      <div class="sig">توقيع الفاحص (${esc(h.role)}): ${esc(h.teacher)}</div>`;
-  }
-  function openExaminerModal() {
-    document.getElementById('ef93ExPreviewHtml').innerHTML = buildExaminerHtml();
-    openModal('ef93ExaminerModal');
-  }
-
-  /* --------------------------------------------------------------------------
    * J. MOD-9.3.7: ELECTRONIC SIGNATURE PAD
    * -------------------------------------------------------------------------- */
   let sigColor = '#0f172a';
@@ -42923,6 +43196,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       if (!sigDrawing) return;
       e.preventDefault();
       const p = getPos(e);
+      ctx.strokeStyle = sigColor;
       ctx.lineTo(p.x, p.y); ctx.stroke();
     };
     const end = () => { sigDrawing = false; };
@@ -43037,7 +43311,6 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         <button type="button" class="ef93-tool-chip" data-ef93-act="bank">بنك الأسئلة</button>
         <button type="button" class="ef93-tool-chip" data-ef93-act="archive">الأرشيف</button>
         <button type="button" class="ef93-tool-chip" data-ef93-act="img">إدراج صورة/جدول</button>
-        <button type="button" class="ef93-tool-chip" data-ef93-act="examiner">ورقة الفاحص</button>
         <button type="button" class="ef93-tool-chip" data-ef93-act="sig">التوقيع</button>
         <button type="button" class="ef93-tool-chip" data-ef93-act="shuffle">نسخة A / B</button>
         ${t.studio === 'basic' ? '<button type="button" class="ef93-tool-chip is-accent" data-ef93-act="arisl">قوالب العربي والإسلامية</button>' : ''}
@@ -43074,7 +43347,6 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       else if (act === 'bank') openBankModal();
       else if (act === 'archive') openArchiveModal();
       else if (act === 'img') openImgModal();
-      else if (act === 'examiner') openExaminerModal();
       else if (act === 'sig') openSigModal();
       else if (act === 'shuffle') openShuffleModal();
       else if (act === 'arisl') openArIslModal();
@@ -43085,11 +43357,6 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (sAk) sAk.addEventListener('click', () => {
       document.getElementById('btn-close-share')?.click();
       openAnswerKeyModal();
-    });
-    const sEx = document.getElementById('ef93BtnShareExaminerSheet');
-    if (sEx) sEx.addEventListener('click', () => {
-      document.getElementById('btn-close-share')?.click();
-      openExaminerModal();
     });
 
     // Settings live bindings
@@ -43167,7 +43434,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         const k = localStorage.key(i);
         if (k && k !== 'exaform_auth_session_v1') dump[k] = localStorage.getItem(k);
       }
-      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.3', exportedAt: new Date().toISOString(), data: dump }, null, 2);
+      const jsonStr = JSON.stringify({ app: 'ExaForm', version: '9.4', exportedAt: new Date().toISOString(), data: dump }, null, 2);
       const fname = 'ExaForm_Backup_' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
@@ -43433,24 +43700,33 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       toast('تم حذف صورة السؤال');
     });
 
-    // Examiner Score Sheet bindings
-    ['ef93ExRows', 'ef93ExTitle', 'ef93ExNames'].forEach((id) => {
-      document.getElementById(id)?.addEventListener('input', () => {
-        document.getElementById('ef93ExPreviewHtml').innerHTML = buildExaminerHtml();
-      });
-    });
-    document.getElementById('ef93BtnPrintExaminer')?.addEventListener('click', () => {
-      openPrintWindow('ورقة الفاحص', buildExaminerHtml(), false);
-    });
-
     // Signature Pad bindings
+    /* === [MOD-9.4.2 START] Working Blue/Black Ink + Live Recolor of Drawn Signature === */
+    function recolorSigCanvas(hexColor) {
+      const cvs = document.getElementById('ef93SigCanvas');
+      if (!cvs || !sigDirty) return;
+      const ctx = cvs.getContext('2d');
+      const r = parseInt(hexColor.slice(1, 3), 16);
+      const g = parseInt(hexColor.slice(3, 5), 16);
+      const bl = parseInt(hexColor.slice(5, 7), 16);
+      const idata = ctx.getImageData(0, 0, cvs.width, cvs.height);
+      const d = idata.data;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] > 12) {
+          d[i] = r; d[i + 1] = g; d[i + 2] = bl;
+        }
+      }
+      ctx.putImageData(idata, 0, 0);
+    }
     document.querySelectorAll('#ef93SigColorSeg .ef93-seg-btn').forEach((b) => {
       b.addEventListener('click', () => {
-        sigColor = b.getAttribute('data-scolor');
+        sigColor = b.getAttribute('data-scolor') || '#0f172a';
         document.querySelectorAll('#ef93SigColorSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
         b.classList.add('is-active');
+        recolorSigCanvas(sigColor);
       });
     });
+    /* === [MOD-9.4.2 END] === */
     document.getElementById('ef93SigSize')?.addEventListener('input', (e) => {
       document.getElementById('ef93SigSizeV').textContent = e.target.value;
     });
@@ -43573,6 +43849,663 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   else bindAll();
 })();
 /* === [MOD-9.3.1 - MOD-9.3.9 END] === */
+</script>
+
+<!-- === [MOD-9.4.1 - MOD-9.4.4 START] Signature Popover, Compact Settings Modal & Answers Studio Modals === -->
+<!-- Floating Signature Size Control Popover -->
+<div class="ef94-sig-pop" id="ef94SigPop" role="dialog" aria-label="التحكم بحجم التوقيع">
+  <div class="ef93-item-row">
+    <strong style="font-size:13px;">حجم التوقيع: <span id="ef94SigPopVal">44</span> px</strong>
+    <button type="button" class="ef93-modal-close" id="ef94SigPopClose" style="width:28px;height:28px;font-size:16px;">&times;</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <button type="button" class="ef93-btn" id="ef94SigDec" style="min-height:32px;padding:0 12px;">-</button>
+    <input type="range" id="ef94SigPopRange" min="24" max="96" step="2" value="44" style="flex:1;accent-color:#dc2626;" />
+    <button type="button" class="ef93-btn" id="ef94SigInc" style="min-height:32px;padding:0 12px;">+</button>
+  </div>
+  <div class="ef93-item-row">
+    <button type="button" class="ef93-btn" id="ef94SigPopEdit" style="flex:1;min-height:34px;font-size:12px;">تعديل التوقيع</button>
+    <button type="button" class="ef93-btn is-danger" id="ef94SigPopHide" style="min-height:34px;font-size:12px;">إخفاء</button>
+    <button type="button" class="ef93-btn is-primary" id="ef94SigPopDone" style="min-height:34px;font-size:12px;">تم</button>
+  </div>
+</div>
+
+<!-- Compact Settings Sheet Modal (MOD-9.4.4) -->
+<div class="ef93-modal-overlay" id="ef94SettingsSheetModal" role="dialog" aria-modal="true" aria-label="إعدادات">
+  <div class="ef93-modal-box">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title" id="ef94SettingsSheetTitle">الإعدادات</h3>
+      <button type="button" class="ef93-modal-close" id="ef94SettingsSheetClose">&times;</button>
+    </div>
+    <div class="ef93-modal-body" id="ef94SettingsSheetHost"></div>
+  </div>
+</div>
+
+<!-- Answers Studio: Header Editor Modal -->
+<div class="ef93-modal-overlay" id="ef94AnsHdrModal" role="dialog" aria-modal="true" aria-label="تعديل ترويسة ورقة الأجوبة">
+  <div class="ef93-modal-box">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title">تعديل ترويسة ورقة الأجوبة</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef94AnsHdrModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div class="ef93-grid-2">
+        <div>
+          <label class="ef93-label">سطر الإدارة (يمين)</label>
+          <input type="text" class="ef93-input" id="ansInpAdmin" value="إدارة" />
+        </div>
+        <div>
+          <label class="ef93-label">اسم المدرسة</label>
+          <input type="text" class="ef93-input" id="ansInpSchool" placeholder="مدرسة ..." />
+        </div>
+        <div>
+          <label class="ef93-label">عنوان الأجوبة (وسط)</label>
+          <input type="text" class="ef93-input" id="ansInpTitle" value="أجوبة امتحانات نصف السنة" />
+        </div>
+        <div>
+          <label class="ef93-label">العام الدراسي والدور</label>
+          <input type="text" class="ef93-input" id="ansInpYearRound" value="للعام الدراسي ٢٠٢٥ - ٢٠٢٦ / الدور الأول" />
+        </div>
+        <div>
+          <label class="ef93-label">الصف (يسار)</label>
+          <input type="text" class="ef93-input" id="ansInpGrade" value="الصف / السادس" />
+        </div>
+        <div>
+          <label class="ef93-label">المادة (يسار)</label>
+          <input type="text" class="ef93-input" id="ansInpSubject" value="المادة / العلوم" />
+        </div>
+        <div>
+          <label class="ef93-label">صفة المعلم / المدرس</label>
+          <input type="text" class="ef93-input" id="ansInpRole" value="معلم المادة" />
+        </div>
+        <div>
+          <label class="ef93-label">اسم المعلم / المدرس</label>
+          <input type="text" class="ef93-input" id="ansInpTeacher" placeholder="الاسم" />
+        </div>
+      </div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn" data-ef93-close="ef94AnsHdrModal">إلغاء</button>
+      <button type="button" class="ef93-btn is-primary" id="ansBtnSaveHdr">حفظ الترويسة</button>
+    </div>
+  </div>
+</div>
+
+<!-- Answers Studio: Tap-to-Edit Question Answer Modal -->
+<div class="ef93-modal-overlay" id="ef94AnsQModal" role="dialog" aria-modal="true" aria-label="تعديل إجابة السؤال">
+  <div class="ef93-modal-box is-wide">
+    <div class="ef93-modal-head">
+      <h3 class="ef93-modal-title" id="ansQModalTitle">تعديل إجابة السؤال</h3>
+      <button type="button" class="ef93-modal-close" data-ef93-close="ef94AnsQModal">&times;</button>
+    </div>
+    <div class="ef93-modal-body">
+      <div class="ef93-seg is-2" id="ansQModeSeg">
+        <button type="button" class="ef93-seg-btn is-active" data-qmode="direct">إجابة مباشرة</button>
+        <button type="button" class="ef93-seg-btn" data-qmode="branches">أفرع (أ / ب / ج)</button>
+      </div>
+      <div class="ef93-seg is-2" id="ansQLayoutSeg">
+        <button type="button" class="ef93-seg-btn is-active" data-qlayout="vertical">ترتيب عمودي</button>
+        <button type="button" class="ef93-seg-btn" data-qlayout="horizontal">ترتيب أفقي</button>
+      </div>
+
+      <!-- Direct answer editor -->
+      <div id="ansQDirectPane" style="display:flex;flex-direction:column;gap:8px;">
+        <div class="ef93-item-row">
+          <span class="ef93-label" style="margin:0;">نص الإجابة (كل سطر نقطة، استخدم [7000] لمربع و {5/10} لكسر)</span>
+          <div style="display:flex;gap:5px;">
+            <button type="button" class="ef93-tool-chip" id="ansInsBoxBtn">+ مربع [ ]</button>
+            <button type="button" class="ef93-tool-chip" id="ansInsFracBtn">+ كسر {بسط/مقام}</button>
+          </div>
+        </div>
+        <textarea class="ef93-textarea" id="ansQDirectText" style="min-height:110px;" placeholder="١- ...&#10;٢- ..."></textarea>
+      </div>
+
+      <!-- Branches editor -->
+      <div id="ansQBranchesPane" style="display:none;flex-direction:column;gap:8px;">
+        <div id="ansQBranchesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <button type="button" class="ef93-btn" id="ansBtnAddBranch">+ إضافة فرع</button>
+      </div>
+
+      <!-- Optional diagram/image inside this answer -->
+      <div class="ef93-item-card">
+        <div class="ef93-item-row">
+          <strong style="font-size:12px;">صورة أو رسم توضيحي للإجابة (اختياري)</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="ef93-btn" id="ansBtnPickQImg" style="min-height:32px;padding:4px 10px;font-size:11.5px;">إرفاق صورة</button>
+            <button type="button" class="ef93-btn is-danger" id="ansBtnDelQImg" style="min-height:32px;padding:4px 10px;font-size:11.5px;">حذف الصورة</button>
+          </div>
+          <input type="file" id="ansInpQImg" accept="image/*" style="display:none;" />
+        </div>
+        <img id="ansQImgPreview" style="display:none;max-height:120px;width:auto;margin:4px auto;border-radius:6px;border:1px solid #cbd5e1;" alt="" />
+      </div>
+    </div>
+    <div class="ef93-modal-foot">
+      <button type="button" class="ef93-btn is-danger" id="ansBtnDelQ">حذف السؤال</button>
+      <button type="button" class="ef93-btn" data-ef93-close="ef94AnsQModal">إلغاء</button>
+      <button type="button" class="ef93-btn is-primary" id="ansBtnSaveQ">حفظ الإجابة</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* === [MOD-9.4.1 - MOD-9.4.4 START] Signature Click-Resize, Compact Settings Tiles & Interactive Answers Studio === */
+(function () {
+  const DEFS_KEY = 'exaform_v93_settings_v1';
+  const ANS_KEY_BASE = 'exaform_answers_studio_v1';
+  const AR_LETTERS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
+
+  function readJson(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (_) { return fb; } }
+  function writeJson(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function toAr(s) { return String(s).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]); }
+  function toast(m) { if (typeof window.showToast === 'function') window.showToast(m); }
+
+  /* ------------------------------------------------------------------
+   * 1. MOD-9.4.1: Click Signature on Paper -> Live Resize Popover
+   * ------------------------------------------------------------------ */
+  const sigPop = document.getElementById('ef94SigPop');
+  const sigRange = document.getElementById('ef94SigPopRange');
+  const sigVal = document.getElementById('ef94SigPopVal');
+
+  function updateLiveSigSize(px) {
+    const clamped = Math.max(24, Math.min(96, parseInt(px, 10) || 44));
+    const s = readJson(DEFS_KEY, {});
+    s.sigSize = clamped;
+    writeJson(DEFS_KEY, s);
+    if (sigRange) sigRange.value = String(clamped);
+    if (sigVal) sigVal.textContent = String(clamped);
+    document.querySelectorAll('.ef93-paper-sig-img').forEach((im) => { im.style.height = clamped + 'px'; });
+  }
+
+  document.addEventListener('click', (e) => {
+    const tapped = e.target.closest('[data-ef94-sig-tap="1"]');
+    if (tapped && sigPop) {
+      e.preventDefault();
+      e.stopPropagation();
+      const s = readJson(DEFS_KEY, {});
+      updateLiveSigSize(s.sigSize || 44);
+      sigPop.classList.add('is-open');
+    }
+  });
+  sigRange?.addEventListener('input', (e) => updateLiveSigSize(e.target.value));
+  document.getElementById('ef94SigDec')?.addEventListener('click', () => updateLiveSigSize((+sigRange.value || 44) - 4));
+  document.getElementById('ef94SigInc')?.addEventListener('click', () => updateLiveSigSize((+sigRange.value || 44) + 4));
+  document.getElementById('ef94SigPopClose')?.addEventListener('click', () => sigPop.classList.remove('is-open'));
+  document.getElementById('ef94SigPopDone')?.addEventListener('click', () => sigPop.classList.remove('is-open'));
+  document.getElementById('ef94SigPopEdit')?.addEventListener('click', () => {
+    sigPop.classList.remove('is-open');
+    document.getElementById('ef93BtnOpenSigFromSettings')?.click();
+  });
+  document.getElementById('ef94SigPopHide')?.addEventListener('click', () => {
+    const s = readJson(DEFS_KEY, {});
+    s.sigEnabled = false;
+    writeJson(DEFS_KEY, s);
+    const chk = document.getElementById('ef93SigEnabled');
+    if (chk) chk.checked = false;
+    document.querySelectorAll('.ef93-paper-sig-wrap').forEach((n) => n.remove());
+    sigPop.classList.remove('is-open');
+    syncCompactTileBadges();
+    toast('تم إخفاء التوقيع من الورقة');
+  });
+
+  /* ------------------------------------------------------------------
+   * 2. MOD-9.4.4: Compact Settings Small Cards Grid Controller
+   * ------------------------------------------------------------------ */
+  let activePoolNode = null;
+  const setModal = document.getElementById('ef94SettingsSheetModal');
+  const setHost = document.getElementById('ef94SettingsSheetHost');
+  const setTitle = document.getElementById('ef94SettingsSheetTitle');
+  const setPool = document.getElementById('ef94SettingsPool');
+
+  function closeSettingsSheet() {
+    if (activePoolNode && setPool) {
+      setPool.appendChild(activePoolNode);
+      activePoolNode = null;
+    }
+    if (setModal) setModal.classList.remove('is-open');
+    syncCompactTileBadges();
+  }
+  function openSettingsCard(cardKey) {
+    if (!setPool || !setHost || !setModal) return;
+    if (activePoolNode) setPool.appendChild(activePoolNode);
+    const node = setPool.querySelector(`[data-pool-card="${cardKey}"]`);
+    if (!node) return;
+    activePoolNode = node;
+    setTitle.textContent = node.getAttribute('data-pool-title') || 'الإعدادات';
+    setHost.innerHTML = '';
+    setHost.appendChild(node);
+    setModal.classList.add('is-open');
+  }
+  function syncCompactTileBadges() {
+    const s = readJson(DEFS_KEY, {});
+    const sess = readJson('exaform_auth_session_v1', null);
+    const aSub = document.getElementById('ef94TileSubAcct');
+    if (aSub) aSub.textContent = sess && sess.username ? sess.username : 'الحساب';
+    const pSub = document.getElementById('ef94TileSubProfile');
+    if (pSub) pSub.textContent = s.school || 'البيانات الافتراضية';
+    const fSub = document.getElementById('ef94TileSubFont');
+    if (fSub) fSub.textContent = (s.fontSize || 13) + ' pt • ' + (s.digits === 'arabic' ? '123' : '١٢٣');
+    const sgSub = document.getElementById('ef94TileSubSig');
+    if (sgSub) sgSub.textContent = (s.sigEnabled && s.sigData) ? 'مفعّل' : 'غير مفعّل';
+    const tSub = document.getElementById('ef94TileSubTurn');
+    if (tSub) tSub.textContent = s.turnEnabled === false ? 'مخفية' : (s.turnTextAr || 'اقلب الورقة');
+    const thSub = document.getElementById('ef94TileSubTheme');
+    if (thSub) thSub.textContent = s.themeMode === 'dark' ? 'داكن' : (s.themeMode === 'auto' ? 'تلقائي' : 'فاتح');
+  }
+
+  document.getElementById('ef94SettingsTilesGrid')?.addEventListener('click', (e) => {
+    const tile = e.target.closest('[data-set-card]');
+    if (tile) openSettingsCard(tile.getAttribute('data-set-card'));
+  });
+  document.getElementById('ef94SettingsSheetClose')?.addEventListener('click', closeSettingsSheet);
+  setModal?.addEventListener('click', (e) => { if (e.target === setModal) closeSettingsSheet(); });
+  document.getElementById('tile-open-settings')?.addEventListener('click', () => setTimeout(syncCompactTileBadges, 100));
+
+  /* ------------------------------------------------------------------
+   * 3. MOD-9.4.3: Dedicated Interactive Answers Studio (#view-answers)
+   * ------------------------------------------------------------------ */
+  function ansStageKey() { return ANS_KEY_BASE + '__' + (window.EXA_ACTIVE_STAGE || 'primary'); }
+  function defaultAnswersState() {
+    const s = readJson(DEFS_KEY, {});
+    const st = window.EXA_ACTIVE_STAGE || 'primary';
+    const gradeDef = st === 'primary' ? 'الصف / السادس' : (st === 'intermediate' ? 'الصف / الثالث المتوسط' : 'الصف / السادس الإعدادي');
+    return {
+      admin: s.admin || 'إدارة',
+      school: s.school || 'مدرسة ...',
+      title: 'أجوبة امتحانات نصف السنة',
+      yearRound: 'للعام الدراسي ٢٠٢٥ - ٢٠٢٦ / الدور الأول',
+      grade: gradeDef,
+      subject: 'المادة / العلوم',
+      role: s.role || 'معلم المادة',
+      teacher: s.teacher || '',
+      prefixMode: 'gs', // 'gs' -> ج س١ /  OR 's' -> س١ /
+      useArabicDigits: s.digits !== 'arabic',
+      questions: [
+        { mode: 'direct', layout: 'vertical', text: '١- اكتب الإجابة النموذجية للسؤال الأول هنا...', branches: [], img: '' },
+        { mode: 'direct', layout: 'horizontal', text: '١- ....\n٢- ....\n٣- ....', branches: [], img: '' },
+        { mode: 'branches', layout: 'vertical', text: '', branches: [{ label: 'أ', text: 'إجابة الفرع أ...', layout: 'vertical' }, { label: 'ب', text: 'إجابة الفرع ب...', layout: 'vertical' }], img: '' },
+        { mode: 'direct', layout: 'vertical', text: 'إجابة السؤال الرابع...', branches: [], img: '' },
+        { mode: 'direct', layout: 'vertical', text: 'إجابة السؤال الخامس...', branches: [], img: '' }
+      ]
+    };
+  }
+  function loadAnsState() {
+    return Object.assign(defaultAnswersState(), readJson(ansStageKey(), {}) || {});
+  }
+  function saveAnsState(st) { writeJson(ansStageKey(), st); }
+
+  function formatAnsRich(text, useAr) {
+    let h = esc(text || '');
+    if (useAr) h = toAr(h);
+    // Boxed values: [7000]
+    h = h.replace(/\[([^\]]+)\]/g, '<span class="ans-boxed-val">$1</span>');
+    // Fractions: {5/10}
+    h = h.replace(/\{([^\/{}]+)\/([^{}]+)\}/g, '<span class="ans-frac"><span class="ans-frac-top">$1</span><span class="ans-frac-bot">$2</span></span>');
+    return h;
+  }
+
+  function renderAnswersPaper() {
+    const st = loadAnsState();
+    const paper = document.getElementById('ans-exam-paper');
+    if (!paper) return;
+    const fmt = (v) => st.useArabicDigits ? toAr(v) : String(v);
+    const pBtn = document.getElementById('ans-btn-prefix-mode');
+    if (pBtn) pBtn.textContent = st.prefixMode === 'gs' ? 'نمط: ج س١' : 'نمط: س١';
+    const dBtn = document.getElementById('ans-btn-digits');
+    if (dBtn) dBtn.textContent = st.useArabicDigits ? '١٢٣' : '123';
+
+    const qHtml = (st.questions || []).map((q, idx) => {
+      const qNum = fmt(idx + 1);
+      const prefix = st.prefixMode === 'gs' ? `ج س${qNum} /` : `س${qNum} /`;
+      let bodyHtml = '';
+      if (q.mode === 'branches' && Array.isArray(q.branches) && q.branches.length) {
+        bodyHtml = q.branches.map((b, bi) => {
+          const bLbl = (b.label || AR_LETTERS[bi] || fmt(bi + 1)) + ' /';
+          const lines = String(b.text || '').split('\n').filter((x) => x.trim() !== '');
+          const inner = b.layout === 'horizontal'
+            ? lines.map((ln) => `<span>${formatAnsRich(ln, st.useArabicDigits)}</span>`).join('')
+            : lines.map((ln) => `<div>${formatAnsRich(ln, st.useArabicDigits)}</div>`).join('');
+          return `<div class="ans-branch-row">
+            <span class="ans-branch-lbl">${esc(bLbl)}</span>
+            <div class="ans-branch-content ${b.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">(اضغط للكتابة)</span>'}</div>
+          </div>`;
+        }).join('');
+      } else {
+        const lines = String(q.text || '').split('\n').filter((x) => x.trim() !== '');
+        const inner = q.layout === 'horizontal'
+          ? lines.map((ln) => `<span>${formatAnsRich(ln, st.useArabicDigits)}</span>`).join('')
+          : lines.map((ln) => `<div>${formatAnsRich(ln, st.useArabicDigits)}</div>`).join('');
+        bodyHtml = `<div class="ans-q-body ${q.layout === 'horizontal' ? 'is-horiz' : ''}">${inner || '<span style="color:#94a3b8;">(اضغط لكتابة الإجابة)</span>'}</div>`;
+      }
+      const imgHtml = q.img ? `<img class="ans-q-img" src="${q.img}" style="max-width:60%;margin-inline:auto;" alt="" />` : '';
+      return `<div class="ans-q-row" data-ans-q="${idx}">
+        <div class="ans-q-head"><span>${esc(prefix)}</span></div>
+        ${bodyHtml}${imgHtml}
+      </div>`;
+    }).join('');
+
+    const s = readJson(DEFS_KEY, {});
+    const sigHtml = (s.sigEnabled && s.sigData)
+      ? `<div class="ef93-paper-sig-wrap" data-ef94-sig-tap="1" title="اضغط للتحكم بحجم التوقيع"><img class="ef93-paper-sig-img" src="${s.sigData}" style="height:${s.sigSize || 44}px;" alt="" /></div>`
+      : '';
+
+    paper.innerHTML = `
+      <div class="ans-paper-header" id="ans-paper-header" title="اضغط لتعديل الترويسة">
+        <div class="ans-hdr-right"><div>${esc(fmt(st.admin))}</div><div>${esc(fmt(st.school))}</div></div>
+        <div class="ans-hdr-center"><div>${esc(fmt(st.title))}</div><div>${esc(fmt(st.yearRound))}</div></div>
+        <div class="ans-hdr-left"><div>${esc(fmt(st.grade))}</div><div>${esc(fmt(st.subject))}</div></div>
+      </div>
+      <div class="ans-questions-list">${qHtml}</div>
+      ${st.teacher ? `<div class="ans-paper-footer"><div class="ans-sig-box"><div>${esc(st.role)}</div><div>${esc(st.teacher)}</div>${sigHtml}</div></div>` : (sigHtml ? `<div class="ans-paper-footer"><div class="ans-sig-box">${sigHtml}</div></div>` : '')}
+    `;
+
+    // Auto-scale paper to fit mobile viewport cleanly
+    fitAnswersPaperScale();
+  }
+
+  function fitAnswersPaperScale() {
+    const wrap = document.getElementById('ans-preview-wrap');
+    const paper = document.getElementById('ans-exam-paper');
+    if (!wrap || !paper || !paper.offsetWidth) return;
+    const avail = Math.max(280, wrap.clientWidth - 20);
+    const scale = Math.min(1, avail / paper.offsetWidth);
+    paper.style.transform = scale < 0.99 ? `scale(${scale.toFixed(3)})` : 'none';
+    paper.style.marginBottom = scale < 0.99 ? `${Math.round(paper.offsetHeight * (scale - 1))}px` : '0px';
+  }
+  window.addEventListener('resize', fitAnswersPaperScale);
+
+  function openAnswersStudio(importFromStudio) {
+    if (importFromStudio) {
+      const st = loadAnsState();
+      const map = {
+        basic: 'axis_exam_builder_state_v3_7__' + (window.EXA_ACTIVE_STAGE || 'primary'),
+        math: 'exaform_math_state_v3_7__' + (window.EXA_ACTIVE_STAGE || 'primary'),
+        english: 'exaform_eng_v3_7__' + (window.EXA_ACTIVE_STAGE || 'primary'),
+        science: 'exaform_science_state_v1__' + (window.EXA_ACTIVE_STAGE || 'primary'),
+        chemistry: 'exaform_chemistry_state_v1',
+        physics: 'exaform_physics_state_v1'
+      };
+      const src = readJson(map[importFromStudio], null);
+      if (src) {
+        if (src.schoolName || src.school) st.school = src.schoolName || src.school;
+        if (src.examTitle) st.title = 'أجوبة ' + src.examTitle;
+        if (src.subjectName || src.subject) st.subject = 'المادة / ' + (src.subjectName || src.subject);
+        if (src.gradeName || src.grade) st.grade = 'الصف / ' + (src.gradeName || src.grade);
+        if (src.teacherName || src.teacher) st.teacher = src.teacherName || src.teacher;
+        if (Array.isArray(src.questions) && src.questions.length) {
+          st.questions = src.questions.map((q) => {
+            const br = Array.isArray(q.branches) ? q.branches : [];
+            if (br.length) {
+              return { mode: 'branches', layout: 'vertical', text: '', branches: br.map((_, bi) => ({ label: AR_LETTERS[bi] || String(bi + 1), text: '', layout: 'vertical' })), img: '' };
+            }
+            return { mode: 'direct', layout: 'vertical', text: '', branches: [], img: '' };
+          });
+        }
+        saveAnsState(st);
+      }
+    }
+    if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-answers');
+    else {
+      document.querySelectorAll('.app-view').forEach((v) => v.classList.remove('active'));
+      document.getElementById('view-answers')?.classList.add('active');
+    }
+    setTimeout(renderAnswersPaper, 80);
+  }
+  window.exaOpenAnswersStudio = openAnswersStudio;
+
+  // Wire Stage Hub "الأجوبة" tile
+  document.getElementById('tile-open-answers')?.addEventListener('click', () => openAnswersStudio(null));
+  document.getElementById('btn-back-from-answers')?.addEventListener('click', () => {
+    if (typeof window.exaOpenStageHub === 'function') window.exaOpenStageHub(window.EXA_ACTIVE_STAGE || 'primary');
+    else if (typeof window.exaSwitchView === 'function') window.exaSwitchView('view-stage-hub');
+  });
+  document.getElementById('btn-theme-toggle-answers')?.addEventListener('click', () => {
+    if (typeof window.exaToggleTheme === 'function') window.exaToggleTheme();
+  });
+
+  // Redirect "نموذج الإجابة" chips & share button to the new interactive Answers Studio with auto-import!
+  document.addEventListener('click', (e) => {
+    const akChip = e.target.closest('[data-ef93-act="ak"]');
+    const akShare = e.target.closest('#ef93BtnShareAnswerKey');
+    if (akChip || akShare) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (akShare) document.getElementById('btn-close-share')?.click();
+      // detect active studio
+      let cur = 'basic';
+      ['basic', 'math', 'english', 'science', 'chemistry', 'physics'].forEach((k) => {
+        const v = document.getElementById('view-' + k);
+        if (v && getComputedStyle(v).display !== 'none') cur = k;
+      });
+      openAnswersStudio(cur);
+    }
+  }, true);
+
+  // Tap on paper header or question row -> open editor modal directly
+  let editingQIdx = 0;
+  let editingQDraft = null;
+  function openAnsHdrModal() {
+    const st = loadAnsState();
+    document.getElementById('ansInpAdmin').value = st.admin || '';
+    document.getElementById('ansInpSchool').value = st.school || '';
+    document.getElementById('ansInpTitle').value = st.title || '';
+    document.getElementById('ansInpYearRound').value = st.yearRound || '';
+    document.getElementById('ansInpGrade').value = st.grade || '';
+    document.getElementById('ansInpSubject').value = st.subject || '';
+    document.getElementById('ansInpRole').value = st.role || '';
+    document.getElementById('ansInpTeacher').value = st.teacher || '';
+    document.getElementById('ef94AnsHdrModal').classList.add('is-open');
+  }
+  function renderAnsBranchesEditor() {
+    const host = document.getElementById('ansQBranchesList');
+    if (!editingQDraft || !host) return;
+    host.innerHTML = editingQDraft.branches.map((b, i) => `
+      <div class="ef93-item-card" data-br-idx="${i}">
+        <div class="ef93-item-row">
+          <strong>فرع (${esc(b.label || AR_LETTERS[i] || String(i + 1))})</strong>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select class="ef93-select ans-br-layout" style="width:auto;padding:4px 8px;font-size:11.5px;">
+              <option value="vertical" ${b.layout !== 'horizontal' ? 'selected' : ''}>عمودي</option>
+              <option value="horizontal" ${b.layout === 'horizontal' ? 'selected' : ''}>أفقي</option>
+            </select>
+            <button type="button" class="ef93-btn is-danger ans-br-del" style="min-height:28px;padding:2px 8px;font-size:11px;">حذف</button>
+          </div>
+        </div>
+        <textarea class="ef93-textarea ans-br-txt" placeholder="اكتب إجابة الفرع (استخدم [7000] لمربع و {5/10} لكسر)...">${esc(b.text || '')}</textarea>
+      </div>`).join('');
+  }
+  function openAnsQModal(idx) {
+    const st = loadAnsState();
+    if (!st.questions[idx]) return;
+    editingQIdx = idx;
+    editingQDraft = JSON.parse(JSON.stringify(st.questions[idx]));
+    if (!Array.isArray(editingQDraft.branches) || !editingQDraft.branches.length) {
+      editingQDraft.branches = [{ label: 'أ', text: '', layout: 'vertical' }, { label: 'ب', text: '', layout: 'vertical' }];
+    }
+    document.getElementById('ansQModalTitle').textContent = 'تعديل إجابة السؤال ' + toAr(idx + 1);
+    document.getElementById('ansQDirectText').value = editingQDraft.text || '';
+    document.querySelectorAll('#ansQModeSeg .ef93-seg-btn').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-qmode') === (editingQDraft.mode || 'direct')));
+    document.querySelectorAll('#ansQLayoutSeg .ef93-seg-btn').forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-qlayout') === (editingQDraft.layout || 'vertical')));
+    document.getElementById('ansQDirectPane').style.display = editingQDraft.mode === 'branches' ? 'none' : 'flex';
+    document.getElementById('ansQBranchesPane').style.display = editingQDraft.mode === 'branches' ? 'flex' : 'none';
+    const imPrev = document.getElementById('ansQImgPreview');
+    if (editingQDraft.img) { imPrev.src = editingQDraft.img; imPrev.style.display = 'block'; }
+    else { imPrev.style.display = 'none'; }
+    renderAnsBranchesEditor();
+    document.getElementById('ef94AnsQModal').classList.add('is-open');
+  }
+
+  document.getElementById('ans-exam-paper')?.addEventListener('click', (e) => {
+    if (e.target.closest('[data-ef94-sig-tap="1"]')) return;
+    if (e.target.closest('#ans-paper-header')) { openAnsHdrModal(); return; }
+    const row = e.target.closest('[data-ans-q]');
+    if (row) openAnsQModal(parseInt(row.getAttribute('data-ans-q'), 10));
+  });
+
+  // Toolbar actions
+  document.getElementById('ans-btn-edit-hdr')?.addEventListener('click', openAnsHdrModal);
+  document.getElementById('ans-btn-add-q')?.addEventListener('click', () => {
+    const st = loadAnsState();
+    st.questions.push({ mode: 'direct', layout: 'vertical', text: '', branches: [], img: '' });
+    saveAnsState(st);
+    renderAnswersPaper();
+    openAnsQModal(st.questions.length - 1);
+  });
+  document.getElementById('ans-btn-prefix-mode')?.addEventListener('click', () => {
+    const st = loadAnsState();
+    st.prefixMode = st.prefixMode === 'gs' ? 's' : 'gs';
+    saveAnsState(st);
+    renderAnswersPaper();
+  });
+  document.getElementById('ans-btn-digits')?.addEventListener('click', () => {
+    const st = loadAnsState();
+    st.useArabicDigits = !st.useArabicDigits;
+    saveAnsState(st);
+    renderAnswersPaper();
+  });
+  document.getElementById('ans-btn-import-exam')?.addEventListener('click', () => {
+    openAnswersStudio('basic');
+    toast('تم جلب بيانات الترويسة والأسئلة');
+  });
+  document.getElementById('ans-btn-reset')?.addEventListener('click', () => {
+    saveAnsState(defaultAnswersState());
+    renderAnswersPaper();
+    toast('تم تصفير ورقة الأجوبة');
+  });
+  document.getElementById('ans-btn-print')?.addEventListener('click', () => {
+    const paper = document.getElementById('ans-exam-paper');
+    if (!paper) return;
+    const w = window.open('', '_blank');
+    const htmlDoc = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>ورقة الأجوبة</title>
+      <style>
+        @page { size: A4 portrait; margin: 8mm; }
+        body { margin: 0; font-family: 'Traditional Arabic', 'Amiri', 'Times New Roman', Tahoma, sans-serif; color: #000; font-size: 14pt; line-height: 1.65; }
+        .ans-paper-header { display: grid; grid-template-columns: 1fr 1.45fr 1fr; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid #000; font-weight: 800; font-size: 13.5pt; }
+        .ans-hdr-right { text-align: right; } .ans-hdr-center { text-align: center; } .ans-hdr-left { text-align: left; }
+        .ans-q-row { padding: 10px 4px 12px; border-bottom: 1.3px solid #000; page-break-inside: avoid; }
+        .ans-q-row:last-child { border-bottom: none; }
+        .ans-q-head { font-weight: 800; font-size: 14.5pt; margin-bottom: 4px; }
+        .ans-q-body { padding-right: 14px; font-weight: 700; }
+        .ans-q-body.is-horiz, .ans-branch-content.is-horiz { display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; }
+        .ans-branch-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 6px; }
+        .ans-branch-lbl { font-weight: 800; min-width: 26px; }
+        .ans-boxed-val { display: inline-flex; min-width: 34px; padding: 1px 10px; border: 1.4px solid #000; font-weight: 800; margin: 0 3px; }
+        .ans-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 5px; font-weight: 800; }
+        .ans-frac-top { border-bottom: 1.4px solid #000; padding: 0 5px 1px; }
+        .ans-paper-footer { margin-top: 18px; display: flex; justify-content: flex-end; }
+        .ans-sig-box { text-align: center; font-weight: 800; min-width: 150px; }
+      </style></head><body>${paper.innerHTML}</body></html>`;
+    if (w) { w.document.open(); w.document.write(htmlDoc); w.document.close(); w.focus(); setTimeout(() => w.print(), 250); }
+    else { window.print(); }
+  });
+
+  // Save Header Modal
+  document.getElementById('ansBtnSaveHdr')?.addEventListener('click', () => {
+    const st = loadAnsState();
+    st.admin = document.getElementById('ansInpAdmin').value.trim();
+    st.school = document.getElementById('ansInpSchool').value.trim();
+    st.title = document.getElementById('ansInpTitle').value.trim();
+    st.yearRound = document.getElementById('ansInpYearRound').value.trim();
+    st.grade = document.getElementById('ansInpGrade').value.trim();
+    st.subject = document.getElementById('ansInpSubject').value.trim();
+    st.role = document.getElementById('ansInpRole').value.trim();
+    st.teacher = document.getElementById('ansInpTeacher').value.trim();
+    saveAnsState(st);
+    document.getElementById('ef94AnsHdrModal').classList.remove('is-open');
+    renderAnswersPaper();
+  });
+
+  // Question Modal bindings
+  document.querySelectorAll('#ansQModeSeg .ef93-seg-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!editingQDraft) return;
+      editingQDraft.mode = b.getAttribute('data-qmode');
+      document.querySelectorAll('#ansQModeSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+      document.getElementById('ansQDirectPane').style.display = editingQDraft.mode === 'branches' ? 'none' : 'flex';
+      document.getElementById('ansQBranchesPane').style.display = editingQDraft.mode === 'branches' ? 'flex' : 'none';
+      if (editingQDraft.mode === 'branches') renderAnsBranchesEditor();
+    });
+  });
+  document.querySelectorAll('#ansQLayoutSeg .ef93-seg-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!editingQDraft) return;
+      editingQDraft.layout = b.getAttribute('data-qlayout');
+      document.querySelectorAll('#ansQLayoutSeg .ef93-seg-btn').forEach((x) => x.classList.remove('is-active'));
+      b.classList.add('is-active');
+    });
+  });
+  document.getElementById('ansInsBoxBtn')?.addEventListener('click', () => {
+    const ta = document.getElementById('ansQDirectText');
+    ta.value += (ta.value ? ' ' : '') + '[7000]';
+    ta.focus();
+  });
+  document.getElementById('ansInsFracBtn')?.addEventListener('click', () => {
+    const ta = document.getElementById('ansQDirectText');
+    ta.value += (ta.value ? ' ' : '') + '{5/10}';
+    ta.focus();
+  });
+  document.getElementById('ansBtnAddBranch')?.addEventListener('click', () => {
+    if (!editingQDraft) return;
+    const lbl = AR_LETTERS[editingQDraft.branches.length] || String(editingQDraft.branches.length + 1);
+    editingQDraft.branches.push({ label: lbl, text: '', layout: 'vertical' });
+    renderAnsBranchesEditor();
+  });
+  document.getElementById('ansQBranchesList')?.addEventListener('input', (e) => {
+    const card = e.target.closest('[data-br-idx]');
+    if (!card || !editingQDraft) return;
+    const i = +card.getAttribute('data-br-idx');
+    if (e.target.classList.contains('ans-br-txt')) editingQDraft.branches[i].text = e.target.value;
+  });
+  document.getElementById('ansQBranchesList')?.addEventListener('change', (e) => {
+    const card = e.target.closest('[data-br-idx]');
+    if (!card || !editingQDraft) return;
+    const i = +card.getAttribute('data-br-idx');
+    if (e.target.classList.contains('ans-br-layout')) editingQDraft.branches[i].layout = e.target.value;
+  });
+  document.getElementById('ansQBranchesList')?.addEventListener('click', (e) => {
+    if (!e.target.classList.contains('ans-br-del') || !editingQDraft) return;
+    const card = e.target.closest('[data-br-idx]');
+    editingQDraft.branches.splice(+card.getAttribute('data-br-idx'), 1);
+    renderAnsBranchesEditor();
+  });
+  document.getElementById('ansBtnPickQImg')?.addEventListener('click', () => document.getElementById('ansInpQImg').click());
+  document.getElementById('ansInpQImg')?.addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f || !editingQDraft) return;
+    const r = new FileReader();
+    r.onload = () => {
+      editingQDraft.img = r.result;
+      const im = document.getElementById('ansQImgPreview');
+      im.src = r.result; im.style.display = 'block';
+    };
+    r.readAsDataURL(f);
+    e.target.value = '';
+  });
+  document.getElementById('ansBtnDelQImg')?.addEventListener('click', () => {
+    if (!editingQDraft) return;
+    editingQDraft.img = '';
+    document.getElementById('ansQImgPreview').style.display = 'none';
+  });
+  document.getElementById('ansBtnSaveQ')?.addEventListener('click', () => {
+    const st = loadAnsState();
+    editingQDraft.text = document.getElementById('ansQDirectText').value;
+    st.questions[editingQIdx] = editingQDraft;
+    saveAnsState(st);
+    document.getElementById('ef94AnsQModal').classList.remove('is-open');
+    renderAnswersPaper();
+  });
+  document.getElementById('ansBtnDelQ')?.addEventListener('click', () => {
+    const st = loadAnsState();
+    st.questions.splice(editingQIdx, 1);
+    saveAnsState(st);
+    document.getElementById('ef94AnsQModal').classList.remove('is-open');
+    renderAnswersPaper();
+  });
+
+  syncCompactTileBadges();
+})();
+/* === [MOD-9.4.1 - MOD-9.4.4 END] === */
 </script>
 </body>
 </html>
