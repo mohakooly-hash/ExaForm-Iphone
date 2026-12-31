@@ -13685,6 +13685,93 @@ html[data-theme="dark"] .ans-sym-chip-sm {
   text-align: center;
   line-height: 1.45;
 }
+
+/* === [MOD-10.8.1 START] Full-Height Touch Scrolling & Responsive Parity (Touch PC + Mobile) === */
+#view-answers.active {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+#view-answers .workspace {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  align-items: stretch !important;
+  overflow: hidden !important;
+}
+#view-answers .editor-pane {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+#view-answers #ans-ed-scroll {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-y !important;
+  padding: 4px 2px 72px !important;
+}
+#view-answers .preview-pane {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+#view-answers .preview-viewport,
+#view-answers #ans-preview-wrap {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  touch-action: pan-x pan-y !important;
+}
+#view-answers .tab-panel.active {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#view-answers .q-editor-card,
+#view-answers .form-card,
+#view-answers button,
+#view-answers input,
+#view-answers textarea,
+#view-answers select {
+  touch-action: manipulation;
+}
+@media (min-width: 1025px) {
+  #view-answers .mobile-mode-switcher {
+    display: none !important;
+  }
+}
+@media (max-width: 1024px) {
+  #view-answers .workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+  #view-answers:not(.ans-mode-preview) #ans-preview-pane {
+    display: none !important;
+  }
+  #view-answers.ans-mode-preview #ans-editor-pane {
+    display: none !important;
+  }
+  #view-answers.ans-mode-preview #ans-preview-pane {
+    display: flex !important;
+  }
+}
+/* === [MOD-10.8.1 END] === */
 /* === [MOD-10.6.1 & MOD-10.6.3 END] === */
 
 /* === [MOD-10.3.1 START] Comfortable Mobile/Tablet Touch Targets (>= 36px) === */
@@ -15986,7 +16073,7 @@ html.theme-spreading::view-transition-new(root) {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v10.7)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v10.8)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -16026,12 +16113,12 @@ html.theme-spreading::view-transition-new(root) {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v10.7</span>
+                <span class="brand-sub">v10.8</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -16158,11 +16245,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v10.7</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v10.8</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -16321,11 +16408,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -16554,11 +16641,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -16639,11 +16726,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -16680,7 +16767,7 @@ html.theme-spreading::view-transition-new(root) {
           <button type="button" class="editor-tab-btn" data-ans-tab="footer">التذييل والملف</button>
         </div>
 
-        <div class="editor-scroll-body" id="ans-ed-scroll">
+        <div class="editor-scroll" id="ans-ed-scroll">
           <!-- TAB 1: Header -->
           <section class="tab-panel" id="ans-panel-header">
             <div class="form-card">
@@ -16868,11 +16955,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -17369,11 +17456,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -17848,11 +17935,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -18300,11 +18387,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -18616,11 +18703,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -18919,11 +19006,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v10.7</span>
+                <span class="brand-sub">ExaForm &bull; v10.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
               </div>
             </div>
           </div>
@@ -46459,7 +46546,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         data: dump
       };
       const jsonStr = JSON.stringify(payload, null, 2);
-      const fname = 'ExaForm_FullBackup_v10.7_' + new Date().toISOString().slice(0, 10) + '.json';
+      const fname = 'ExaForm_FullBackup_v10.8_' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
         window.ExaFormNative.saveBase64File(fname, 'application/json', b64);
@@ -48213,16 +48300,26 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       gradeInp.className = 'q-mini-picker grade-pill ef-marks-ro-field';
       gradeInp.value = fmt(q.grade || 20) + ' درجة';
       gradeInp.title = 'اضغط لاختيار درجة السؤال';
+      /* === [MOD-10.8.1 START] Wire Real Vertical Marks Wheel Picker === */
       gradeInp.addEventListener('click', (ev) => {
         ev.stopPropagation();
-        if (typeof window.exaOpenMarksWheel === 'function') {
-          window.exaOpenMarksWheel(Number(q.grade) || 20, 1, 100, (picked) => {
-            const s2 = loadAnsState();
-            pushAnsUndo(s2);
-            s2.questions[qIdx].grade = picked;
-            s2.questions[qIdx].marks = picked + ' درجة';
-            saveAnsState(s2);
-            renderAnswersPaper();
+        if (typeof window.efOpenMarksPicker === 'function') {
+          window.efOpenMarksPicker({
+            title: 'اختيار درجة السؤال',
+            current: Number(q.grade) || 20,
+            defaultVal: 20,
+            min: 1,
+            max: 100,
+            onSelect: (picked) => {
+              if (picked == null) return;
+              const num = Number(picked) || 20;
+              const s2 = loadAnsState();
+              pushAnsUndo(s2);
+              s2.questions[qIdx].grade = num;
+              s2.questions[qIdx].marks = num + ' درجة';
+              saveAnsState(s2);
+              renderAnswersPaper();
+            }
           });
         } else {
           // Fallback: trigger existing global marks wheel click handler via synthetic input
