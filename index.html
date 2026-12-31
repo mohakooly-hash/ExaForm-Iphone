@@ -13587,8 +13587,8 @@ html[data-theme="dark"] .ans-sym-chip-sm {
 }
 #view-answers .editor-tabs {
   display: grid !important;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 5px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
   flex-shrink: 0;
   width: 100%;
   box-sizing: border-box;
@@ -13596,17 +13596,28 @@ html[data-theme="dark"] .ans-sym-chip-sm {
 #view-answers .editor-tab-btn {
   width: 100% !important;
   min-width: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-size: 11.5px !important;
-  padding: 6px 4px !important;
+  font-size: 12.5px !important;
+  padding: 7px 8px !important;
 }
+#view-answers .editor-tab-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+/* === [MOD-10.9.2 START] Active Tab Purple Gradient Parity with #view-basic === */
 #view-answers .editor-tab-btn.active {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+  background: linear-gradient(135deg, var(--axis-bright), var(--axis-deep)) !important;
   color: #ffffff !important;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28) !important;
+  box-shadow: 0 6px 14px -4px rgba(91, 50, 184, 0.38) !important;
 }
+/* === [MOD-10.9.2 END] === */
 #view-answers .editor-scroll-body {
   width: 100%;
   min-width: 0;
@@ -13750,7 +13761,8 @@ html[data-theme="dark"] .ans-sym-chip-sm {
   touch-action: manipulation;
 }
 @media (min-width: 1025px) {
-  #view-answers .mobile-mode-switcher {
+  #view-answers .mobile-mode-switcher,
+  #view-answers .mobile-mode-bar {
     display: none !important;
   }
 }
@@ -16073,7 +16085,7 @@ html.theme-spreading::view-transition-new(root) {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v10.8)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v10.9)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -16113,12 +16125,12 @@ html.theme-spreading::view-transition-new(root) {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v10.8</span>
+                <span class="brand-sub">v10.9</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -16245,11 +16257,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v10.8</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v10.9</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -16408,11 +16420,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -16641,11 +16653,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -16712,11 +16724,12 @@ html.theme-spreading::view-transition-new(root) {
 
   <!-- === [MOD-9.5.1 START] Official Iraqi A4 Answers Studio View (Split Editor + True Scaled A4 Preview) === -->
   <!-- === [MOD-10.6.1 START] Basic-Model-Identical Answers Studio Shell === -->
+<!-- === [MOD-10.9.1 START] 1-to-1 #view-basic Visual & Structural Parity (axis-card, chips-row, mobile-mode-bar, 2-tab layout) === -->
   <section id="view-answers" class="app-view">
-    <div class="home-header-wrap">
+    <div class="top-header-wrap">
       <header class="top-brand-bar">
         <div class="brand-lockup">
-          <button type="button" class="btn-float btn-sm" id="btn-back-from-answers" title="رجوع" style="padding:6px 11px;">
+          <button type="button" class="btn-float btn-sm" id="btn-back-from-answers" title="العودة" style="padding:6px 11px;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             <span>رجوع</span>
           </button>
@@ -16726,148 +16739,213 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
         </div>
         <div class="top-bar-actions">
-          <button type="button" class="btn-float btn-sm" id="ans-btn-digits" title="تبديل نمط الأرقام">١٢٣</button>
-          <button type="button" class="btn-float btn-primary btn-sm" id="ans-btn-print" title="طباعة أو حفظ PDF">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 6 2 18 2 18 9"/>
-              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
-              <rect x="6" y="14" width="12" height="8"/>
-            </svg>
+          <button type="button" class="btn-float btn-pastel-lavender btn-sm" id="ans-btn-digits" title="تبديل نمط الأرقام">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+            <span id="ans-digits-label">١٢٣</span>
+          </button>
+          <button type="button" class="btn-float btn-primary btn-sm" id="ans-btn-print" title="طباعة ومشاركة ورقة الأجوبة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
             <span>طباعة / مشاركة</span>
           </button>
-          <button type="button" class="btn-float btn-icon" id="btn-theme-toggle-answers" title="تبديل المظهر الفاتح والداكن">
-            <svg class="theme-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <svg class="theme-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <!-- === [MOD-10.9.2 START] Unified Single-Icon Theme Toggle (8-Ray Sun / Moon) === -->
+          <button type="button" class="btn-float btn-icon" id="btn-theme-toggle-answers" title="تبديل المظهر الفاتح والداكن" aria-label="تبديل المظهر الفاتح والداكن">
+            <svg class="theme-sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="theme-moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
           </button>
+          <!-- === [MOD-10.9.2 END] === -->
         </div>
       </header>
     </div>
 
-    <div class="mobile-view-switch">
-      <button type="button" class="btn-float active" id="ans-mode-btn-edit">تحرير الأجوبة</button>
-      <button type="button" class="btn-float" id="ans-mode-btn-preview">معاينة الورقة</button>
+    <!-- Mobile Switcher (100% identical to #view-basic) -->
+    <div class="mobile-mode-bar" id="ans-mobile-mode-bar">
+      <div class="mode-pill-wrap">
+        <button type="button" class="mode-pill-btn active" id="ans-mode-btn-edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+          </svg>
+          <span>تحرير الأجوبة</span>
+        </button>
+        <button type="button" class="mode-pill-btn" id="ans-mode-btn-preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>معاينة الورقة</span>
+        </button>
+      </div>
     </div>
 
+    <!-- Main Workspace (100% identical to #view-basic) -->
     <main class="workspace">
-      <!-- Editor Sidebar (Identical to Basic Model) -->
       <section class="editor-pane" id="ans-editor-pane">
+        <!-- 2 Visible Tabs Identical to #view-basic (Header & Footer merged + Answers) -->
         <div class="editor-tabs">
-          <button type="button" class="editor-tab-btn" data-ans-tab="header">الترويسة والتذييل</button>
-          <button type="button" class="editor-tab-btn active" data-ans-tab="questions">الأجوبة</button>
-          <button type="button" class="editor-tab-btn" data-ans-tab="footer">التذييل والملف</button>
+          <button type="button" class="editor-tab-btn" data-ans-tab="header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+            </svg>
+            <span>الترويسة والتذييل</span>
+          </button>
+          <button type="button" class="editor-tab-btn active" data-ans-tab="questions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            <span>الأجوبة</span>
+          </button>
+          <button type="button" class="editor-tab-btn" data-ans-tab="footer" style="display:none !important;" aria-hidden="true">
+            <span>التذييل والملف</span>
+          </button>
         </div>
 
         <div class="editor-scroll" id="ans-ed-scroll">
-          <!-- TAB 1: Header -->
-          <section class="tab-panel" id="ans-panel-header">
-            <div class="form-card">
-              <div class="form-card-title">بيانات الترويسة الرسمية لورقة الأجوبة</div>
+          <!-- TAB 1: HEADER, FOOTER, FONT & FILE (100% identical .axis-card layout to #view-basic) -->
+          <div class="tab-panel" id="ans-panel-header">
+            <div class="axis-card">
+              <div class="card-head">
+                <div class="card-title-wrap">
+                  <div class="card-badge-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                      <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                  </div>
+                  <span class="card-title">بيانات الترويسة العلوية</span>
+                </div>
+              </div>
+
               <div class="form-grid-2">
                 <div class="field-group">
-                  <label class="field-label" for="ansEdAdmin">الإدارة (يمين)</label>
-                  <input type="text" class="axis-input ans-hdr-live" id="ansEdAdmin" value="إدارة" />
+                  <label class="field-label" for="ansEdAdmin">سطر الإدارة (يمين)</label>
+                  <input type="text" class="axis-input" id="ansEdAdmin" placeholder="إدارة" />
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="ansEdSchool">اسم المدرسة</label>
-                  <input type="text" class="axis-input ans-hdr-live" id="ansEdSchool" placeholder="مدرسة ..." />
+                  <input type="text" class="axis-input" id="ansEdSchool" placeholder="اسم المدرسة" />
                 </div>
               </div>
+
               <div class="field-group">
                 <label class="field-label" for="ansEdTitle">عنوان ورقة الأجوبة (وسط)</label>
-                <input type="text" class="axis-input ans-hdr-live" id="ansEdTitle" value="أجوبة امتحانات نصف السنة" />
-                <div class="preset-chips" id="ans-title-presets" style="margin-top:6px;">
-                  <button type="button" class="preset-chip" data-ans-title="أجوبة امتحان الشهر الأول">الشهر الأول</button>
-                  <button type="button" class="preset-chip" data-ans-title="أجوبة امتحان الشهر الثاني">الشهر الثاني</button>
-                  <button type="button" class="preset-chip" data-ans-title="أجوبة امتحانات نصف السنة">نصف السنة</button>
-                  <button type="button" class="preset-chip" data-ans-title="أجوبة الامتحانات النهائية">نهاية السنة</button>
+                <input type="text" class="axis-input" id="ansEdTitle" placeholder="أجوبة امتحانات نصف السنة" />
+                <div class="chips-row" id="ans-title-presets">
+                  <button type="button" class="quick-chip" data-ans-title="أجوبة امتحان الشهر الأول">الشهر الأول</button>
+                  <button type="button" class="quick-chip" data-ans-title="أجوبة امتحان الشهر الثاني">الشهر الثاني</button>
+                  <button type="button" class="quick-chip" data-ans-title="أجوبة امتحان الشهر الثالث">الشهر الثالث</button>
+                  <button type="button" class="quick-chip" data-ans-title="أجوبة امتحانات نصف السنة">نصف السنة</button>
+                  <button type="button" class="quick-chip" data-ans-title="أجوبة امتحان الكورس الأول">الكورس الأول</button>
+                  <button type="button" class="quick-chip" data-ans-title="أجوبة امتحان الكورس الثاني">الكورس الثاني</button>
+                  <button type="button" class="quick-chip" data-ans-title="أجوبة امتحانات نهاية السنة">نهاية السنة</button>
                 </div>
               </div>
+
               <div class="field-group">
                 <label class="field-label" for="ansEdYearRound">العام الدراسي والدور</label>
-                <input type="text" class="axis-input ans-hdr-live" id="ansEdYearRound" value="للعام الدراسي ٢٠٢٥ - ٢٠٢٦ / الدور الأول" />
+                <input type="text" class="axis-input" id="ansEdYearRound" placeholder="للعام الدراسي 2025 - 2026 / الدور الأول" />
               </div>
+
               <div class="form-grid-2">
                 <div class="field-group">
                   <label class="field-label" for="ansEdGrade">الصف (يسار)</label>
-                  <input type="text" class="axis-input ans-hdr-live" id="ansEdGrade" value="الصف / السادس" />
+                  <input type="text" class="axis-input" id="ansEdGrade" placeholder="الصف / السادس" />
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="ansEdSubject">المادة (يسار)</label>
-                  <input type="text" class="axis-input ans-hdr-live" id="ansEdSubject" value="المادة / العلوم" />
+                  <input type="text" class="axis-input" id="ansEdSubject" placeholder="المادة / العلوم" />
                 </div>
               </div>
+
               <div class="field-group">
                 <label class="field-label" for="ansEdNote">ملاحظة أعلى الورقة (اختياري)</label>
-                <input type="text" class="axis-input ans-hdr-live" id="ansEdNote" placeholder="مثلاً: الإجابة النموذجية الكاملة مع توزيع الدرجات" />
+                <input type="text" class="axis-input" id="ansEdNote" placeholder="مثلاً: الإجابة النموذجية الكاملة مع توزيع الدرجات" />
               </div>
             </div>
 
-            <div class="form-card">
-              <div class="form-card-title">التذييل والتوقيع</div>
+            <div class="axis-card">
+              <div class="card-head">
+                <div class="card-title-wrap">
+                  <div class="card-badge-icon" style="background:var(--pastel-mint-bg);color:var(--pastel-mint-ink);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                      <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                  </div>
+                  <span class="card-title">التذييل والتوقيع الإلكتروني</span>
+                </div>
+              </div>
+
               <div class="form-grid-2">
                 <div class="field-group">
                   <label class="field-label" for="ansEdRole">صفة المعلم / المدرس</label>
-                  <input type="text" class="axis-input ans-hdr-live" id="ansEdRole" value="معلم المادة" />
+                  <input type="text" class="axis-input" id="ansEdRole" placeholder="معلم المادة" />
                 </div>
                 <div class="field-group">
                   <label class="field-label" for="ansEdTeacher">اسم المعلم / المدرس</label>
-                  <input type="text" class="axis-input ans-hdr-live" id="ansEdTeacher" placeholder="الاسم (اختياري)" />
+                  <input type="text" class="axis-input" id="ansEdTeacher" placeholder="الاسم الثلاثي" />
                 </div>
               </div>
+
               <div class="field-group">
                 <label class="field-label" for="ansEdWishes">عبارة ختامية (اختياري)</label>
-                <input type="text" class="axis-input ans-hdr-live" id="ansEdWishes" placeholder="مثلاً: مع تمنياتي لكم بالنجاح والموفقية" />
+                <input type="text" class="axis-input" id="ansEdWishes" placeholder="مع تمنياتي لكم بالنجاح والموفقية" />
               </div>
-            </div>
-          </section>
 
-          <!-- TAB 2: Answers Cards (Identical to Basic Model Questions Tab) -->
-          <section class="tab-panel active" id="ans-panel-questions">
-            <div class="questions-summary-bar">
-              <div class="q-stat-pill">
-                <span id="ans-stat-q-count">٠ أسئلة</span>
-                <span class="q-stat-sep">•</span>
-                <span id="ans-marks-status-pill" class="marks-pill"><strong id="ans-total-marks-val">٠</strong> درجة</span>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-                <button type="button" class="btn-float btn-sm btn-undo-redo" id="ans-btn-undo" title="تراجع" disabled>تراجع</button>
-                <button type="button" class="btn-float btn-sm btn-undo-redo" id="ans-btn-redo" title="إعادة" disabled>إعادة</button>
-                <button type="button" class="btn-float btn-sm btn-dist-marks" id="ans-btn-dist-marks" title="توزيع ١٠٠ درجة بالتساوي">توزيع بالتساوي</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:4px;">
+                <button type="button" class="btn-float btn-sm" id="ans-btn-sig-toggle-ed">إظهار التوقيع</button>
+                <button type="button" class="btn-float btn-sm" id="ans-btn-sig-edit-ed">رسم / تعديل التوقيع</button>
               </div>
             </div>
 
-            <div class="ans-quick-strip" style="margin-bottom:4px;">
-              <button type="button" class="ef93-tool-chip is-accent" id="ans-btn-add-q">+ إضافة جواب</button>
-              <button type="button" class="ef93-tool-chip" id="ans-btn-import-exam">جلب أسئلة للإجابة</button>
-              <button type="button" class="ef93-tool-chip" id="ans-btn-save-sheet">حفظ الورقة</button>
-              <button type="button" class="ef93-tool-chip" id="ans-btn-prefix-mode">نمط: ج س١/</button>
-            </div>
+            <div class="axis-card">
+              <div class="card-head">
+                <div class="card-title-wrap">
+                  <div class="card-badge-icon" style="background:var(--pastel-lavender-bg);color:var(--pastel-lavender-ink);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                  </div>
+                  <span class="card-title">الخط والتنسيق وإدارة الملف</span>
+                </div>
+              </div>
 
-            <div class="q-quick-nav" id="ans-q-quick-nav"></div>
-            <div id="ans-editor-q-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-          </section>
-
-          <!-- TAB 3: Footer & File (Identical to Basic Model) -->
-          <section class="tab-panel" id="ans-panel-footer">
-            <div class="form-card">
-              <div class="form-card-title">الخط والتنسيق</div>
-              <div class="ef93-item-row" style="margin-bottom:8px;">
+              <div class="ef93-item-row" style="margin-bottom:4px;">
                 <span class="field-label" style="margin:0;">حجم خط الورقة: <strong id="ansFontSizeVal">13</strong> px</span>
                 <div style="display:flex;gap:6px;">
                   <button type="button" class="btn-float btn-sm" id="ansFontDec">−</button>
                   <button type="button" class="btn-float btn-sm" id="ansFontInc">+</button>
                 </div>
               </div>
+
               <div class="field-group">
                 <label class="field-label" for="ansFontFamilySel">نوع خط الورقة</label>
                 <select class="axis-select" id="ansFontFamilySel">
@@ -16877,19 +16955,8 @@ html.theme-spreading::view-transition-new(root) {
                   <option value="tajawal">Tajawal (عصري متوازن)</option>
                 </select>
               </div>
-            </div>
 
-            <div class="form-card">
-              <div class="form-card-title">التوقيع الإلكتروني</div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn-float btn-sm" id="ans-btn-sig-toggle-ed">إظهار التوقيع</button>
-                <button type="button" class="btn-float btn-sm" id="ans-btn-sig-edit-ed">رسم / تعديل التوقيع</button>
-              </div>
-            </div>
-
-            <div class="form-card">
-              <div class="form-card-title">حفظ ونسخ وتصدير المسودة</div>
-              <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
                 <button type="button" class="btn-float btn-sm" id="ans-btn-clone-variant">نسخ كورقة دور ثانٍ / نموذج B</button>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="btn-float btn-sm" id="ans-btn-export-draft">حفظ كملف مسودة</button>
@@ -16899,11 +16966,54 @@ html.theme-spreading::view-transition-new(root) {
                 <button type="button" class="btn-float btn-pastel-rose btn-sm" id="ans-btn-reset">تصفير الورقة (ورقة جديدة)</button>
               </div>
             </div>
-          </section>
+          </div>
+
+          <!-- TAB 2: ANSWERS (100% identical .q-summary-bar & .q-editor-card layout to #view-basic) -->
+          <div class="tab-panel active" id="ans-panel-questions">
+            <div class="q-summary-bar">
+              <div class="q-stat-pills">
+                <span class="stat-pill blue" id="ans-stat-q-count">2 أسئلة</span>
+                <span class="stat-pill mint" id="ans-marks-status-pill"><span id="ans-total-marks-val">40</span> درجة</span>
+                <button type="button" class="btn-dist-marks" id="ans-btn-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأجوبة">توزيع بالتساوي</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn-float btn-sm" id="ans-btn-undo" title="تراجع عن آخر تعديل" disabled style="opacity:0.5;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+                  <span>تراجع</span>
+                </button>
+                <button type="button" class="btn-float btn-sm" id="ans-btn-redo" title="إعادة آخر تراجع" disabled style="opacity:0.5;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+                  <span>إعادة</span>
+                </button>
+                <button type="button" class="btn-float btn-primary btn-sm" id="ans-btn-add-q">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>إضافة جواب</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Compact Answers Tools Bar (Import Questions, Save Sheet, Prefix Mode) -->
+            <div class="axis-card" style="padding:10px 12px !important;gap:8px !important;">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                <button type="button" class="btn-float btn-pastel-mint btn-sm" id="ans-btn-import-exam" style="flex:1 1 auto;">جلب أسئلة للإجابة</button>
+                <button type="button" class="btn-float btn-sm" id="ans-btn-save-sheet">حفظ الورقة</button>
+                <button type="button" class="btn-float btn-sm" id="ans-btn-prefix-mode">نمط: ج س١/</button>
+              </div>
+            </div>
+
+            <!-- Quick Question Jump Bar -->
+            <div class="q-jump-bar" id="ans-q-quick-nav"></div>
+
+            <!-- Inline Answer Cards List -->
+            <div id="ans-editor-q-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+
+          <!-- Hidden compatibility anchor for footer panel -->
+          <div class="tab-panel" id="ans-panel-footer" style="display:none !important;" aria-hidden="true"></div>
         </div>
       </section>
 
-      <!-- Live Scaled A4 Preview Panel (Identical to Basic Model) -->
+      <!-- Live Scaled A4 Preview Pane (100% identical to #view-basic) -->
       <section class="preview-pane" id="ans-preview-pane">
         <div class="preview-toolbar">
           <div class="preview-toolbar-left">
@@ -16930,7 +17040,8 @@ html.theme-spreading::view-transition-new(root) {
       </section>
     </main>
   </section>
-  <!-- === [MOD-10.6.1 END] === -->
+<!-- === [MOD-10.9.1 END] === -->
+<!-- === [MOD-10.6.1 END] === -->
   <!-- === [MOD-9.5.1 END] === -->
 
   <!-- === [MOD-7.1.6 END] === -->
@@ -16955,11 +17066,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -17456,11 +17567,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -17935,11 +18046,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -18387,11 +18498,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج العلوم</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -18703,11 +18814,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -19006,11 +19117,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v10.8</span>
+                <span class="brand-sub">ExaForm &bull; v10.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v10.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v10.9</span>
               </div>
             </div>
           </div>
@@ -46546,7 +46657,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         data: dump
       };
       const jsonStr = JSON.stringify(payload, null, 2);
-      const fname = 'ExaForm_FullBackup_v10.8_' + new Date().toISOString().slice(0, 10) + '.json';
+      const fname = 'ExaForm_FullBackup_v10.9_' + new Date().toISOString().slice(0, 10) + '.json';
       if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
         window.ExaFormNative.saveBase64File(fname, 'application/json', b64);
