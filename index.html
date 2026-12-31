@@ -14218,7 +14218,7 @@ html[data-theme="dark"] .ans-tbl-mobile-dock {
 }
 /* === [MOD-11.1.2 END] === */
 
-/* === [MOD-11.2.1 & MOD-11.2.5 START] v11.9 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
+/* === [MOD-11.2.1 & MOD-11.2.5 START] v12.0 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
 /* 1.1: Prevent .q-summary-bar actions (+ إضافة سؤال) from overflowing off-screen on 360px/390px in ALL studios */
 .q-summary-bar {
   display: flex !important;
@@ -16693,7 +16693,7 @@ html.theme-spreading::view-transition-new(root) {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v11.9)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.0)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -16733,12 +16733,12 @@ html.theme-spreading::view-transition-new(root) {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v11.9</span>
+                <span class="brand-sub">v12.0</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -16862,11 +16862,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v11.9</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v12.0</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -17028,11 +17028,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -17117,6 +17117,15 @@ html.theme-spreading::view-transition-new(root) {
                 <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                 تبديل الحساب
               </button>
+              <!-- === [MOD-12.0.1 START] Re-enabled Notification Permission Status & Activation Row === -->
+              <div id="efNotifStatusRow" class="ef-notif-status-row">
+                <div style="text-align:right;min-width:0;flex:1;">
+                  <div class="ef-notif-title">إشعارات التطبيق</div>
+                  <div class="ef-notif-sub" id="efNotifStatusText">غير مفعّلة بعد</div>
+                </div>
+                <button type="button" id="btnEnableNotifSettings" class="ef-sys-btn-primary" style="width:auto;min-height:38px;padding:8px 14px;font-size:11.5px;white-space:nowrap;">تفعيل</button>
+              </div>
+              <!-- === [MOD-12.0.1 END] === -->
               <div id="efBgBatteryRow" class="ef-notif-status-row" style="display:none;">
                 <div style="text-align:right;min-width:0;flex:1;">
                   <div class="ef-notif-title">إشعارات الخلفية</div>
@@ -17128,7 +17137,7 @@ html.theme-spreading::view-transition-new(root) {
               <div class="ef93-seg" id="ef93DefThemeSeg">
                 <button type="button" class="ef93-seg-btn is-active" data-theme-mode="light">فاتح</button>
                 <button type="button" class="ef93-seg-btn" data-theme-mode="dark">داكن</button>
-                <button type="button" class="ef93-seg-btn" data-theme-mode="auto">تلقائي</button>
+                <!-- === [MOD-12.0.4 START] === --><button type="button" class="ef93-seg-btn" data-theme-mode="auto">حسب النظام</button><!-- === [MOD-12.0.4 END] === -->
               </div>
             </div>
           </div>
@@ -17263,11 +17272,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -17289,7 +17298,7 @@ html.theme-spreading::view-transition-new(root) {
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
           </div>
           <div class="lib-cat-title">الأسئلة</div>
-          <div class="lib-cat-count" id="lib-count-questions">0 ورقة</div>
+          <div class="lib-cat-count" id="lib-count-questions">لا توجد أوراق</div>
         </button>
 
         <button type="button" class="lib-cat-card" id="lib-card-answers">
@@ -17297,7 +17306,7 @@ html.theme-spreading::view-transition-new(root) {
             <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
           <!-- === [MOD-10.2.6 START] --><div class="lib-cat-title">حلول الأسئلة</div><!-- === [MOD-10.2.6 END] === -->
-          <div class="lib-cat-count" id="lib-count-answers">0 ورقة</div>
+          <div class="lib-cat-count" id="lib-count-answers">لا توجد أوراق</div>
         </button>
       </div>
 
@@ -17349,11 +17358,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -17590,8 +17599,10 @@ html.theme-spreading::view-transition-new(root) {
           <div class="tab-panel active" id="ans-panel-questions">
             <div class="q-summary-bar">
               <div class="q-stat-pills">
-                <span class="stat-pill blue" id="ans-stat-q-count">2 أسئلة</span>
-                <span class="stat-pill mint" id="ans-marks-status-pill"><span id="ans-total-marks-val">40</span> درجة</span>
+                <!-- === [MOD-12.0.2 START] Proper Arabic Dual & Digits Default === -->
+                <span class="stat-pill blue" id="ans-stat-q-count">سؤالان</span>
+                <span class="stat-pill mint" id="ans-marks-status-pill"><span id="ans-total-marks-val">٤٠</span> درجة</span>
+                <!-- === [MOD-12.0.2 END] === -->
                 <button type="button" class="btn-dist-marks" id="ans-btn-dist-marks" title="توزيع 100 درجة بالتساوي على جميع الأجوبة">توزيع بالتساوي</button>
               </div>
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -17714,11 +17725,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -18215,11 +18226,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -18694,11 +18705,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -19146,11 +19157,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-11.6.1 START] Dynamic Science/Biology Topbar Title === --><span class="brand-name" id="science-topbar-title">نموذج العلوم</span><!-- === [MOD-11.6.1 END] === -->
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -19462,11 +19473,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -19772,11 +19783,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v11.9</span>
+                <span class="brand-sub">ExaForm &bull; v12.0</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v11.9</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.0</span>
               </div>
             </div>
           </div>
@@ -23210,6 +23221,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
     return true;
   }
+  /* === [MOD-12.0.5 START] === */ window.exaNativeSaveOrShare = exaNativeSaveOrShare; /* === [MOD-12.0.5 END] === */
 
   function downloadBlobFallback(blob, filename) {
     if (window.ExaFormNative) {
@@ -23642,14 +23654,23 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         errorMsg: 'استخدم خيار الطباعة المباشرة لحفظ ملف PDF بأعلى وضوح'
       }, callback);
     }
+    /* === [MOD-12.0.8 START] Native Android PrintManager + Cross-Platform Print === */
     document.getElementById('btn-action-browser-print').addEventListener('click', function () {
       closeShareModal();
       if (activeModel === 'answers') {
         document.body.classList.remove('print-target-math', 'print-target-english', 'print-target-science', 'print-target-chemistry', 'print-target-physics');
         document.body.classList.add('print-target-answers');
       }
-      setTimeout(function () { window.print(); }, 180);
+      setTimeout(function () {
+        if (window.ExaFormNative && typeof window.ExaFormNative.printCurrentWebView === 'function') {
+          var jobTitle = (typeof buildSmartExamFilename === 'function') ? buildSmartExamFilename('pdf').replace(/\.pdf$/i, '') : 'ExaForm';
+          window.ExaFormNative.printCurrentWebView(jobTitle);
+        } else {
+          window.print();
+        }
+      }, 180);
     });
+    /* === [MOD-12.0.8 END] === */
     /* === [MOD-9.8.1 END] === */
     /* === [MOD-1.3.2 END] === */
 
@@ -23803,7 +23824,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
 
     function autoBuildNoteText() {
-      var qWord = Q_WORDS_COUNT[state.reqQuestionsCount] || (state.reqQuestionsCount + ' أسئلة');
+      /* === [MOD-12.0.4 START] === */ var qWord = Q_WORDS_COUNT[state.reqQuestionsCount] || (state.reqQuestionsCount + (Number(state.reqQuestionsCount) >= 11 ? ' سؤالاً' : ' أسئلة')); /* === [MOD-12.0.4 END] === */
       state.noteText = 'ملاحظة: الإجابة عن ' + qWord + ' فقط لكل سؤال (' + state.perQuestionMarks + ' درجة)';
     }
 
@@ -24128,7 +24149,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     primary: {
       name: 'المرحلة الابتدائية',
       badge: 'أدوات المرحلة الابتدائية',
-      desc: 'تُعرض فقط أدوات المرحلة الابتدائية (كسور، أعداد كسرية، أقواس، عمليات عمودية، أنماط، أفرع أ/ب)',
+      /* === [MOD-12.0.4 START] === */ desc: 'أدوات المرحلة الابتدائية: كسور، عمليات عمودية، أنماط، وأفرع (أ/ب)', /* === [MOD-12.0.4 END] === */
       defaultArabicDigits: true,
       defaultBranchMode: 'branches_ar',
       qModes: ['direct', 'branches_ar', 'points_v', 'points_h', 'brackets'],
@@ -24172,7 +24193,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     inter: {
       name: 'المرحلة المتوسطة',
       badge: 'أدوات المرحلة المتوسطة',
-      desc: 'تُعرض فقط أدوات المرحلة المتوسطة (كسور جبرية، جذور، أسس، أقواس وقيمة مطلقة، أنظمة معادلات، أفرع A/B)',
+      /* === [MOD-12.0.4 START] === */ desc: 'أدوات المرحلة المتوسطة: كسور جبرية، جذور، أسس، معادلات، وأفرع (A/B)', /* === [MOD-12.0.4 END] === */
       defaultArabicDigits: false,
       defaultBranchMode: 'branches_en',
       qModes: ['direct', 'branches_en', 'points_v', 'points_h', 'brackets'],
@@ -24222,7 +24243,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     prep: {
       name: 'المرحلة الإعدادية',
       badge: 'أدوات المرحلة الإعدادية',
-      desc: 'تُعرض فقط أدوات المرحلة الإعدادية (تكاملات، دوال مثلثية ولوغاريتمية، أعداد مركبة، أقواس وفترات، جذور وأسس، أفرع A/B)',
+      /* === [MOD-12.0.4 START] === */ desc: 'أدوات المرحلة الإعدادية: تكاملات، دوال، أعداد مركبة، وأفرع (A/B)', /* === [MOD-12.0.4 END] === */
       defaultArabicDigits: false,
       defaultBranchMode: 'branches_en',
       qModes: ['direct', 'branches_en', 'points_v', 'points_h', 'brackets'],
@@ -27452,7 +27473,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
 
     function mAutoNote() {
-      var qWord = Q_WORDS_COUNT[mathState.reqQuestionsCount] || (mathState.reqQuestionsCount + ' أسئلة');
+      /* === [MOD-12.0.4 START] === */ var qWord = Q_WORDS_COUNT[mathState.reqQuestionsCount] || (mathState.reqQuestionsCount + (Number(mathState.reqQuestionsCount) >= 11 ? ' سؤالاً' : ' أسئلة')); /* === [MOD-12.0.4 END] === */
       mathState.noteText = 'ملاحظة: الإجابة عن ' + qWord + ' فقط لكل سؤال (' + mathState.perQuestionMarks + ' درجة)';
     }
     document.getElementById('m-btn-pick-req-q').addEventListener('click', function () {
@@ -42148,7 +42169,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
       var loadBtn = document.getElementById(cfg.prefix + '-btn-load-sample');
       if (loadBtn) loadBtn.addEventListener('click', function () {
-        openConfirmModal('تحميل نموذج جاهز', 'سيتم استبدال الأسئلة الحالية بنموذج جاهز للصف المختار وفق المنهج العراقي. هل تريد المتابعة؟', function () {
+        openConfirmModal('تحميل نموذج جاهز', /* === [MOD-12.0.4 START] === */ 'سيتم استبدال الأسئلة الحالية بنموذج جاهز. هل تريد المتابعة؟' /* === [MOD-12.0.4 END] === */, function () {
           pushUndoImmediate();
           var fresh = cfg.createSample(st.stage, st.gradeId);
           Object.assign(st, fresh);
@@ -43637,7 +43658,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <div class="vs-app-version" id="vsAppVersion">v11.9</div>
+      <div class="vs-app-version" id="vsAppVersion">v12.0</div>
     </section>
   </div>
   
@@ -43646,7 +43667,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      /* MOD-11.3.5 START */ appVersion: 'v11.9', /* MOD-11.3.5 END */
+      /* MOD-11.3.5 START */ appVersion: 'v12.0', /* MOD-11.3.5 END */
       fields: [
         {
           id: 'whatsapp',
@@ -44368,7 +44389,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-11.7.3 START] === */ EF_APP_VERSION = '11.7' /* === [MOD-11.7.3 END] === */;
+  const /* === [MOD-12.0.10 START] === */ EF_APP_VERSION = '12.0'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.0.10 END] === */
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -44755,7 +44776,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return 'unsupported';
   }
   function updateNotifSettingsRow() {
-    /* MOD-11.3.5 START */ const stEl = null; const btn = null; /* MOD-11.3.5 END */
+    /* === [MOD-12.0.1 START] === */ const stEl = document.getElementById('efNotifStatusText'); const btn = document.getElementById('btnEnableNotifSettings'); /* === [MOD-12.0.1 END] === */
     if (!stEl || !btn) return;
     const st = getNotifPermissionState();
     if (st === 'granted') {
@@ -45041,7 +45062,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
   const btnAllow = document.getElementById('btnAllowNotifPrompt');
   const btnSkip = document.getElementById('btnSkipNotifPrompt');
-  /* MOD-11.3.5 START */ const btnEnableSet = null; /* MOD-11.3.5 END */
+  /* === [MOD-12.0.1 START] === */ const btnEnableSet = document.getElementById('btnEnableNotifSettings'); /* === [MOD-12.0.1 END] === */
   const btnBgBat = document.getElementById('btnBgBatteryAndroid');
   const btnCloseNotif = document.getElementById('btnCloseNotifOverlay');
   const btnDoUpd = document.getElementById('btnDoAndroidUpdate');
@@ -45116,7 +45137,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         /* [MOD-11.2.2] */ if (txt) txt.textContent = 'جارٍ التحقق من وجود تحديثات...';
         if (pctEl) pctEl.textContent = '0%';
         btnDoUpd.disabled = true;
-        btnDoUpd.textContent = 'جاري التنزيل...';
+        btnDoUpd.textContent = 'جارٍ التنزيل...';
         window.ExaFormNative.downloadAndInstallApk(activeUpdateUrl, activeUpdateVer);
         return;
       }
@@ -46605,12 +46626,14 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       writeJson('exaform_shared_profile_v1', prof);
     } catch (_) {}
 
+    /* === [MOD-12.0.7 START] Include Answers Studio in Settings Defaults Sync === */
     if (!onlyChangedField || onlyChangedField === 'profile') {
-      if (s.admin) ['inp-admin', 'm-inp-admin', 's-inp-admin', 'c-inp-admin', 'p-inp-admin'].forEach((id) => setInputVal(id, s.admin, true));
-      if (s.school) ['inp-school', 'm-inp-school', 'eng-school', 's-inp-school', 'c-inp-school', 'p-inp-school'].forEach((id) => setInputVal(id, s.school, true));
-      if (s.role) ['sel-teacher-role', 'm-sel-teacher-role', 's-sel-teacher-role', 'c-inp-teacher-role', 'p-inp-teacher-role'].forEach((id) => setInputVal(id, s.role, true));
-      if (s.teacher) ['inp-teacher-name', 'm-inp-teacher-name', 'eng-teacher', 's-inp-teacher-name', 'c-inp-teacher-name', 'p-inp-teacher-name'].forEach((id) => setInputVal(id, s.teacher, true));
+      if (s.admin) ['inp-admin', 'm-inp-admin', 's-inp-admin', 'c-inp-admin', 'p-inp-admin', 'ansEdAdmin'].forEach((id) => setInputVal(id, s.admin, true));
+      if (s.school) ['inp-school', 'm-inp-school', 'eng-school', 's-inp-school', 'c-inp-school', 'p-inp-school', 'ansEdSchool'].forEach((id) => setInputVal(id, s.school, true));
+      if (s.role) ['sel-teacher-role', 'm-sel-teacher-role', 's-sel-teacher-role', 'c-inp-teacher-role', 'p-inp-teacher-role', 'ansEdRole'].forEach((id) => setInputVal(id, s.role, true));
+      if (s.teacher) ['inp-teacher-name', 'm-inp-teacher-name', 'eng-teacher', 's-inp-teacher-name', 'c-inp-teacher-name', 'p-inp-teacher-name', 'ansEdTeacher'].forEach((id) => setInputVal(id, s.teacher, true));
     }
+    /* === [MOD-12.0.7 END] === */
     if (!onlyChangedField || onlyChangedField === 'font') {
       ['sel-paper-font', 'm-sel-paper-font', 's-sel-paper-font', 'c-sel-paper-font', 'p-sel-paper-font'].forEach((id) => setInputVal(id, s.font, true));
     }
@@ -46855,19 +46878,36 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return { header, questions: normQs, rawState: st };
   }
 
+  /* === [MOD-12.0.8 START] In-Page Isolated Print for Android WebView & iOS Standalone PWA === */
   function openPrintWindow(title, bodyHtml, isEn) {
-    const w = window.open('', '_blank');
+    const isStandaloneOrNative = !!(window.ExaFormNative || window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches));
+    const w = isStandaloneOrNative ? null : window.open('', '_blank');
     if (!w) {
-      // Fallback: temporary print container in current document
+      const prev = document.getElementById('ef93TempPrintHost');
+      if (prev) prev.remove();
       const box = document.createElement('div');
       box.id = 'ef93TempPrintHost';
+      box.setAttribute('dir', isEn ? 'ltr' : 'rtl');
       box.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#fff;color:#111;padding:20px;overflow:auto;';
       box.innerHTML = bodyHtml;
+      document.body.classList.add('ef-temp-print-active');
       document.body.appendChild(box);
-      window.print();
-      setTimeout(() => box.remove(), 400);
+      const cleanup = () => {
+        document.body.classList.remove('ef-temp-print-active');
+        try { box.remove(); } catch (_) {}
+      };
+      if (window.ExaFormNative && typeof window.ExaFormNative.printCurrentWebView === 'function') {
+        setTimeout(() => {
+          window.ExaFormNative.printCurrentWebView(String(title || 'ExaForm'));
+          setTimeout(cleanup, 1500);
+        }, 120);
+      } else {
+        window.addEventListener('afterprint', cleanup, { once: true });
+        setTimeout(() => { window.print(); setTimeout(cleanup, 1200); }, 120);
+      }
       return;
     }
+    /* === [MOD-12.0.8 END] === */
     w.document.open();
     w.document.write(`<!DOCTYPE html><html lang="${isEn ? 'en' : 'ar'}" dir="${isEn ? 'ltr' : 'rtl'}"><head><meta charset="UTF-8"><title>${esc(title)}</title>
       <style>
@@ -47399,7 +47439,21 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     // Settings Archive / Bank / Backup / Clear
     document.getElementById('ef93BtnOpenArchiveSettings')?.addEventListener('click', openArchiveModal);
     document.getElementById('ef93BtnOpenBankSettings')?.addEventListener('click', openBankModal);
-    /* === [MOD-10.3.7 START] Full Offline JSON Backup & Restore (v10.3 Schema + Live Refresh) === */
+    /* === [MOD-12.0.5 START] Bulletproof Offline JSON Backup & Live In-Memory Restore (v12.0) === */
+    function reloadAllStudiosFromStorage() {
+      const st = getStage();
+      try { if (typeof window.exaLoadBasicIsolatedStage === 'function') window.exaLoadBasicIsolatedStage(st); } catch (_) {}
+      try { if (typeof window.exaLoadMathIsolatedStage === 'function') window.exaLoadMathIsolatedStage(st); } catch (_) {}
+      try { if (typeof window.exaLoadEngIsolatedStage === 'function') window.exaLoadEngIsolatedStage(st); } catch (_) {}
+      try { if (typeof window.exaLoadSciIsolatedStage === 'function') window.exaLoadSciIsolatedStage(st); } catch (_) {}
+      try { if (window.chemStudio && typeof window.chemStudio.loadState === 'function') { window.chemStudio.loadState(); window.chemStudio.renderAll(); } } catch (_) {}
+      try { if (window.physStudio && typeof window.physStudio.loadState === 'function') { window.physStudio.loadState(); window.physStudio.renderAll(); } } catch (_) {}
+      try { if (typeof window.exaReloadAnswersStudio === 'function') window.exaReloadAnswersStudio(); } catch (_) {}
+      setTimeout(() => {
+        try { applyPaperOverlaysAll(); } catch (_) {}
+        try { if (typeof window.exaRefreshMultiPagePreview === 'function') window.exaRefreshMultiPagePreview(); } catch (_) {}
+      }, 120);
+    }
     document.getElementById('ef93BtnExportBackup')?.addEventListener('click', () => {
       const dump = {};
       let itemCount = 0;
@@ -47410,24 +47464,28 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           itemCount++;
         }
       }
+      const curVer = (typeof window.EF_APP_VERSION === 'string' && window.EF_APP_VERSION) ? window.EF_APP_VERSION : '12.0';
       const payload = {
         app: 'ExaForm',
-        /* MOD-11.7.3 START */ version: '11.7', /* MOD-11.7.3 END */
+        version: curVer,
         exportedAt: new Date().toISOString(),
         keysCount: itemCount,
         data: dump
       };
       const jsonStr = JSON.stringify(payload, null, 2);
-      const fname = 'ExaForm_FullBackup_v11.2_' + new Date().toISOString().slice(0, 10) + '.json';
-      if (window.ExaFormNative && typeof window.ExaFormNative.saveBase64File === 'function') {
+      const fname = 'ExaForm_FullBackup_v' + curVer + '_' + new Date().toISOString().slice(0, 10) + '.json';
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      if (window.ExaFormNative && typeof window.exaNativeSaveOrShare === 'function') {
+        window.exaNativeSaveOrShare(blob, fname, 'application/json', false);
+      } else if (window.ExaFormNative && typeof window.ExaFormNative.saveFileToDownloads === 'function') {
         const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
-        window.ExaFormNative.saveBase64File(fname, 'application/json', b64);
+        window.ExaFormNative.saveFileToDownloads(b64, fname, 'application/json');
+        toast('تم تصدير النسخة الاحتياطية (' + efArCount(itemCount, ['سجل واحد','سجلان','سجلات','سجلاً']) + ')');
       } else {
-        const blob = new Blob([jsonStr], { type: 'application/json' });
         const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        toast('تم تصدير النسخة الاحتياطية (' + efArCount(itemCount, ['سجل واحد','سجلان','سجلات','سجلاً']) + ')');
       }
-      toast('تم تصدير النسخة الاحتياطية (' + efArCount(itemCount, ['سجل واحد','سجلان','سجلات','سجلاً']) + ')');
     });
     document.getElementById('ef93BtnImportBackup')?.addEventListener('click', () => document.getElementById('ef93InpImportBackup').click());
     document.getElementById('ef93InpImportBackup')?.addEventListener('change', (e) => {
@@ -47445,18 +47503,24 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             keys.forEach((k) => {
               try { localStorage.setItem(k, data[k]); } catch (_) {}
             });
+            // Reload all 7 studios from restored storage FIRST so in-memory state never overwrites restored data
+            reloadAllStudiosFromStorage();
             syncSettingsUI();
-            applyAllDefaultsToStudios();
             try {
               const s = getSettings();
               if (s && s.themeMode) applyThemeMode(s.themeMode);
+              else {
+                const th = localStorage.getItem('exambuilder_theme');
+                if (th) applyThemeMode(th);
+              }
             } catch (_) {}
+            try { if (typeof window.exaSyncExportQualityUI === 'function') window.exaSyncExportQualityUI(); } catch (_) {}
             if (typeof window.exaRefreshLibraryCounts === 'function') window.exaRefreshLibraryCounts();
             if (typeof window.exaRefreshSignatures === 'function') window.exaRefreshSignatures();
             toast('تمت استعادة النسخة الاحتياطية (' + efArCount(keys.length, ['سجل واحد','سجلان','سجلات','سجلاً']) + ')');
           };
           if (typeof openEf10Confirm === 'function') {
-            openEf10Confirm('سيتم استيراد ' + efArCount(keys.length, ['سجل واحد','سجلان','سجلات','سجلاً']) + ' من النسخة الاحتياطية (الأوراق والحلول والإعدادات والتوقيع). هل تريد المتابعة؟', applyRestore);
+            openEf10Confirm('سيتم استيراد ' + efArCount(keys.length, ['سجل واحد','سجلان','سجلات','سجلاً']) + ' من النسخة الاحتياطية. هل تريد المتابعة؟', applyRestore);
           } else {
             applyRestore();
           }
@@ -47465,11 +47529,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       r.readAsText(f);
       e.target.value = '';
     });
-    /* === [MOD-10.3.7 END] === */
-    /* === [MOD-11.3.5 START] Safe Drafts-Only Clear (Preserves Library, Bank, Signature, Settings, Theme & Session) === */
+    /* === [MOD-12.0.5 END] === */
+    /* === [MOD-12.0.6 START] Safe Stage-Aware Drafts-Only Clear (Clears All Isolated Stage Drafts + Reloads Studios) === */
     document.getElementById('ef93BtnClearAllDrafts')?.addEventListener('click', () => {
       const doClear = () => {
-        const DRAFT_KEYS = [
+        const DRAFT_PREFIXES = [
           'axis_exam_builder_state_v3_7',
           'exaform_math_state_v3_7',
           'exaform_eng_v3_7',
@@ -47483,22 +47547,23 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
           if (!k) continue;
-          if (DRAFT_KEYS.includes(k) || k.startsWith('exaform_answers_studio_v1')) {
+          if (DRAFT_PREFIXES.some((p) => k === p || k.startsWith(p + '__'))) {
             toRemove.push(k);
           }
         }
         toRemove.forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+        reloadAllStudiosFromStorage();
         syncSettingsUI();
         if (typeof window.exaRefreshLibraryCounts === 'function') window.exaRefreshLibraryCounts();
-        toast('تم تصفير المسودات النشطة مع الإبقاء على المكتبة والإعدادات والتوقيع');
+        toast('تم تصفير جميع المسودات مع الإبقاء على المكتبة والإعدادات والتوقيع');
       };
       if (typeof window.openConfirmModal === 'function') {
-        window.openConfirmModal('تصفير المسودات', 'سيتم تصفير المسودات النشطة في الاستوديوهات فقط مع الإبقاء على المكتبة والتوقيع والإعدادات وحسابك. هل تريد المتابعة؟', doClear);
-      } else if (confirm('سيتم تصفير المسودات النشطة مع الإبقاء على المكتبة والإعدادات. هل تريد المتابعة؟')) {
+        window.openConfirmModal('تصفير المسودات', 'سيتم تصفير المسودات النشطة فقط مع الإبقاء على المكتبة والتوقيع والإعدادات. هل تريد المتابعة؟', doClear);
+      } else if (confirm('سيتم تصفير المسودات النشطة فقط مع الإبقاء على المكتبة والإعدادات. هل تريد المتابعة؟')) {
         doClear();
       }
     });
-    /* === [MOD-11.3.5 END] === */
+    /* === [MOD-12.0.6 END] === */
 
     // Question Bank bindings
     document.getElementById('ef93BankSearch')?.addEventListener('input', renderBankList);
@@ -47518,7 +47583,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       });
       writeJson(BANK_KEY, list.slice(0, 300));
       renderBankList();
-      toast('تم حفظ ' + added + ' سؤال في البنك');
+      /* === [MOD-12.0.4 START] === */ toast('تم حفظ ' + efArCount(added, ['سؤال واحد','سؤالان','أسئلة','سؤالاً']) + ' في البنك'); /* === [MOD-12.0.4 END] === */
     });
     document.getElementById('ef93BtnAddManualBank')?.addEventListener('click', () => {
       const t = document.getElementById('ef93BankNewTitle').value.trim();
@@ -50300,15 +50365,34 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     /* === [MOD-11.8.3 START] Fix fmt ReferenceError on Distribute Marks === */ toast('تم توزيع ' + (st.useArabicDigits && !st.isEn ? toAr(100) : '100') + ' درجة بالتساوي على الأجوبة'); /* === [MOD-11.8.3 END] === */
   });
 
+  /* === [MOD-12.0.5 START] Expose Live Answers Studio Reload Hook + Native-Safe Draft Export === */
+  window.exaReloadAnswersStudio = function () {
+    try {
+      const st = loadAnsState();
+      syncAnsSigButtons(st);
+      renderAnswersPaper();
+    } catch (_) {
+      try { renderAnswersPaper(); } catch (__) {}
+    }
+  };
+  /* === [MOD-12.0.5 END] === */
   document.getElementById('ans-btn-export-draft')?.addEventListener('click', () => {
+    /* === [MOD-12.0.5 START] Native-Safe Answers Draft Export + Dynamic Version === */
     const st = loadAnsState();
-    const blob = new Blob([JSON.stringify({ app: 'ExaForm', kind: 'answers_draft', /* MOD-11.7.3 START */ version: '11.7', /* MOD-11.7.3 END */ data: st }, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'ExaForm_Answers_Draft_' + new Date().toISOString().slice(0, 10) + '.json';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    toast('تم تصدير مسودة الأجوبة');
+    const ver = (typeof window.EF_APP_VERSION === 'string' && window.EF_APP_VERSION) ? window.EF_APP_VERSION : '12.0';
+    const fname = 'ExaForm_Answers_Draft_v' + ver + '_' + new Date().toISOString().slice(0, 10) + '.json';
+    const blob = new Blob([JSON.stringify({ app: 'ExaForm', kind: 'answers_draft', version: ver, data: st }, null, 2)], { type: 'application/json' });
+    if (typeof window.exaNativeSaveOrShare === 'function' && window.ExaFormNative) {
+      window.exaNativeSaveOrShare(blob, fname, 'application/json', false);
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fname;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+      toast('تم تصدير مسودة الأجوبة');
+    }
+    /* === [MOD-12.0.5 END] === */
   });
   document.getElementById('ans-btn-import-draft')?.addEventListener('click', () => document.getElementById('ans-inp-import-draft')?.click());
   document.getElementById('ans-inp-import-draft')?.addEventListener('change', (e) => {
@@ -50596,7 +50680,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       return (it.title + ' ' + it.subject + ' ' + (STAGE_NAMES_AR[it.stage] || '') + ' ' + (it.date || '')).toLowerCase().includes(q);
     });
     if (!filtered.length) {
-      host.innerHTML = '<div class="ef93-item-card" style="color:var(--text-secondary);font-size:12.5px;text-align:center;">لا توجد أوراق أسئلة محفوظة أو نشطة حالياً للاستيراد. قم بإنشاء أو حفظ ورقة أسئلة أولاً.</div>';
+      host.innerHTML = '<div class="ef93-item-card" style="color:var(--text-secondary);font-size:12.5px;text-align:center;">لا توجد أوراق أسئلة للاستيراد حالياً؛ أنشئ ورقة أسئلة أو احفظها أولاً.</div>';
       return;
     }
     const saved = filtered.filter((x) => x.kind === 'archive');
@@ -51075,8 +51159,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     const aCnt = collectAllCreatedAnswers().length;
     const qEl = document.getElementById('lib-count-questions');
     const aEl = document.getElementById('lib-count-answers');
-    if (qEl) qEl.textContent = efArCount(qCnt, ['ورقة واحدة','ورقتان','أوراق','ورقة'], toAr);
-    if (aEl) aEl.textContent = efArCount(aCnt, ['ورقة واحدة','ورقتان','أوراق','ورقة'], toAr);
+    /* === [MOD-12.0.4 START] Clean Zero State for Library Counts === */
+    if (qEl) qEl.textContent = qCnt === 0 ? 'لا توجد أوراق' : efArCount(qCnt, ['ورقة واحدة','ورقتان','أوراق','ورقة'], toAr);
+    if (aEl) aEl.textContent = aCnt === 0 ? 'لا توجد أوراق' : efArCount(aCnt, ['ورقة واحدة','ورقتان','أوراق','ورقة'], toAr);
+    /* === [MOD-12.0.4 END] === */
   }
 
   function showLibraryHubCards() {
@@ -51803,7 +51889,7 @@ body #ans-btn-toggle-sig {
   min-width: 82px !important;
 }
 
-/* 1.6 & 7.3: Safe bottom padding so (v11.9) watermark & VELOQ logo never overlap last card */
+/* 1.6 & 7.3: Safe bottom padding so (v12.0) watermark & VELOQ logo never overlap last card */
 .editor-pane,
 .studio-editor-col,
 .questions-list,
@@ -52220,6 +52306,191 @@ body #view-english .q-editor-card .btn-icon-sm svg {
 }
 /* === [MOD-11.7.1 & MOD-11.7.2 END] === */
 
+
+/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 START] v12.0 Visual & Layout Polish === */
+/* 1.2: Brand purple primary action in Notification Permission Prompt */
+#efNotifPermOverlay .ef-sys-btn-primary {
+  background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
+  box-shadow: 0 8px 20px -6px rgba(99, 102, 241, 0.45) !important;
+}
+#efNotifPermOverlay .ef-sys-ico {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(124, 58, 237, 0.12)) !important;
+  border-color: rgba(99, 102, 241, 0.34) !important;
+  color: #6366f1 !important;
+}
+html[data-theme="dark"] #efNotifPermOverlay .ef-sys-ico {
+  color: #a5b4fc !important;
+}
+
+/* 1.3: Hide empty progress banner & empty quick nav in Answers Studio */
+#ans-progress-banner:empty,
+#ans-q-quick-nav:empty {
+  display: none !important;
+}
+
+/* 1.4: Single-Row Compact Question Card Header for Science, Chemistry & Physics (matching Answers & English) */
+body #view-science .q-editor-card .q-card-top,
+body #view-chemistry .q-editor-card .q-card-top,
+body #view-physics .q-editor-card .q-card-top {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  width: 100% !important;
+  padding: 2px 0 !important;
+}
+body #view-science .q-editor-card .q-num-grade-row,
+body #view-chemistry .q-editor-card .q-num-grade-row,
+body #view-physics .q-editor-card .q-num-grade-row {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+body #view-science .q-editor-card .q-card-actions,
+body #view-chemistry .q-editor-card .q-card-actions,
+body #view-physics .q-editor-card .q-card-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 3px !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+}
+body #view-science .q-editor-card .q-mini-picker,
+body #view-chemistry .q-editor-card .q-mini-picker,
+body #view-physics .q-editor-card .q-mini-picker {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 7px !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+body #view-science .q-editor-card .q-mini-picker-input,
+body #view-chemistry .q-editor-card .q-mini-picker-input,
+body #view-physics .q-editor-card .q-mini-picker-input {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 5px !important;
+  font-size: 11px !important;
+  gap: 3px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+body #view-science .q-editor-card .q-mini-picker-input input,
+body #view-chemistry .q-editor-card .q-mini-picker-input input,
+body #view-physics .q-editor-card .q-mini-picker-input input {
+  width: 24px !important;
+  min-width: 22px !important;
+  font-size: 11px !important;
+  padding: 0 !important;
+}
+body #view-science .q-editor-card .q-mini-select,
+body #view-chemistry .q-editor-card .q-mini-select,
+body #view-physics .q-editor-card .q-mini-select {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 6px !important;
+  font-size: 11px !important;
+  min-width: 56px !important;
+  max-width: 132px !important;
+  flex: 1 1 68px !important;
+  text-overflow: ellipsis !important;
+  overflow: hidden !important;
+}
+body #view-science .q-editor-card .btn-q-collapse,
+body #view-chemistry .q-editor-card .btn-q-collapse,
+body #view-physics .q-editor-card .btn-q-collapse {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 7px !important;
+  font-size: 11px !important;
+  gap: 2px !important;
+  flex-shrink: 0 !important;
+}
+body #view-science .q-editor-card .btn-icon-sm,
+body #view-chemistry .q-editor-card .btn-icon-sm,
+body #view-physics .q-editor-card .btn-icon-sm {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+}
+body #view-science .q-editor-card .btn-icon-sm svg,
+body #view-chemistry .q-editor-card .btn-icon-sm svg,
+body #view-physics .q-editor-card .btn-icon-sm svg {
+  width: 13px !important;
+  height: 13px !important;
+}
+
+/* 7.2: Clean @media print isolation when #ef93TempPrintHost is active */
+@media print {
+  body.ef-temp-print-active > *:not(#ef93TempPrintHost) {
+    display: none !important;
+  }
+  body.ef-temp-print-active #ef93TempPrintHost {
+    position: static !important;
+    inset: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+}
+/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 END] === */
 </style>
+<!-- === [MOD-12.0.9 START] Forced-Exit Emergency State Flush + Storage Quota Warning Guard === -->
+<script>
+(function () {
+  'use strict';
+  var lastQuotaWarnAt = 0;
+  try {
+    var origSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      try {
+        return origSetItem.call(this, k, v);
+      } catch (err) {
+        var isQuota = err && (err.name === 'QuotaExceededError' || err.code === 22 || err.code === 1014 || /quota/i.test(String(err.message || '')));
+        if (isQuota) {
+          var now = Date.now();
+          if (now - lastQuotaWarnAt > 15000) {
+            lastQuotaWarnAt = now;
+            var msg = 'مساحة التخزين ممتلئة؛ يرجى تصدير نسخة احتياطية أو تقليل الصور المرفقة لتجنب فقدان التقدم.';
+            if (typeof window.showToast === 'function') window.showToast(msg);
+            else if (typeof window.toast === 'function') window.toast(msg);
+          }
+        }
+        throw err;
+      }
+    };
+  } catch (_) {}
+
+  function emergencyFlushActiveWork() {
+    try {
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT')) {
+        ae.dispatchEvent(new Event('input', { bubbles: true }));
+        ae.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    } catch (_) {}
+  }
+
+  window.addEventListener('pagehide', emergencyFlushActiveWork);
+  window.addEventListener('beforeunload', emergencyFlushActiveWork);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) emergencyFlushActiveWork();
+  });
+})();
+</script>
+<!-- === [MOD-12.0.9 END] === -->
 </body>
 </html>
