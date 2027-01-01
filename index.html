@@ -17062,6 +17062,52 @@ body.dark-mode .ef128-sync-note {
 }
 /* === [MOD-12.8.2 END] === */
 
+/* === [MOD-12.9.1 START] Calm Local-Only Question Image Placeholder Box === */
+.ef129-local-img-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  direction: rtl;
+  text-align: center;
+  margin: 6px auto;
+  padding: 9px 12px;
+  border: 1.5px dashed #94a3b8;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #475569;
+  font-family: 'Cairo', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.ef129-local-img-placeholder svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: #64748b;
+}
+.ef129-local-img-placeholder.is-compact {
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+html[data-theme="dark"] .ef129-local-img-placeholder:not(.exam-paper *),
+body.dark-mode .ef129-local-img-placeholder:not(.exam-paper *) {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(148, 163, 184, 0.45);
+  color: #cbd5e1;
+}
+html[data-theme="dark"] .ef129-local-img-placeholder:not(.exam-paper *) svg,
+body.dark-mode .ef129-local-img-placeholder:not(.exam-paper *) svg {
+  stroke: #94a3b8;
+}
+/* === [MOD-12.9.1 END] === */
+
 </style>
 </head>
 <body class="is-splash-active">
@@ -17145,7 +17191,7 @@ body.dark-mode .ef128-sync-note {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.8)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.9)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -17185,12 +17231,12 @@ body.dark-mode .ef128-sync-note {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v12.8</span>
+                <span class="brand-sub">v12.9</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -17314,11 +17360,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v12.8</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v12.9</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -17480,11 +17526,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -17741,11 +17787,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -17850,11 +17896,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -18254,11 +18300,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -18755,11 +18801,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -19229,11 +19275,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -19681,11 +19727,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-11.6.1 START] Dynamic Science/Biology Topbar Title === --><span class="brand-name" id="science-topbar-title">نموذج العلوم</span><!-- === [MOD-11.6.1 END] === -->
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -20026,11 +20072,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -20365,11 +20411,11 @@ body.dark-mode .ef128-sync-note {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.8</span>
+                <span class="brand-sub">ExaForm &bull; v12.9</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.9</span>
               </div>
             </div>
           </div>
@@ -27193,9 +27239,14 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       }).join('');
       return '<div class="math-horiz-sublist">' + subs + '</div>';
     }
+    /* === [MOD-12.9.1 START] Math Local-Only Image Placeholder === */
     if (item.widget === 'geom' && item.imgData) {
+      if (item.imgData === '__EF_LOCAL_IMG_OMITTED__') {
+        return '<div class="math-geom-wrap">' + (window.efRenderLocalImgPlaceholderHtml ? window.efRenderLocalImgPlaceholderHtml(false) : '') + '</div>';
+      }
       return '<div class="math-geom-wrap"><img class="math-geom-img" src="' + item.imgData + '" style="width:' + (item.imgWidth || 150) + 'px;" alt="شكل هندسي" /></div>';
     }
+    /* === [MOD-12.9.1 END] === */
     return '';
   }
 
@@ -29366,9 +29417,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
       var body = '';
       if (br.type === 'passage') {
+        /* === [MOD-12.9.1 START] English Passage Local-Only Image Placeholder === */
         var imgPart = br.passageImg
-          ? '<div class="eng-passage-img-box"><img class="eng-passage-img" src="' + br.passageImg + '" alt="" /></div>'
+          ? (br.passageImg === '__EF_LOCAL_IMG_OMITTED__'
+              ? '<div class="eng-passage-img-box">' + (window.efRenderLocalImgPlaceholderHtml ? window.efRenderLocalImgPlaceholderHtml(true) : '') + '</div>'
+              : '<div class="eng-passage-img-box"><img class="eng-passage-img" src="' + br.passageImg + '" alt="" /></div>')
           : '';
+        /* === [MOD-12.9.1 END] === */
         body += '<div class="eng-passage-wrap"><div class="eng-passage-text">' + escHtml(br.passage || '') + '</div>' + imgPart + '</div>';
         body += '<div class="eng-items-list' + (br.itemsLayout === 'horizontal' ? ' ef-horiz-items' : '') + '">' + (br.items || []).map(function (it, i) {
           return '<div class="eng-item-row"><span class="eng-item-num">' + (i + 1) + '-</span>' + escHtml(it) + '</div>';
@@ -29421,9 +29476,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         var pics = br.pics || [];
         var cols = Math.max(2, Math.min(6, pics.length || 3));
         body += '<div class="eng-pic-grid" style="--pic-cols:' + cols + ';">' + pics.map(function (p, i) {
+          /* === [MOD-12.9.1 START] English Picture Local-Only Placeholder === */
           var media = p.img
-            ? '<img class="eng-pic-thumb" src="' + p.img + '" alt="" />'
+            ? (p.img === '__EF_LOCAL_IMG_OMITTED__'
+                ? (window.efRenderLocalImgPlaceholderHtml ? window.efRenderLocalImgPlaceholderHtml(true) : '')
+                : '<img class="eng-pic-thumb" src="' + p.img + '" alt="" />')
             : '<div class="eng-pic-placeholder">Picture ' + (i + 1) + '</div>';
+          /* === [MOD-12.9.1 END] === */
           return '<div class="eng-pic-card">' + media + '<div class="eng-pic-caption">' + (i + 1) + '- ' + escHtml(p.caption || '............') + '</div></div>';
         }).join('') + '</div>';
       } else if (br.type === 'categorize') {
@@ -41187,9 +41246,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (!fig) return '';
     var inner = '';
     var isDiag = !(fig.kind === 'custom' && fig.dataUrl);
+    /* === [MOD-12.9.1 START] Science/Chem/Phys Local-Only Figure Placeholder === */
     if (!isDiag) {
-      inner = '<img src="' + fig.dataUrl + '" alt="' + escHtml(fig.caption || 'شكل علمي') + '">';
+      inner = (fig.dataUrl === '__EF_LOCAL_IMG_OMITTED__')
+        ? (window.efRenderLocalImgPlaceholderHtml ? window.efRenderLocalImgPlaceholderHtml(false) : '')
+        : '<img src="' + fig.dataUrl + '" alt="' + escHtml(fig.caption || 'شكل علمي') + '">';
     } else {
+    /* === [MOD-12.9.1 END] === */
       var diag = window.exaFindDiagram ? window.exaFindDiagram(diagramList, fig.diagramId) : (diagramList || []).find(function (d) { return d.id === fig.diagramId; });
       if (!diag) return '';
       inner = diag.render(fig.mode || 'labeled');
@@ -41282,9 +41345,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       var figHtml = '';
       if (q.figure) {
         var diagObj = q.figure.kind === 'diagram' ? SCI_DIAGRAMS.find(function (d) { return d.id === q.figure.diagramId; }) : null;
+        /* === [MOD-12.9.1 START] Science/Chem/Phys Editor Local-Only Thumbnail === */
         var thumb = q.figure.kind === 'custom' && q.figure.dataUrl
-          ? '<img src="' + q.figure.dataUrl + '" alt="">'
+          ? (q.figure.dataUrl === '__EF_LOCAL_IMG_OMITTED__'
+              ? (window.efRenderLocalImgPlaceholderHtml ? window.efRenderLocalImgPlaceholderHtml(true) : '')
+              : '<img src="' + q.figure.dataUrl + '" alt="">')
           : (diagObj ? diagObj.render(q.figure.mode || 'labeled') : '');
+        /* === [MOD-12.9.1 END] === */
         var modeLbl = q.figure.mode === 'numbered' ? 'أرقام للتأشير' : (q.figure.mode === 'blank' ? 'بدون تأشيرات' : 'مع التأشيرات');
         figHtml = '<div class="sci-fig-attached-card">'
           + '<div class="sci-fig-mini-thumb">' + thumb + '</div>'
@@ -45247,7 +45314,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <div class="vs-app-version" id="vsAppVersion">v12.8</div>
+      <div class="vs-app-version" id="vsAppVersion">v12.9</div>
     </section>
   </div>
   
@@ -45256,7 +45323,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      /* MOD-11.3.5 START */ appVersion: 'v12.8', /* MOD-11.3.5 END */
+      /* MOD-11.3.5 START */ appVersion: 'v12.9', /* MOD-11.3.5 END */
       fields: [
         {
           id: 'whatsapp',
@@ -45978,7 +46045,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.8'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
+  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.9'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -48404,22 +48471,33 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     }
 
     // 3. Universal attached images per question
+    /* === [MOD-12.9.1 START] Universal Question Images + Cross-Device Local-Only Placeholder === */
     paper.querySelectorAll('.ef93-q-img-wrap').forEach((n) => n.remove());
     const allImgs = readJson(QIMG_KEY, {});
-    const stImgs = allImgs[getStudioStorageKey(studioKey)] || {};
+    const curStoreKey = getStudioStorageKey(studioKey);
+    const stImgs = allImgs[curStoreKey] || {};
+    const allImgMeta = readJson('exaform_cloud_qimg_meta_v1', {});
+    const stImgMeta = allImgMeta[curStoreKey] || {};
     const qBlocks = paper.querySelectorAll('.paper-q-block, .eng-q-block');
     qBlocks.forEach((blk, idx) => {
       const item = stImgs[String(idx)];
-      if (!item || !item.dataUrl) return;
-      const w = document.createElement('div');
-      w.className = 'ef93-q-img-wrap align-' + (item.align || 'center');
-      const im = document.createElement('img');
-      im.src = item.dataUrl;
-      im.style.width = (item.width || 65) + '%';
-      im.alt = '';
-      w.appendChild(im);
-      blk.appendChild(w);
+      if (item && item.dataUrl && item.dataUrl !== '__EF_LOCAL_IMG_OMITTED__') {
+        const w = document.createElement('div');
+        w.className = 'ef93-q-img-wrap align-' + (item.align || 'center');
+        const im = document.createElement('img');
+        im.src = item.dataUrl;
+        im.style.width = (item.width || 65) + '%';
+        im.alt = '';
+        w.appendChild(im);
+        blk.appendChild(w);
+      } else if (stImgMeta[String(idx)]) {
+        const w = document.createElement('div');
+        w.className = 'ef93-q-img-wrap align-' + (stImgMeta[String(idx)].align || 'center');
+        w.innerHTML = window.efRenderLocalImgPlaceholderHtml ? window.efRenderLocalImgPlaceholderHtml(false) : '';
+        blk.appendChild(w);
+      }
     });
+    /* === [MOD-12.9.1 END] === */
 
     // 4. Render structured poetry & Quranic verse markers cleanly on paper
     // Format tokens: [[POETRY:sadr||ajuz;;sadr2||ajuz2]] and [[QURAN:verse]]
@@ -55031,6 +55109,59 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
   const PUSH_DEBOUNCE_MS = 2500;
   const MAX_TOMBSTONES = 200;
 
+  const QIMG_KEY_LOCAL = 'exaform_v93_qimages_v1';
+  const QIMG_META_KEY = 'exaform_cloud_qimg_meta_v1';
+  const SETTINGS_LOGO_KEYS = new Set(['exaform_v93_settings_v1', 'exaform_shared_profile_v1']);
+
+  window.efRenderLocalImgPlaceholderHtml = function(compact) {
+    return '<div class="ef129-local-img-placeholder' + (compact ? ' is-compact' : '') + '" data-ef-local-img-placeholder="1">'
+      + '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+      + '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>'
+      + '<circle cx="8.5" cy="8.5" r="1.5"/>'
+      + '<polyline points="21 15 16 10 5 21"/>'
+      + '</svg>'
+      + '<span>صورة محفوظة محلياً على الجهاز الأصلي — يمكنك إعادة إرفاقها</span>'
+      + '</div>';
+  };
+
+  function replaceSentinelImgsInRoot(root) {
+    try {
+      const imgs = (root && root.querySelectorAll) ? root.querySelectorAll('img') : [];
+      for (let i = 0; i < imgs.length; i++) {
+        const im = imgs[i];
+        const s = im.getAttribute('src') || '';
+        if (s.indexOf('__EF_LOCAL_IMG_OMITTED__') !== -1) {
+          const holder = document.createElement('div');
+          const isCompact = im.classList.contains('eng-pic-thumb') || im.classList.contains('eng-passage-img');
+          holder.innerHTML = window.efRenderLocalImgPlaceholderHtml(isCompact);
+          if (im.parentNode && holder.firstChild) {
+            im.parentNode.replaceChild(holder.firstChild, im);
+          }
+        }
+      }
+    } catch (_) {}
+  }
+
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    const __ef129Obs = new MutationObserver((muts) => {
+      for (let i = 0; i < muts.length; i++) {
+        const added = muts[i].addedNodes;
+        for (let j = 0; j < added.length; j++) {
+          const n = added[j];
+          if (n && n.nodeType === 1) {
+            if (n.tagName === 'IMG') {
+              const s = n.getAttribute('src') || '';
+              if (s.indexOf('__EF_LOCAL_IMG_OMITTED__') !== -1) replaceSentinelImgsInRoot(n.parentNode || document.body);
+            } else if (n.querySelector && n.querySelector('img[src*="__EF_LOCAL_IMG_OMITTED__"]')) {
+              replaceSentinelImgsInRoot(n);
+            }
+          }
+        }
+      }
+    });
+    __ef129Obs.observe(document.body, { childList: true, subtree: true });
+  }
+
   const EXACT_SYNC_KEYS = new Set([
     'exaform_v93_archive_v1',
     'exaform_v98_answers_archive_v1',
@@ -55176,71 +55307,110 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
     }
   }
 
-  function stripOversizedImagesForCloud(obj) {
+  /* === [MOD-12.9.1 START] Strip ALL Question Images from Cloud & Keep Sentinel for Clear Placeholder === */
+  function stripImagesForCloud(obj, allowSmallLogo) {
     if (obj === null || obj === undefined) return obj;
     if (typeof obj === 'string') {
-      if (obj.indexOf('data:image/') === 0 && obj.length > MAX_INLINE_IMG_CHARS) {
+      if (obj.indexOf('data:image/') === 0) {
+        if (allowSmallLogo && obj.length <= MAX_INLINE_IMG_CHARS) return obj;
         return '__EF_LOCAL_IMG_OMITTED__';
       }
       return obj;
     }
     if (Array.isArray(obj)) {
-      return obj.map(stripOversizedImagesForCloud);
+      return obj.map((item) => stripImagesForCloud(item, allowSmallLogo));
     }
     if (typeof obj === 'object') {
       const out = {};
       const ks = Object.keys(obj);
       for (let i = 0; i < ks.length; i++) {
-        out[ks[i]] = stripOversizedImagesForCloud(obj[ks[i]]);
+        out[ks[i]] = stripImagesForCloud(obj[ks[i]], allowSmallLogo);
       }
       return out;
     }
     return obj;
   }
 
-  function restoreLocalOmittedImages(cloudObj, localObj) {
+  function restoreLocalOmittedImages(cloudObj, localObj, isSettingsKey) {
     if (cloudObj === '__EF_LOCAL_IMG_OMITTED__') {
-      return (typeof localObj === 'string' && localObj.indexOf('data:image/') === 0) ? localObj : '';
+      if (typeof localObj === 'string' && localObj.indexOf('data:image/') === 0) {
+        return localObj;
+      }
+      return isSettingsKey ? '' : '__EF_LOCAL_IMG_OMITTED__';
     }
     if (Array.isArray(cloudObj)) {
-      return cloudObj.map((item, idx) => restoreLocalOmittedImages(item, Array.isArray(localObj) ? localObj[idx] : undefined));
+      return cloudObj.map((item, idx) => restoreLocalOmittedImages(item, Array.isArray(localObj) ? localObj[idx] : undefined, isSettingsKey));
     }
     if (cloudObj && typeof cloudObj === 'object') {
       const out = {};
       const ks = Object.keys(cloudObj);
       for (let i = 0; i < ks.length; i++) {
         const k = ks[i];
-        out[k] = restoreLocalOmittedImages(cloudObj[k], (localObj && typeof localObj === 'object') ? localObj[k] : undefined);
+        out[k] = restoreLocalOmittedImages(cloudObj[k], (localObj && typeof localObj === 'object') ? localObj[k] : undefined, isSettingsKey);
       }
       return out;
     }
     return cloudObj;
   }
 
-  function sanitizeValueForCloud(rawStr) {
+  function sanitizeValueForCloud(rawStr, keyName) {
     if (typeof rawStr !== 'string') return '';
     if (rawStr.indexOf('data:image/') === -1) return rawStr;
+    const allowSmallLogo = SETTINGS_LOGO_KEYS.has(keyName);
     try {
       const parsed = JSON.parse(rawStr);
-      const cleaned = stripOversizedImagesForCloud(parsed);
+      const cleaned = stripImagesForCloud(parsed, allowSmallLogo);
       return JSON.stringify(cleaned);
     } catch (_) {
-      return rawStr.length > MAX_INLINE_IMG_CHARS ? '' : rawStr;
+      return (allowSmallLogo && rawStr.length <= MAX_INLINE_IMG_CHARS) ? rawStr : '__EF_LOCAL_IMG_OMITTED__';
     }
   }
 
-  function restoreValueFromCloud(cloudStr, localStr) {
+  function restoreValueFromCloud(cloudStr, localStr, keyName) {
     if (typeof cloudStr !== 'string') return '';
     if (cloudStr.indexOf('__EF_LOCAL_IMG_OMITTED__') === -1) return cloudStr;
+    const isSettingsKey = SETTINGS_LOGO_KEYS.has(keyName);
     try {
       const cParsed = JSON.parse(cloudStr);
       let lParsed = null;
       try { lParsed = localStr ? JSON.parse(localStr) : null; } catch (_) {}
-      return JSON.stringify(restoreLocalOmittedImages(cParsed, lParsed));
+      return JSON.stringify(restoreLocalOmittedImages(cParsed, lParsed, isSettingsKey));
     } catch (_) {
       return cloudStr;
     }
   }
+
+  function buildLocalQImgMetadata() {
+    const out = {};
+    try {
+      const existingMeta = JSON.parse(rawGetItem(QIMG_META_KEY) || '{}');
+      if (existingMeta && typeof existingMeta === 'object') {
+        Object.keys(existingMeta).forEach((sk) => {
+          if (existingMeta[sk] && typeof existingMeta[sk] === 'object') {
+            out[sk] = Object.assign({}, existingMeta[sk]);
+          }
+        });
+      }
+    } catch (_) {}
+    try {
+      const localImgs = JSON.parse(rawGetItem(QIMG_KEY_LOCAL) || '{}');
+      if (localImgs && typeof localImgs === 'object') {
+        Object.keys(localImgs).forEach((sk) => {
+          const stMap = localImgs[sk];
+          if (!stMap || typeof stMap !== 'object') return;
+          if (!out[sk]) out[sk] = {};
+          Object.keys(stMap).forEach((qIdx) => {
+            const it = stMap[qIdx];
+            if (it && it.dataUrl) {
+              out[sk][qIdx] = { width: it.width || 65, align: it.align || 'center', localOnly: true };
+            }
+          });
+        });
+      }
+    } catch (_) {}
+    return out;
+  }
+  /* === [MOD-12.9.1 END] === */
 
   function extractItemTs(item) {
     if (!item || typeof item !== 'object') return 0;
@@ -55330,17 +55500,18 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
       if (!isSyncableKey(k)) continue;
       const val = rawGetItem(k);
       if (typeof val === 'string') {
-        data[k] = sanitizeValueForCloud(val);
+        data[k] = sanitizeValueForCloud(val, k);
         keysCount++;
       }
     }
     const meta = loadMeta();
     return {
-      schema: 1,
-      appVersion: (typeof window.EF_APP_VERSION === 'string' && window.EF_APP_VERSION) ? window.EF_APP_VERSION : '12.8',
+      schema: 2,
+      appVersion: (typeof window.EF_APP_VERSION === 'string' && window.EF_APP_VERSION) ? window.EF_APP_VERSION : '12.9',
       updatedAt: Date.now(),
       keysCount: keysCount,
       deletedIds: (meta.deletedIds || []).slice(-MAX_TOMBSTONES),
+      qimgMeta: buildLocalQImgMetadata(),
       data: data
     };
   }
@@ -55410,9 +55581,10 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
             if (!isSyncableKey(k) || typeof cloudData[k] !== 'string') continue;
             const localVal = rawGetItem(k);
             if (MERGE_ARRAY_KEYS.has(k)) {
+              const restoredCloudArr = restoreValueFromCloud(cloudData[k], localVal, k);
               const mergedStr = isFreshLogin && !localVal
-                ? cloudData[k]
-                : mergeArrayJsonStrings(localVal, cloudData[k], tombstoneSet);
+                ? restoredCloudArr
+                : mergeArrayJsonStrings(localVal, restoredCloudArr, tombstoneSet);
               if (mergedStr !== localVal) {
                 rawSetItem(k, mergedStr);
                 localChangedFromCloud = true;
@@ -55420,7 +55592,7 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
             } else {
               const shouldTakeCloud = isFreshLogin || !localVal || (!meta.dirty && cloudTs >= (meta.lastSyncAt || 0)) || (cloudTs > (meta.lastSyncAt || 0) && options.preferCloud);
               if (shouldTakeCloud) {
-                const restored = restoreValueFromCloud(cloudData[k], localVal);
+                const restored = restoreValueFromCloud(cloudData[k], localVal, k);
                 if (restored !== localVal) {
                   rawSetItem(k, restored);
                   localChangedFromCloud = true;
@@ -55433,8 +55605,33 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
         }
       }
 
+      /* === [MOD-12.9.1 START] Sync Lightweight Question-Image Metadata Manifest === */
+      if (cloudRecord && cloudRecord.qimgMeta && typeof cloudRecord.qimgMeta === 'object') {
+        isApplyingCloudPull = true;
+        try {
+          const mergedMeta = buildLocalQImgMetadata();
+          Object.keys(cloudRecord.qimgMeta).forEach((sk) => {
+            if (!mergedMeta[sk]) mergedMeta[sk] = {};
+            const cMap = cloudRecord.qimgMeta[sk];
+            if (cMap && typeof cMap === 'object') {
+              Object.keys(cMap).forEach((qIdx) => {
+                if (!mergedMeta[sk][qIdx]) mergedMeta[sk][qIdx] = cMap[qIdx];
+              });
+            }
+          });
+          const nextMetaStr = JSON.stringify(mergedMeta);
+          if (nextMetaStr !== rawGetItem(QIMG_META_KEY)) {
+            rawSetItem(QIMG_META_KEY, nextMetaStr);
+            localChangedFromCloud = true;
+          }
+        } finally {
+          isApplyingCloudPull = false;
+        }
+      }
+      /* === [MOD-12.9.1 END] === */
       if (localChangedFromCloud) {
         refreshLiveAppUI();
+        setTimeout(() => replaceSentinelImgsInRoot(document.body), 160);
       }
 
       const shouldPush = options.direction === 'push-only' || meta.dirty || !cloudData || options.manual || localChangedFromCloud;
@@ -55495,7 +55692,7 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
   Storage.prototype.setItem = function(key, value) {
     const prevVal = (this === localStorage && !isApplyingCloudPull && isSyncableKey(key)) ? rawGetItem(key) : null;
     rawSetItem.call(this, key, value);
-    if (this === localStorage && !isApplyingCloudPull && isSyncableKey(key)) {
+    if (this === localStorage && !isApplyingCloudPull && (isSyncableKey(key) || key === QIMG_KEY_LOCAL)) {
       const strVal = String(value);
       if (strVal !== prevVal) {
         trackArrayDeletions(key, prevVal, strVal);
@@ -55514,7 +55711,7 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
 
   Storage.prototype.removeItem = function(key) {
     rawRemoveItem.call(this, key);
-    if (this === localStorage && !isApplyingCloudPull && isSyncableKey(key)) {
+    if (this === localStorage && !isApplyingCloudPull && (isSyncableKey(key) || key === QIMG_KEY_LOCAL)) {
       const userKey = getActiveUsername();
       if (userKey) {
         const meta = loadMeta();
@@ -55536,6 +55733,7 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
       }
       toRemove.forEach((k) => { try { rawRemoveItem(k); } catch (_) {} });
       try { rawRemoveItem(META_KEY); } catch (_) {}
+      try { rawRemoveItem(QIMG_META_KEY); } catch (_) {}
     } finally {
       isApplyingCloudPull = false;
     }
