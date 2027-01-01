@@ -14218,7 +14218,7 @@ html[data-theme="dark"] .ans-tbl-mobile-dock {
 }
 /* === [MOD-11.1.2 END] === */
 
-/* === [MOD-11.2.1 & MOD-11.2.5 START] v12.2 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
+/* === [MOD-11.2.1 & MOD-11.2.5 START] v12.3 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
 /* 1.1: Prevent .q-summary-bar actions (+ إضافة سؤال) from overflowing off-screen on 360px/390px in ALL studios */
 .q-summary-bar {
   display: flex !important;
@@ -16610,6 +16610,91 @@ html.theme-spreading::view-transition-new(root) {
 }
 /* === [MOD-10.1.1 - MOD-10.1.8 END] === */
 
+
+/* === [MOD-12.3.3 START] Smooth Multi-Page Touch Scrolling Without Bounce-Back === */
+.preview-viewport,
+.ans-preview-viewport {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-bottom: 64px !important;
+}
+/* === [MOD-12.3.3 END] === */
+
+/* === [MOD-12.3.5 START] Branch Type Custom Picker Pill & Branch Compare Table === */
+.ef-branch-type-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.ef-branch-type-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-color, #d5dce6);
+  background: var(--bg-soft, #f4f6fa);
+  color: var(--text-primary, #1e293b);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  max-width: 100%;
+}
+.ef-branch-type-btn:hover {
+  border-color: var(--accent, #7c3aed);
+}
+.ef-branch-type-btn .ef-bt-lbl {
+  color: var(--text-secondary, #64748b);
+  font-weight: 600;
+  font-size: 11px;
+}
+.ef-branch-type-btn .ef-bt-val {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ef-branch-type-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+html[data-theme="dark"] .ef-branch-type-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #f1f5f9;
+}
+html[data-theme="dark"] .ef-branch-type-btn .ef-bt-lbl {
+  color: #94a3b8;
+}
+.ef-branch-cmp-box {
+  margin-top: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-color, #cbd5e1);
+  background: var(--bg-soft, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+html[data-theme="dark"] .ef-branch-cmp-box {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.ef-subpoint-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+/* === [MOD-12.3.5 END] === */
+
 </style>
 </head>
 <body class="is-splash-active">
@@ -16693,7 +16778,7 @@ html.theme-spreading::view-transition-new(root) {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.2)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.3)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -16733,12 +16818,12 @@ html.theme-spreading::view-transition-new(root) {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v12.2</span>
+                <span class="brand-sub">v12.3</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -16862,11 +16947,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v12.2</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v12.3</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -17028,11 +17113,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -17272,11 +17357,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -17358,11 +17443,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -17762,11 +17847,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -18263,11 +18348,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -18737,11 +18822,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -19189,11 +19274,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-11.6.1 START] Dynamic Science/Biology Topbar Title === --><span class="brand-name" id="science-topbar-title">نموذج العلوم</span><!-- === [MOD-11.6.1 END] === -->
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -19534,11 +19619,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -19873,11 +19958,11 @@ html.theme-spreading::view-transition-new(root) {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.2</span>
+                <span class="brand-sub">ExaForm &bull; v12.3</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.2</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.3</span>
               </div>
             </div>
           </div>
@@ -21751,6 +21836,71 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   /* === [MOD-10.1.8 END] === */
 
   /* === Built-in Picker Modal (Years & Numbers) === */
+  /* === [MOD-12.3.2 START] Arabic Grade Grammar Helper (تمييز العدد للدرجات) === */
+  window.efFormatArabicGrade = function (val, fmtFn) {
+    var raw = String(val === undefined || val === null ? '' : val).replace(/[٠-٩]/g, function (d) {
+      return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    });
+    var n = parseInt(raw, 10);
+    if (!isFinite(n) || n <= 0) return '';
+    var fmt = typeof fmtFn === 'function' ? fmtFn : function (x) { return String(x); };
+    var mod100 = n % 100;
+    if (n === 1) return 'درجة واحدة';
+    if (n === 2) return 'درجتان';
+    if (mod100 >= 3 && mod100 <= 10) return fmt(n) + ' درجات';
+    return fmt(n) + ' درجة';
+  };
+  /* === [MOD-12.3.2 END] === */
+
+  /* === [MOD-12.3.5 START] Unified Branch Type Registry & Custom Picker (All Arabic Studios) === */
+  window.EF_BRANCH_TYPES = [
+    { id: 'direct', label: 'سؤال مباشر', sub: 'منطوق فرع مباشر بدون قائمة فرعية إلزامية', prompt: '' },
+    { id: 'define', label: 'تعاريف (عرّف ما يأتي)', sub: 'عرّف ما يأتي :- مع نقاط فرعية', prompt: 'عرّف ما يأتي :-' },
+    { id: 'blanks', label: 'فراغات (املأ الفراغات)', sub: 'املأ الفراغات الآتية بما يناسبها :-', prompt: 'املأ الفراغات الآتية بما يناسبها :-' },
+    { id: 'truefalse', label: 'صح وخطأ مع تصحيح الخطأ', sub: 'ضع كلمة (صح) أو (خطأ) أمام العبارات الآتية :-', prompt: 'ضع كلمة (صح) أو (خطأ) أمام العبارات الآتية مع تصحيح الخطأ إن وجد :-' },
+    { id: 'explain', label: 'علل ما يأتي', sub: 'علّل ما يأتي :- (اذكر السبب)', prompt: 'علّل ما يأتي :-' },
+    { id: 'brackets', label: 'اختر من بين الأقواس', sub: 'اختر الإجابة الصحيحة من بين الأقواس :-', prompt: 'اختر الإجابة الصحيحة من بين الأقواس لكل مما يأتي :-' },
+    { id: 'enumerate', label: 'عدّد ما يأتي', sub: 'عدّد ما يأتي :- (اذكر / عدّد نقاطاً)', prompt: 'عدّد ما يأتي :-' },
+    { id: 'custom', label: 'سؤال مخصص', sub: 'كتابة منطوق الفرع بحرية كاملة', prompt: '' },
+    { id: 'compare', label: 'جدول مقارنة', sub: 'جدول مقارنة من عمودين داخل الفرع', prompt: 'قارن بين ما يأتي :-' }
+  ];
+  window.efGetBranchTypes = function (includeCompare) {
+    return window.EF_BRANCH_TYPES.filter(function (t) {
+      return includeCompare ? true : t.id !== 'compare';
+    });
+  };
+  window.efGetBranchTypeMeta = function (id) {
+    var key = id || 'direct';
+    for (var i = 0; i < window.EF_BRANCH_TYPES.length; i++) {
+      if (window.EF_BRANCH_TYPES[i].id === key) return window.EF_BRANCH_TYPES[i];
+    }
+    return window.EF_BRANCH_TYPES[0];
+  };
+  window.efIsDefaultBranchPrompt = function (txt) {
+    var t = String(txt || '').trim();
+    if (!t) return true;
+    for (var i = 0; i < window.EF_BRANCH_TYPES.length; i++) {
+      if (window.EF_BRANCH_TYPES[i].prompt && window.EF_BRANCH_TYPES[i].prompt === t) return true;
+    }
+    return false;
+  };
+  window.efOpenBranchTypePicker = function (currentType, includeCompare, onSelect) {
+    var opts = window.efGetBranchTypes(!!includeCompare).map(function (t) {
+      return { value: t.id, label: t.label, sub: t.sub };
+    });
+    openPickerModal({
+      title: 'اختر نوع الفرع',
+      listMode: true,
+      selected: currentType || 'direct',
+      options: opts,
+      onSelect: function (val) {
+        if (typeof onSelect === 'function') onSelect(val, window.efGetBranchTypeMeta(val));
+      }
+    });
+  };
+  window.efOpenPickerModal = openPickerModal;
+  /* === [MOD-12.3.5 END] === */
+
   function openPickerModal(config) {
     var backdrop = document.getElementById('picker-modal-backdrop');
     var titleEl = document.getElementById('picker-modal-title');
@@ -22252,6 +22402,49 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         }
         /* === [MOD-8.8.7 END] === */
 
+        /* === [MOD-12.3.5 START] Branch Type Custom Picker & Bracket Choices (Basic) === */
+        if (q.mode === 'branches') {
+          var btMeta = window.efGetBranchTypeMeta(item.branchType || 'direct');
+          var btRow = document.createElement('div');
+          btRow.className = 'ef-branch-type-row';
+          var btBtn = document.createElement('button');
+          btBtn.type = 'button';
+          btBtn.className = 'ef-branch-type-btn';
+          btBtn.title = 'اختر نوع الفرع';
+          btBtn.innerHTML = '<span class="ef-bt-lbl">نوع الفرع:</span><span class="ef-bt-val">' + escHtml(btMeta.label) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>';
+          btBtn.addEventListener('click', function () {
+            window.efOpenBranchTypePicker(item.branchType || 'direct', false, function (val, meta) {
+              item.branchType = val;
+              if (meta.prompt && window.efIsDefaultBranchPrompt(item.text)) {
+                item.text = meta.prompt;
+              }
+              if (val !== 'direct' && (!Array.isArray(item.subpoints) || !item.subpoints.length)) {
+                item.subpoints = ['', ''];
+              }
+              saveState();
+              renderQuestionsEditor();
+              renderPaper();
+            });
+          });
+          btRow.appendChild(btBtn);
+          body.appendChild(btRow);
+
+          if (item.branchType === 'brackets' && (!item.subpoints || !item.subpoints.length)) {
+            var bChInp = document.createElement('input');
+            bChInp.type = 'text';
+            bChInp.className = 'item-input ef-choices-input';
+            bChInp.placeholder = 'خيارات الأقواس مفصولة بفاصلة (مثال: خيار ١، خيار ٢، خيار ٣)';
+            bChInp.value = item.choices || '';
+            bChInp.addEventListener('input', function (ev) {
+              item.choices = ev.target.value;
+              saveState();
+              renderPaper();
+            });
+            body.appendChild(bChInp);
+          }
+        }
+        /* === [MOD-12.3.5 END] === */
+
         /* === [MOD-12.2.1 START] Branch Subpoints with Numbered/Bulleted & Vertical/Horizontal Controls (Basic) === */
         if (item.subpoints && item.subpoints.length > 0) {
           var subBox = document.createElement('div');
@@ -22323,7 +22516,28 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             spRow.appendChild(spNum);
             spRow.appendChild(spInp);
             spRow.appendChild(spDel);
-            subBox.appendChild(spRow);
+            /* === [MOD-12.3.5 START] Subpoint Bracket Choices (Basic) === */
+            if (q.mode === 'branches' && item.branchType === 'brackets') {
+              var spWrap = document.createElement('div');
+              spWrap.className = 'ef-subpoint-wrap';
+              spWrap.appendChild(spRow);
+              var spCh = document.createElement('input');
+              spCh.type = 'text';
+              spCh.className = 'item-input ef-choices-input';
+              spCh.placeholder = 'خيارات الأقواس مفصولة بفاصلة (مثال: خيار ١، خيار ٢، خيار ٣)';
+              spCh.value = (item.subChoices && item.subChoices[sIdx]) || '';
+              spCh.addEventListener('input', function (ev) {
+                if (!Array.isArray(item.subChoices)) item.subChoices = [];
+                item.subChoices[spIdx] = ev.target.value;
+                saveState();
+                renderPaper();
+              });
+              spWrap.appendChild(spCh);
+              subBox.appendChild(spWrap);
+            } else {
+              subBox.appendChild(spRow);
+            }
+            /* === [MOD-12.3.5 END] === */
           });
           body.appendChild(subBox);
         }
@@ -22343,19 +22557,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           renderPaper();
         });
 
-        var btnChoice = document.createElement('button');
-        btnChoice.type = 'button';
-        btnChoice.className = 'micro-btn';
-        btnChoice.textContent = '+ أقواس خيارات';
-        btnChoice.addEventListener('click', function () {
-          item.text = (item.text ? item.text + ' ' : '') + '( خيار ١ / خيار ٢ / خيار ٣ )';
-          saveState();
-          renderQuestionsEditor();
-          renderPaper();
-        });
-
+        /* === [MOD-12.3.1 START] Remove + أقواس خيارات button (Basic) === */
         tools.appendChild(btnBlank);
-        tools.appendChild(btnChoice);
+        /* === [MOD-12.3.1 END] === */
 
         if (q.mode === 'branches') {
           var btnSub = document.createElement('button');
@@ -22502,7 +22706,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     var qHtml = '<div class="paper-questions">';
     state.questions.forEach(function (q, qIdx) {
       var qPrefix = 'س' + fmtNum(q.num) + ' / ';
-      var gradeTag = '(' + fmtNum(q.grade) + ' درجة)';
+      /* === [MOD-12.3.2 START] === */ var gradeTag = q.grade ? ('(' + window.efFormatArabicGrade(q.grade, fmtNum) + ')') : ''; /* === [MOD-12.3.2 END] === */
       var items = q.items || [];
       var hasTitle = q.title && q.title.trim().length > 0;
 
@@ -22525,9 +22729,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           var prefixInline = (!hasTitle && idx === 0) ? '<span class="paper-q-item-marker">' + escHtml(qPrefix) + '</span>' : '';
           var isLastItem = idx === items.length - 1;
           var hasSubs = item.subpoints && item.subpoints.length > 0;
-          /* === [MOD-9.0.1 START] Fix Basic Paper Bracket Choices Detection === */
-          var chFormatted = ((q.qType === 'choice' || q.type === 'choice') && item.choices && window.efFormatBracketChoices)
-          /* === [MOD-9.0.1 END] === */
+          /* === [MOD-12.3.5 START] Basic Paper Branch Type (Brackets & True/False) === */
+          var chFormatted = (((q.qType === 'choice' || q.type === 'choice') || (q.mode === 'branches' && item.branchType === 'brackets')) && item.choices && window.efFormatBracketChoices)
+          /* === [MOD-12.3.5 END] === */
             ? window.efFormatBracketChoices(fmtTextDigits(item.choices), false) : '';
           var chSpan = chFormatted
             ? '<span class="ef-bracket-choices' + (q.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(chFormatted) + '</span>'
@@ -22552,18 +22756,24 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             var spIsBul = item.subStyle === 'bullet';
             var spIsHoriz = item.subLayout === 'horizontal';
             qHtml += '<div class="paper-q-sublist' + (spIsHoriz ? ' is-horiz' : '') + '">';
+            /* === [MOD-12.3.5 START] Basic Paper Branch Subpoint Type Rendering === */
             item.subpoints.forEach(function (sp, sIdx) {
               var spM = spIsBul ? '•' : (fmtNum(sIdx + 1) + '.');
+              var spTail = (item.branchType === 'truefalse') ? '  (      )' : '';
+              var spChRaw = (item.branchType === 'brackets' && item.subChoices && item.subChoices[sIdx]) ? item.subChoices[sIdx] : '';
+              var spChFmt = (spChRaw && window.efFormatBracketChoices) ? window.efFormatBracketChoices(fmtTextDigits(spChRaw), false) : '';
+              var spChSpan = spChFmt ? '<span class="ef-bracket-choices">' + escHtml(spChFmt) + '</span>' : '';
               var isVeryLast = isLastItem && (sIdx === item.subpoints.length - 1);
               if (isVeryLast && !spIsHoriz) {
                 qHtml += '<div class="paper-q-footer-row">' +
-                  '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(spM) + '</span><span>' + escHtml(fmtTextDigits(sp)) + '</span></div>' +
+                  '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(spM) + '</span><span>' + escHtml(fmtTextDigits(sp)) + spTail + spChSpan + '</span></div>' +
                   '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span>' +
                 '</div>';
               } else {
-                qHtml += '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(spM) + '</span><span>' + escHtml(fmtTextDigits(sp)) + '</span></div>';
+                qHtml += '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(spM) + '</span><span>' + escHtml(fmtTextDigits(sp)) + spTail + spChSpan + '</span></div>';
               }
             });
+            /* === [MOD-12.3.5 END] === */
             qHtml += '</div>';
             if (isLastItem && spIsHoriz && gradeTag) {
               qHtml += '<div class="paper-q-footer-row"><span></span><span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
@@ -22603,16 +22813,23 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
   /* === Preview Zoom & Auto-Fit === */
   /* === [MOD-2.1.2 START] Exact Scaled Paper Framing Helper (Zero Mobile Clipping) === */
+  /* === [MOD-12.3.3 START] Exact Multi-Page Scaled Wrapper Height & Scroll Preservation === */
   function applyScaledPaperFrame(wrapId, paperId, z) {
     var wrap = document.getElementById(wrapId);
     var paper = document.getElementById(paperId);
     if (!wrap || !paper) return;
+    var vp = wrap.closest('.preview-viewport, .ans-preview-viewport');
+    var prevScrollTop = vp ? vp.scrollTop : 0;
     paper.style.transform = 'scale(' + z.toFixed(3) + ')';
     var pw = paper.offsetWidth || 794;
-    var ph = paper.offsetHeight || 1123;
+    var ph = Math.max(paper.offsetHeight || 1123, paper.scrollHeight || 0);
     wrap.style.width = Math.ceil(pw * z) + 'px';
-    wrap.style.height = Math.ceil(ph * z) + 'px';
+    wrap.style.height = (Math.ceil(ph * z) + 8) + 'px';
+    if (vp && prevScrollTop > 0 && Math.abs(vp.scrollTop - prevScrollTop) > 2) {
+      vp.scrollTop = prevScrollTop;
+    }
   }
+  /* === [MOD-12.3.3 END] === */
   /* === [MOD-2.1.2 END] === */
 
   function applyZoom(z) {
@@ -22788,7 +23005,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
       y += Math.round(5 * scale);
       var qPrefix = 'س' + fmtNum(q.num) + ' / ';
-      var gradeTag = '(' + fmtNum(q.grade) + ' درجة)';
+      /* === [MOD-12.3.2 START] === */ var gradeTag = q.grade ? ('(' + window.efFormatArabicGrade(q.grade, fmtNum) + ')') : ''; /* === [MOD-12.3.2 END] === */
       var items = q.items || [];
       var hasTitle = q.title && q.title.trim().length > 0;
 
@@ -23985,7 +24202,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     function autoBuildNoteText() {
       /* === [MOD-12.0.4 START] === */ var qWord = Q_WORDS_COUNT[state.reqQuestionsCount] || (state.reqQuestionsCount + (Number(state.reqQuestionsCount) >= 11 ? ' سؤالاً' : ' أسئلة')); /* === [MOD-12.0.4 END] === */
-      state.noteText = 'ملاحظة: الإجابة عن ' + qWord + ' فقط لكل سؤال (' + state.perQuestionMarks + ' درجة)';
+      /* === [MOD-12.3.2 START] === */ state.noteText = 'ملاحظة: الإجابة عن ' + qWord + ' فقط لكل سؤال (' + window.efFormatArabicGrade(state.perQuestionMarks, fmtNum) + ')'; /* === [MOD-12.3.2 END] === */
     }
 
     document.getElementById('btn-build-note').addEventListener('click', function () {
@@ -25991,8 +26208,37 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         inp.value = item.text || '';
         inp.addEventListener('focus', function () { lastFocusedMathInput = inp; });
         splitWrap.appendChild(inp);
+        /* === [MOD-12.3.5 START] Branch Type Custom Picker (Math Card) === */
+        if (q.mode === 'branches_ar' || q.mode === 'branches_en') {
+          var mBtMeta = window.efGetBranchTypeMeta(item.branchType || 'direct');
+          var mBtRow = document.createElement('div');
+          mBtRow.className = 'ef-branch-type-row';
+          var mBtBtn = document.createElement('button');
+          mBtBtn.type = 'button';
+          mBtBtn.className = 'ef-branch-type-btn';
+          mBtBtn.title = 'اختر نوع الفرع';
+          mBtBtn.innerHTML = '<span class="ef-bt-lbl">نوع الفرع:</span><span class="ef-bt-val">' + escHtml(mBtMeta.label) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>';
+          mBtBtn.addEventListener('click', function () {
+            window.efOpenBranchTypePicker(item.branchType || 'direct', false, function (val, meta) {
+              pushMathUndoImmediate();
+              item.branchType = val;
+              if (meta.prompt && window.efIsDefaultBranchPrompt(item.text)) {
+                item.text = meta.prompt;
+              }
+              if (val !== 'direct' && (!Array.isArray(item.subpoints) || !item.subpoints.length)) {
+                item.subpoints = ['', ''];
+              }
+              saveMathState();
+              renderMathQuestionsEditor();
+              renderMathPaper();
+            });
+          });
+          mBtRow.appendChild(mBtBtn);
+          splitWrap.appendChild(mBtRow);
+        }
+        /* === [MOD-12.3.5 END] === */
         /* === [MOD-8.8.7 START] Per-Item Bracket Choices Input (Math) === */
-        if (q.mode === 'brackets') {
+        if (q.mode === 'brackets' || ((q.mode === 'branches_ar' || q.mode === 'branches_en') && item.branchType === 'brackets' && (!item.subpoints || !item.subpoints.length))) {
           var mChInp = document.createElement('input');
           mChInp.type = 'text';
           mChInp.className = 'item-input ef-choices-input';
@@ -26385,7 +26631,28 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
               mSpDel.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
               mSpDel.addEventListener('click', function () { pushMathUndoImmediate(); item.subpoints.splice(spIdx, 1); saveMathState(); renderMathQuestionsEditor(); renderMathPaper(); });
               mSpRow.appendChild(mSpNum); mSpRow.appendChild(mSpInp); mSpRow.appendChild(mSpDel);
-              mSubBox.appendChild(mSpRow);
+              /* === [MOD-12.3.5 START] Math Subpoint Bracket Choices === */
+              if (item.branchType === 'brackets') {
+                var mSpWrap = document.createElement('div');
+                mSpWrap.className = 'ef-subpoint-wrap';
+                mSpWrap.appendChild(mSpRow);
+                var mSpCh = document.createElement('input');
+                mSpCh.type = 'text';
+                mSpCh.className = 'item-input ef-choices-input';
+                mSpCh.placeholder = 'خيارات الأقواس مفصولة بفاصلة (مثال: 5، 10، 15)';
+                mSpCh.value = (item.subChoices && item.subChoices[spIdx]) || '';
+                mSpCh.addEventListener('input', function (ev) {
+                  if (!Array.isArray(item.subChoices)) item.subChoices = [];
+                  item.subChoices[sIdx] = ev.target.value;
+                  saveMathState();
+                  renderMathPaper();
+                });
+                mSpWrap.appendChild(mSpCh);
+                mSubBox.appendChild(mSpWrap);
+              } else {
+                mSubBox.appendChild(mSpRow);
+              }
+              /* === [MOD-12.3.5 END] === */
             });
             body.appendChild(mSubBox);
           }
@@ -26513,7 +26780,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   /* === [MOD-3.8.1 START] Shared Single Math Question HTML Renderer + Wide Floating Studio === */
   function renderSingleMathQuestionHtml(q, extraClass, qIdx) {
     var qPrefix = 'س' + mFmtNum(q.num) + ' / ';
-    var gradeTag = '(' + mFmtNum(q.grade) + ' درجة)';
+    /* === [MOD-12.3.2 START] === */ var gradeTag = q.grade ? ('(' + window.efFormatArabicGrade(q.grade, mFmtNum) + ')') : ''; /* === [MOD-12.3.2 END] === */
     var items = q.items || [];
     var hasTitle = q.title && q.title.trim().length > 0;
     var blockClass = 'paper-q-block' + (extraClass ? ' ' + extraClass : '');
@@ -26566,8 +26833,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                 : ' ' + _itemMathRaw)
             : '';
           /* === [MOD-4.3.5 END] === */
-          /* === [MOD-8.8.7 START] Render Bracket Choices (Math) === */
-          var mChFmt = (q.mode === 'brackets' && item.choices && window.efFormatBracketChoices)
+          /* === [MOD-12.3.5 START] Render Branch Bracket Choices (Math) === */
+          var mChFmt = ((q.mode === 'brackets' || ((q.mode === 'branches_ar' || q.mode === 'branches_en') && item.branchType === 'brackets')) && item.choices && window.efFormatBracketChoices)
+          /* === [MOD-12.3.5 END] === */
             ? window.efFormatBracketChoices(mFmtDigits(item.choices), false) : '';
           var mChHtml = mChFmt
             ? '<span class="ef-bracket-choices' + (q.choicesPos === 'below' ? ' is-below' : '') + '">' + escHtml(mChFmt) + '</span>'
@@ -26584,10 +26852,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           if (mHasSubs) {
             var mSpBul = item.subStyle === 'bullet';
             var mSpHoriz = item.subLayout === 'horizontal';
+            /* === [MOD-12.3.5 START] Math Paper Branch Subpoint Type Rendering === */
             mSubHtml = '<div class="paper-q-sublist' + (mSpHoriz ? ' is-horiz' : '') + '">' + item.subpoints.map(function (sp, sIdx) {
               var mSpM = mSpBul ? '•' : (mFmtNum(sIdx + 1) + '.');
-              return '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(mSpM) + '</span><span>' + renderMixedRtlMath(sp || '', false) + '</span></div>';
+              var mSpTail = (item.branchType === 'truefalse') ? '  (      )' : '';
+              var mSpChRaw = (item.branchType === 'brackets' && item.subChoices && item.subChoices[sIdx]) ? item.subChoices[sIdx] : '';
+              var mSpChFmt = (mSpChRaw && window.efFormatBracketChoices) ? window.efFormatBracketChoices(mFmtDigits(mSpChRaw), false) : '';
+              var mSpChHtml = mSpChFmt ? '<span class="ef-bracket-choices">' + escHtml(mSpChFmt) + '</span>' : '';
+              return '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(mSpM) + '</span><span>' + renderMixedRtlMath(sp || '', false) + mSpTail + mSpChHtml + '</span></div>';
             }).join('') + '</div>';
+            /* === [MOD-12.3.5 END] === */
           }
           if (isLast && !widgetHtml && !mIsHoriz && !mHasSubs) {
             html += '<div class="paper-q-footer-row">' + itemLine + '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
@@ -27006,6 +27280,36 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         iHead.appendChild(iRight);
         iHead.appendChild(iActions);
         itemCard.appendChild(iHead);
+        /* === [MOD-12.3.5 START] Branch Type Custom Picker (Math Modal Studio) === */
+        if (q.mode === 'branches_ar' || q.mode === 'branches_en') {
+          var mmBtMeta = window.efGetBranchTypeMeta(item.branchType || 'direct');
+          var mmBtRow = document.createElement('div');
+          mmBtRow.className = 'ef-branch-type-row';
+          mmBtRow.style.marginBottom = '6px';
+          var mmBtBtn = document.createElement('button');
+          mmBtBtn.type = 'button';
+          mmBtBtn.className = 'ef-branch-type-btn';
+          mmBtBtn.innerHTML = '<span class="ef-bt-lbl">نوع الفرع:</span><span class="ef-bt-val">' + escHtml(mmBtMeta.label) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>';
+          mmBtBtn.addEventListener('click', function () {
+            window.efOpenBranchTypePicker(item.branchType || 'direct', false, function (val, meta) {
+              pushMathUndoImmediate();
+              item.branchType = val;
+              if (meta.prompt && window.efIsDefaultBranchPrompt(item.text)) {
+                item.text = meta.prompt;
+              }
+              if (val !== 'direct' && (!Array.isArray(item.subpoints) || !item.subpoints.length)) {
+                item.subpoints = ['', ''];
+              }
+              saveMathState();
+              renderMathPaper();
+              renderMathQuestionStudioBuilder();
+              renderMathQuestionStudioPreview();
+            });
+          });
+          mmBtRow.appendChild(mmBtBtn);
+          itemCard.appendChild(mmBtRow);
+        }
+        /* === [MOD-12.3.5 END] === */
       }
 
       /* Arabic Prompt */
@@ -27704,7 +28008,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     function mAutoNote() {
       /* === [MOD-12.0.4 START] === */ var qWord = Q_WORDS_COUNT[mathState.reqQuestionsCount] || (mathState.reqQuestionsCount + (Number(mathState.reqQuestionsCount) >= 11 ? ' سؤالاً' : ' أسئلة')); /* === [MOD-12.0.4 END] === */
-      mathState.noteText = 'ملاحظة: الإجابة عن ' + qWord + ' فقط لكل سؤال (' + mathState.perQuestionMarks + ' درجة)';
+      /* === [MOD-12.3.2 START] === */ mathState.noteText = 'ملاحظة: الإجابة عن ' + qWord + ' فقط لكل سؤال (' + window.efFormatArabicGrade(mathState.perQuestionMarks, mFmtNum) + ')'; /* === [MOD-12.3.2 END] === */
     }
     document.getElementById('m-btn-pick-req-q').addEventListener('click', function () {
       openPickerModal({
@@ -40601,7 +40905,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                 : '')
               + '<div class="sci-item-helpers"><div class="sci-item-helpers-left">'
               + '<button type="button" class="sci-mini-chip-btn" data-s-ins-blank="pt:' + idx + ':' + pi + '">+ فراغ</button>'
-              + '<button type="button" class="sci-mini-chip-btn" data-s-ins-opts="pt:' + idx + ':' + pi + '">+ أقواس خيارات</button>'
+              /* === [MOD-12.3.1 START] Removed + أقواس خيارات button (Science Points) === */ /* === [MOD-12.3.1 END] === */
               + '</div><button type="button" class="sci-mini-chip-btn danger" data-s-del-pt="' + idx + ':' + pi + '">حذف</button></div>'
               + '</div>';
           }).join('') + '</div>';
@@ -40617,6 +40921,34 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
               + '<input type="text" readonly inputmode="none" class="axis-input ef-marks-ro-field" style="width:62px;text-align:center;flex-shrink:0;cursor:pointer;" data-s-br-gr="' + idx + ':' + bi + '" value="' + (br.grade || '') + '" placeholder="درجة" title="اضغط لاختيار درجة الفرع">'
               /* === [MOD-11.3.2 END] === */
               + '</div>'
+              /* === [MOD-12.3.5 START] Science Branch Type Custom Picker & Specialized Controls === */
+              + '<div class="ef-branch-type-row">'
+              + '<button type="button" class="ef-branch-type-btn" data-s-br-type="' + idx + ':' + bi + '" title="اختر نوع الفرع">'
+              + '<span class="ef-bt-lbl">نوع الفرع:</span>'
+              + '<span class="ef-bt-val">' + escHtml(window.efGetBranchTypeMeta(br.branchType || 'direct').label) + '</span>'
+              + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>'
+              + '</button></div>'
+              + ((br.branchType === 'brackets' && (!Array.isArray(br.subpoints) || !br.subpoints.length))
+                ? ('<input type="text" class="axis-input ef-choices-input" style="margin-top:6px;" data-s-br-ch="' + idx + ':' + bi + '" value="' + escHtml(br.choices || '') + '" placeholder="خيارات الأقواس مفصولة بفاصلة (مثال: الحديد، النحاس، الذهب)">')
+                : '')
+              + (br.branchType === 'compare' ? (
+                '<div class="ef-branch-cmp-box">'
+                + '<div class="form-grid-2">'
+                + '<input type="text" class="axis-input sci-txt-target" data-s-br-cha="' + idx + ':' + bi + '" value="' + escHtml(br.cmpHeadA || '') + '" placeholder="عنوان العمود الأول">'
+                + '<input type="text" class="axis-input sci-txt-target" data-s-br-chb="' + idx + ':' + bi + '" value="' + escHtml(br.cmpHeadB || '') + '" placeholder="عنوان العمود الثاني">'
+                + '</div>'
+                + ((br.cmpRows || []).map(function (cr, ri) {
+                  return '<div class="form-grid-2" style="align-items:center;">'
+                    + '<input type="text" class="axis-input sci-txt-target" data-s-br-cra="' + idx + ':' + bi + ':' + ri + '" value="' + escHtml(cr.a || '') + '" placeholder="نقطة ١">'
+                    + '<div style="display:flex;gap:4px;align-items:center;">'
+                    + '<input type="text" class="axis-input sci-txt-target" data-s-br-crb="' + idx + ':' + bi + ':' + ri + '" value="' + escHtml(cr.b || '') + '" placeholder="نقطة ٢">'
+                    + '<button type="button" class="micro-btn danger" data-s-br-delcmp="' + idx + ':' + bi + ':' + ri + '" title="حذف الصف">×</button>'
+                    + '</div></div>';
+                }).join(''))
+                + '<button type="button" class="sci-mini-chip-btn" style="align-self:flex-start;" data-s-br-addcmp="' + idx + ':' + bi + '">+ إضافة صف مقارنة</button>'
+                + '</div>'
+              ) : '')
+              /* === [MOD-12.3.5 END] === */
               /* === [MOD-12.2.1 START] Science Branch Subpoints UI === */
               + (Array.isArray(br.subpoints) && br.subpoints.length ? (
                 '<div class="subpoints-box" style="margin-top:6px;">'
@@ -40630,17 +40962,23 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                 + '</div></div>'
                 + br.subpoints.map(function (sp, si) {
                   var spMk = br.subStyle === 'bullet' ? '•' : (sFmtNum(si + 1) + '.');
-                  return '<div class="subpoint-row">'
+                  var rowHtml = '<div class="subpoint-row">'
                     + '<span style="font-size:12px;font-weight:800;color:var(--text-secondary);min-width:18px;">' + spMk + '</span>'
                     + '<input type="text" class="item-input sci-txt-target" data-s-br-sp="' + idx + ':' + bi + ':' + si + '" value="' + escHtml(sp || '') + '" placeholder="نقطة فرعية...">'
                     + '<button type="button" class="micro-btn danger" data-s-br-delsp="' + idx + ':' + bi + ':' + si + '" title="حذف النقطة الفرعية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
                     + '</div>';
+                  if (br.branchType === 'brackets') {
+                    return '<div class="ef-subpoint-wrap">' + rowHtml
+                      + '<input type="text" class="axis-input ef-choices-input" data-s-br-spch="' + idx + ':' + bi + ':' + si + '" value="' + escHtml((br.subChoices && br.subChoices[si]) || '') + '" placeholder="خيارات الأقواس مفصولة بفاصلة (مثال: الحديد، النحاس، الذهب)">'
+                      + '</div>';
+                  }
+                  return rowHtml;
                 }).join('') + '</div>'
               ) : '')
               + '<div class="sci-item-helpers"><div class="sci-item-helpers-left">'
               + '<button type="button" class="sci-mini-chip-btn" data-s-br-addsp="' + idx + ':' + bi + '">+ نقطة فرعية</button>'
               + '<button type="button" class="sci-mini-chip-btn" data-s-ins-blank="br:' + idx + ':' + bi + '">+ فراغ</button>'
-              + '<button type="button" class="sci-mini-chip-btn" data-s-ins-opts="br:' + idx + ':' + bi + '">+ أقواس خيارات</button>'
+              /* === [MOD-12.3.1 START] Removed + أقواس خيارات button (Science Branches) === */ /* === [MOD-12.3.1 END] === */
               + '</div><button type="button" class="sci-mini-chip-btn danger" data-s-del-br="' + idx + ':' + bi + '">حذف</button></div>'
               /* === [MOD-12.2.1 END] === */
               + '</div>';
@@ -40731,7 +41069,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     var qsHtml = (sciState.questions || []).map(function (q, idx) {
       /* === [MOD-12.1.2 START] === */ var qPrefix = 'س' + sFmtNum(Number(q.num) || (idx + 1)) + ' / '; /* === [MOD-12.1.2 END] === */
-      var gradeTag = q.grade ? ('(' + sFmtNum(q.grade) + ' درجة)') : '';
+      /* === [MOD-12.3.2 START] === */ var gradeTag = q.grade ? ('(' + window.efFormatArabicGrade(q.grade, sFmtNum) + ')') : ''; /* === [MOD-12.3.2 END] === */
       var figBefore = (q.figure && q.figure.align === 'float-left') ? renderSciFigureHtml(q.figure, idx) : '';
       var figAfter = (q.figure && q.figure.align !== 'float-left') ? renderSciFigureHtml(q.figure, idx) : '';
       var body = '';
@@ -40754,20 +41092,30 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         body += '<div class="paper-q-body' + (sHoriz ? ' ef-horiz-items' : '') + '">' + q.branches.map(function (br, bi) {
       /* === [MOD-8.8.7 END] === */
           var isLast = (bi === q.branches.length - 1) && !figAfter;
-          var g = br.grade ? (' <span>(' + sFmtNum(br.grade) + ' درجات)</span>') : '';
-          /* === [MOD-8.9.6 START] Bold Branch Titles (Science) === */
-          var itemHtml = '<div class="paper-q-item paper-branch-head"><span class="paper-q-item-marker">' + escHtml(br.label || 'أ') + ' /</span><span>' + escHtml(br.text || '') + g + '</span></div>';
-          /* === [MOD-8.9.6 END] === */
-          /* === [MOD-12.2.1 START] Science Paper Branch Subpoints === */
+          /* === [MOD-12.3.2 START] === */ var g = br.grade ? (' <span>(' + window.efFormatArabicGrade(br.grade, sFmtNum) + ')</span>') : ''; /* === [MOD-12.3.2 END] === */
+          /* === [MOD-12.3.5 START] Science Paper Branch Type Rendering (Brackets / TrueFalse / Compare) === */
+          var sBrChFmt = (br.branchType === 'brackets' && br.choices && window.efFormatBracketChoices) ? window.efFormatBracketChoices(br.choices, false) : '';
+          var sBrChSpan = sBrChFmt ? '<span class="ef-bracket-choices">' + escHtml(sBrChFmt) + '</span>' : '';
+          var itemHtml = '<div class="paper-q-item paper-branch-head"><span class="paper-q-item-marker">' + escHtml(br.label || 'أ') + ' /</span><span>' + escHtml(br.text || '') + sBrChSpan + g + '</span></div>';
           var sSubHtml = '';
+          if (br.branchType === 'compare' && Array.isArray(br.cmpRows) && br.cmpRows.length) {
+            sSubHtml += '<div class="paper-q-sublist"><table class="sci-paper-compare"><thead><tr><th>' + escHtml(br.cmpHeadA || '') + '</th><th>' + escHtml(br.cmpHeadB || '') + '</th></tr></thead><tbody>'
+              + br.cmpRows.map(function (cr) { return '<tr><td>' + escHtml(cr.a || '') + '</td><td>' + escHtml(cr.b || '') + '</td></tr>'; }).join('')
+              + '</tbody></table></div>';
+          }
           if (Array.isArray(br.subpoints) && br.subpoints.length) {
             var sSpBul = br.subStyle === 'bullet';
             var sSpHoriz = br.subLayout === 'horizontal';
-            sSubHtml = '<div class="paper-q-sublist' + (sSpHoriz ? ' is-horiz' : '') + '">' + br.subpoints.map(function (sp, si) {
+            sSubHtml += '<div class="paper-q-sublist' + (sSpHoriz ? ' is-horiz' : '') + '">' + br.subpoints.map(function (sp, si) {
               var mk = sSpBul ? '•' : (sFmtNum(si + 1) + '.');
-              return '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(mk) + '</span><span>' + escHtml(sp || '') + '</span></div>';
+              var spTail = (br.branchType === 'truefalse') ? '  (      )' : '';
+              var spChRaw = (br.branchType === 'brackets' && br.subChoices && br.subChoices[si]) ? br.subChoices[si] : '';
+              var spChFmt = (spChRaw && window.efFormatBracketChoices) ? window.efFormatBracketChoices(spChRaw, false) : '';
+              var spChHtml = spChFmt ? '<span class="ef-bracket-choices">' + escHtml(spChFmt) + '</span>' : '';
+              return '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(mk) + '</span><span>' + escHtml(sp || '') + spTail + spChHtml + '</span></div>';
             }).join('') + '</div>';
           }
+          /* === [MOD-12.3.5 END] === */
           if (isLast && gradeTag && !sSubHtml) {
             return '<div class="paper-q-footer-row">' + itemHtml + '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
           }
@@ -41547,6 +41895,44 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         sciState.questions[Number(pb[0])].branches.splice(Number(pb[1]), 1);
         saveSciState(); renderSciQuestionsEditor(); renderSciPaper(); return;
       }
+      /* === [MOD-12.3.5 START] Science Branch Type Picker & Compare Click Handlers === */
+      if (t.hasAttribute('data-s-br-type')) {
+        var pbt = t.getAttribute('data-s-br-type').split(':');
+        var brT = sciState.questions[Number(pbt[0])].branches[Number(pbt[1])];
+        if (brT) {
+          window.efOpenBranchTypePicker(brT.branchType || 'direct', true, function (val, meta) {
+            pushSciUndoImmediate();
+            brT.branchType = val;
+            if (meta.prompt && window.efIsDefaultBranchPrompt(brT.text)) {
+              brT.text = meta.prompt;
+            }
+            if (val === 'compare') {
+              brT.cmpHeadA = brT.cmpHeadA || 'العمود الأول';
+              brT.cmpHeadB = brT.cmpHeadB || 'العمود الثاني';
+              if (!Array.isArray(brT.cmpRows) || !brT.cmpRows.length) brT.cmpRows = [{ a: '', b: '' }, { a: '', b: '' }];
+            } else if (val !== 'direct' && (!Array.isArray(brT.subpoints) || !brT.subpoints.length)) {
+              brT.subpoints = ['', ''];
+            }
+            saveSciState(); renderSciQuestionsEditor(); renderSciPaper();
+          });
+        }
+        return;
+      }
+      if (t.hasAttribute('data-s-br-addcmp')) {
+        var pbc = t.getAttribute('data-s-br-addcmp').split(':');
+        pushSciUndoImmediate();
+        var brC = sciState.questions[Number(pbc[0])].branches[Number(pbc[1])];
+        if (brC) { brC.cmpRows = brC.cmpRows || []; brC.cmpRows.push({ a: '', b: '' }); }
+        saveSciState(); renderSciQuestionsEditor(); renderSciPaper(); return;
+      }
+      if (t.hasAttribute('data-s-br-delcmp')) {
+        var pbdc = t.getAttribute('data-s-br-delcmp').split(':');
+        pushSciUndoImmediate();
+        var brDC = sciState.questions[Number(pbdc[0])].branches[Number(pbdc[1])];
+        if (brDC && Array.isArray(brDC.cmpRows)) brDC.cmpRows.splice(Number(pbdc[2]), 1);
+        saveSciState(); renderSciQuestionsEditor(); renderSciPaper(); return;
+      }
+      /* === [MOD-12.3.5 END] === */
       /* === [MOD-12.2.1 START] Science Branch Subpoints Click Handlers === */
       if (t.hasAttribute('data-s-br-addsp')) {
         var pbs = t.getAttribute('data-s-br-addsp').split(':');
@@ -41649,6 +42035,32 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         var brSp = sciState.questions[Number(psp[0])].branches[Number(psp[1])];
         if (brSp && Array.isArray(brSp.subpoints)) brSp.subpoints[Number(psp[2])] = el.value;
       /* === [MOD-12.2.1 END] === */
+      /* === [MOD-12.3.5 START] Science Branch Type Extra Inputs (Choices & Compare) === */
+      } else if (el.hasAttribute('data-s-br-ch')) {
+        var pch = el.getAttribute('data-s-br-ch').split(':');
+        var brCh = sciState.questions[Number(pch[0])].branches[Number(pch[1])];
+        if (brCh) brCh.choices = el.value;
+      } else if (el.hasAttribute('data-s-br-spch')) {
+        var pspch = el.getAttribute('data-s-br-spch').split(':');
+        var brSpCh = sciState.questions[Number(pspch[0])].branches[Number(pspch[1])];
+        if (brSpCh) { brSpCh.subChoices = brSpCh.subChoices || []; brSpCh.subChoices[Number(pspch[2])] = el.value; }
+      } else if (el.hasAttribute('data-s-br-cha')) {
+        var pcha = el.getAttribute('data-s-br-cha').split(':');
+        var brCha = sciState.questions[Number(pcha[0])].branches[Number(pcha[1])];
+        if (brCha) brCha.cmpHeadA = el.value;
+      } else if (el.hasAttribute('data-s-br-chb')) {
+        var pchb = el.getAttribute('data-s-br-chb').split(':');
+        var brChb = sciState.questions[Number(pchb[0])].branches[Number(pchb[1])];
+        if (brChb) brChb.cmpHeadB = el.value;
+      } else if (el.hasAttribute('data-s-br-cra')) {
+        var pcra = el.getAttribute('data-s-br-cra').split(':');
+        var brCra = sciState.questions[Number(pcra[0])].branches[Number(pcra[1])];
+        if (brCra && brCra.cmpRows && brCra.cmpRows[Number(pcra[2])]) brCra.cmpRows[Number(pcra[2])].a = el.value;
+      } else if (el.hasAttribute('data-s-br-crb')) {
+        var pcrb = el.getAttribute('data-s-br-crb').split(':');
+        var brCrb = sciState.questions[Number(pcrb[0])].branches[Number(pcrb[1])];
+        if (brCrb && brCrb.cmpRows && brCrb.cmpRows[Number(pcrb[2])]) brCrb.cmpRows[Number(pcrb[2])].b = el.value;
+      /* === [MOD-12.3.5 END] === */
       } else if (el.hasAttribute('data-s-br-gr')) {
         var p4 = el.getAttribute('data-s-br-gr').split(':');
         sciState.questions[Number(p4[0])].branches[Number(p4[1])].grade = Number(el.value) || 0;
@@ -42284,6 +42696,43 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                 + (q.type === 'brackets'
                   ? ('<input type="text" class="axis-input ef-choices-input" data-' + cfg.prefix + 'itemch="' + ii + '" data-qi="' + idx + '" value="' + escHtml((q.itemChoices && q.itemChoices[ii]) || '') + '" placeholder="خيارات الأقواس مفصولة بفاصلة (مثال: مول، غرام، لتر)">')
                   : '')
+                /* === [MOD-12.3.5 START] Chem/Phys Branch Type Custom Picker & Specialized Controls === */
+                + (q.type === 'branches' ? (
+                  (function () {
+                    var bMetaObj = (q.branchSubs && q.branchSubs[ii]) ? q.branchSubs[ii] : {};
+                    var bType = bMetaObj.bType || 'direct';
+                    var outBt = '<div class="ef-branch-type-row">'
+                      + '<button type="button" class="ef-branch-type-btn" data-' + cfg.prefix + 'btype="' + idx + ':' + ii + '" title="اختر نوع الفرع">'
+                      + '<span class="ef-bt-lbl">نوع الفرع:</span>'
+                      + '<span class="ef-bt-val">' + escHtml(window.efGetBranchTypeMeta(bType).label) + '</span>'
+                      + '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>'
+                      + '</button></div>';
+                    if (bType === 'brackets' && (!Array.isArray(bMetaObj.list) || !bMetaObj.list.length)) {
+                      outBt += '<input type="text" class="axis-input ef-choices-input" style="margin-top:6px;" data-' + cfg.prefix + 'bch="' + idx + ':' + ii + '" value="' + escHtml(bMetaObj.branchChoices || '') + '" placeholder="خيارات الأقواس مفصولة بفاصلة (مثال: مول، غرام، لتر)">';
+                    }
+                    if (bType === 'compare') {
+                      var bCols = bMetaObj.cmpCols || ['العمود الأول', 'العمود الثاني'];
+                      var bRows = bMetaObj.cmpRows || [['', '']];
+                      outBt += '<div class="ef-branch-cmp-box">'
+                        + '<div class="form-grid-2">'
+                        + '<input type="text" class="axis-input" data-' + cfg.prefix + 'bccol="' + idx + ':' + ii + ':0" value="' + escHtml(bCols[0] || '') + '" placeholder="عنوان العمود الأول">'
+                        + '<input type="text" class="axis-input" data-' + cfg.prefix + 'bccol="' + idx + ':' + ii + ':1" value="' + escHtml(bCols[1] || '') + '" placeholder="عنوان العمود الثاني">'
+                        + '</div>'
+                        + bRows.map(function (r, ri) {
+                          return '<div class="form-grid-2" style="align-items:center;">'
+                            + '<input type="text" class="axis-input" data-' + cfg.prefix + 'bcrow="' + idx + ':' + ii + ':' + ri + ':0" value="' + escHtml(r[0] || '') + '" placeholder="نقطة ١">'
+                            + '<div style="display:flex;gap:4px;align-items:center;">'
+                            + '<input type="text" class="axis-input" data-' + cfg.prefix + 'bcrow="' + idx + ':' + ii + ':' + ri + ':1" value="' + escHtml(r[1] || '') + '" placeholder="نقطة ٢">'
+                            + '<button type="button" class="micro-btn danger" data-' + cfg.prefix + 'bdelcmp="' + idx + ':' + ii + ':' + ri + '" title="حذف الصف">×</button>'
+                            + '</div></div>';
+                        }).join('')
+                        + '<button type="button" class="sci-mini-chip-btn" style="align-self:flex-start;" data-' + cfg.prefix + 'baddcmp="' + idx + ':' + ii + '">+ إضافة صف مقارنة</button>'
+                        + '</div>';
+                    }
+                    return outBt;
+                  })()
+                ) : '')
+                /* === [MOD-12.3.5 END] === */
                 /* === [MOD-12.2.1 START] Chem/Phys Branch Subpoints UI === */
                 + (q.type === 'branches' && q.branchSubs && q.branchSubs[ii] && Array.isArray(q.branchSubs[ii].list) && q.branchSubs[ii].list.length ? (
                   (function () {
@@ -42301,18 +42750,24 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
                       + '</div></div>'
                       + bs.list.map(function (sp, si) {
                         var mk = bSt === 'bullet' ? '•' : (fmtNum(si + 1) + '.');
-                        return '<div class="subpoint-row">'
+                        var rowHtml = '<div class="subpoint-row">'
                           + '<span style="font-size:12px;font-weight:800;color:var(--text-secondary);min-width:18px;">' + mk + '</span>'
                           + '<input type="text" class="item-input" data-' + cfg.prefix + 'subsp="' + idx + ':' + ii + ':' + si + '" value="' + escHtml(sp || '') + '" placeholder="نقطة فرعية...">'
                           + '<button type="button" class="micro-btn danger" data-' + cfg.prefix + 'delsp="' + idx + ':' + ii + ':' + si + '" title="حذف النقطة الفرعية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
                           + '</div>';
+                        if (bs.bType === 'brackets') {
+                          return '<div class="ef-subpoint-wrap">' + rowHtml
+                            + '<input type="text" class="axis-input ef-choices-input" data-' + cfg.prefix + 'subch="' + idx + ':' + ii + ':' + si + '" value="' + escHtml((bs.subChoices && bs.subChoices[si]) || '') + '" placeholder="خيارات الأقواس مفصولة بفاصلة (مثال: مول، غرام، لتر)">'
+                            + '</div>';
+                        }
+                        return rowHtml;
                       }).join('') + '</div>';
                   })()
                 ) : '')
                 + '<div class="sci-item-helpers"><div class="sci-item-helpers-left">'
                 + (q.type === 'branches' ? ('<button type="button" class="sci-mini-chip-btn" data-' + cfg.prefix + 'addsp="' + idx + ':' + ii + '">+ نقطة فرعية</button>') : '')
                 + '<button type="button" class="sci-mini-chip-btn" data-' + cfg.prefix + 'insblank="' + ii + '" data-qi="' + idx + '">+ فراغ</button>'
-                + '<button type="button" class="sci-mini-chip-btn" data-' + cfg.prefix + 'insopts="' + ii + '" data-qi="' + idx + '">+ أقواس خيارات</button>'
+                /* === [MOD-12.3.1 START] Removed + أقواس خيارات button (Chem/Phys) === */ /* === [MOD-12.3.1 END] === */
                 + '</div><button type="button" class="sci-mini-chip-btn danger" data-' + cfg.prefix + 'delitem="' + ii + '" data-qi="' + idx + '">حذف</button></div>'
                 /* === [MOD-12.2.1 END] === */
                 + '</div>';
@@ -42427,7 +42882,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       }
       var qsHtml = (st.questions || []).map(function (q, idx) {
         /* === [MOD-12.1.3 START] === */ var qPrefix = 'س' + fmtNum(Number(q.num) || (idx + 1)) + ' / '; /* === [MOD-12.1.3 END] === */
-        var gradeTag = q.grade ? ('(' + fmtNum(q.grade) + ' درجة)') : '';
+        /* === [MOD-12.3.2 START] === */ var gradeTag = q.grade ? ('(' + window.efFormatArabicGrade(q.grade, fmtNum) + ')') : ''; /* === [MOD-12.3.2 END] === */
         var figBefore = (q.figure && q.figure.align === 'float-left') ? renderFigureHtml(q.figure, idx) : '';
         var figAfter = (q.figure && q.figure.align !== 'float-left') ? renderFigureHtml(q.figure, idx) : '';
         var body = '';
@@ -42455,17 +42910,34 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             var cpItemCls = (q.type === 'branches') ? 'paper-q-item paper-branch-head' : 'paper-q-item';
             var itemHtml = '<div class="' + cpItemCls + '"><span class="paper-q-item-marker">' + marker + '</span><span>' + fmtSciSub(it || '') + tail + cpChSpan + '</span></div>';
             /* === [MOD-8.9.6 END] === */
-            /* === [MOD-12.2.1 START] Chem/Phys Paper Branch Subpoints === */
+            /* === [MOD-12.3.5 START] Chem/Phys Paper Branch Type Rendering (Brackets / TrueFalse / Compare) === */
             var cpSubHtml = '';
-            if (q.type === 'branches' && q.branchSubs && q.branchSubs[ii] && Array.isArray(q.branchSubs[ii].list) && q.branchSubs[ii].list.length) {
+            if (q.type === 'branches' && q.branchSubs && q.branchSubs[ii]) {
               var bObj = q.branchSubs[ii];
-              var cBul = bObj.style === 'bullet';
-              var cHor = bObj.layout === 'horizontal';
-              cpSubHtml = '<div class="paper-q-sublist' + (cHor ? ' is-horiz' : '') + '">' + bObj.list.map(function (sp, si) {
-                var mk = cBul ? '•' : (fmtNum(si + 1) + '.');
-                return '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(mk) + '</span><span>' + fmtSciSub(sp || '') + '</span></div>';
-              }).join('') + '</div>';
+              if (bObj.bType === 'brackets' && bObj.branchChoices && window.efFormatBracketChoices && (!Array.isArray(bObj.list) || !bObj.list.length)) {
+                var bChF = window.efFormatBracketChoices(bObj.branchChoices, false);
+                if (bChF) itemHtml = '<div class="' + cpItemCls + '"><span class="paper-q-item-marker">' + marker + '</span><span>' + fmtSciSub(it || '') + '<span class="ef-bracket-choices">' + escHtml(bChF) + '</span></span></div>';
+              }
+              if (bObj.bType === 'compare' && Array.isArray(bObj.cmpRows) && bObj.cmpRows.length) {
+                var bColsP = bObj.cmpCols || ['العمود الأول', 'العمود الثاني'];
+                cpSubHtml += '<div class="paper-q-sublist"><table class="sci-paper-compare"><thead><tr><th>' + escHtml(bColsP[0] || '') + '</th><th>' + escHtml(bColsP[1] || '') + '</th></tr></thead><tbody>'
+                  + bObj.cmpRows.map(function (r) { return '<tr><td>' + (r[0] ? escHtml(r[0]) : '&nbsp;') + '</td><td>' + (r[1] ? escHtml(r[1]) : '&nbsp;') + '</td></tr>'; }).join('')
+                  + '</tbody></table></div>';
+              }
+              if (Array.isArray(bObj.list) && bObj.list.length) {
+                var cBul = bObj.style === 'bullet';
+                var cHor = bObj.layout === 'horizontal';
+                cpSubHtml += '<div class="paper-q-sublist' + (cHor ? ' is-horiz' : '') + '">' + bObj.list.map(function (sp, si) {
+                  var mk = cBul ? '•' : (fmtNum(si + 1) + '.');
+                  var cTail = (bObj.bType === 'truefalse') ? '  (      )' : '';
+                  var cSpRaw = (bObj.bType === 'brackets' && bObj.subChoices && bObj.subChoices[si]) ? bObj.subChoices[si] : '';
+                  var cSpFmt = (cSpRaw && window.efFormatBracketChoices) ? window.efFormatBracketChoices(cSpRaw, false) : '';
+                  var cSpSpan = cSpFmt ? '<span class="ef-bracket-choices">' + escHtml(cSpFmt) + '</span>' : '';
+                  return '<div class="paper-q-item"><span class="paper-q-item-marker">' + escHtml(mk) + '</span><span>' + fmtSciSub(sp || '') + cTail + cSpSpan + '</span></div>';
+                }).join('') + '</div>';
+              }
             }
+            /* === [MOD-12.3.5 END] === */
             if (isLast && gradeTag && !cpHoriz && !cpSubHtml) {
               return '<div class="paper-q-footer-row">' + itemHtml + '<span class="paper-q-grade">' + escHtml(gradeTag) + '</span></div>';
             }
@@ -42904,6 +43376,56 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
             return;
           }
           /* === [MOD-12.1.3 END] === */
+          /* === [MOD-12.3.5 START] Chem/Phys Branch Type Picker & Compare Click Handlers === */
+          var cpBType = e.target.closest('[data-' + cfg.prefix + 'btype]');
+          if (cpBType) {
+            var pBt = cpBType.getAttribute('data-' + cfg.prefix + 'btype').split(':');
+            var qBt = st.questions[Number(pBt[0])];
+            if (qBt) {
+              qBt.branchSubs = qBt.branchSubs || {};
+              qBt.branchSubs[pBt[1]] = qBt.branchSubs[pBt[1]] || { list: [], style: 'num', layout: 'vertical' };
+              var curBt = qBt.branchSubs[pBt[1]].bType || 'direct';
+              window.efOpenBranchTypePicker(curBt, true, function (val, meta) {
+                pushUndoImmediate();
+                var bo = qBt.branchSubs[pBt[1]];
+                bo.bType = val;
+                var bIdx = Number(pBt[1]);
+                if (meta.prompt && Array.isArray(qBt.items) && window.efIsDefaultBranchPrompt(qBt.items[bIdx])) {
+                  qBt.items[bIdx] = meta.prompt;
+                }
+                if (val === 'compare') {
+                  bo.cmpCols = bo.cmpCols || ['العمود الأول', 'العمود الثاني'];
+                  if (!Array.isArray(bo.cmpRows) || !bo.cmpRows.length) bo.cmpRows = [['', ''], ['', '']];
+                } else if (val !== 'direct' && (!Array.isArray(bo.list) || !bo.list.length)) {
+                  bo.list = ['', ''];
+                }
+                saveSubjState(); renderQuestionsEditor(); renderPaper();
+              });
+            }
+            return;
+          }
+          var cpBAddCmp = e.target.closest('[data-' + cfg.prefix + 'baddcmp]');
+          if (cpBAddCmp) {
+            var pBc = cpBAddCmp.getAttribute('data-' + cfg.prefix + 'baddcmp').split(':');
+            pushUndoImmediate();
+            var qBc = st.questions[Number(pBc[0])];
+            if (qBc && qBc.branchSubs && qBc.branchSubs[pBc[1]]) {
+              qBc.branchSubs[pBc[1]].cmpRows = qBc.branchSubs[pBc[1]].cmpRows || [];
+              qBc.branchSubs[pBc[1]].cmpRows.push(['', '']);
+            }
+            saveSubjState(); renderQuestionsEditor(); renderPaper(); return;
+          }
+          var cpBDelCmp = e.target.closest('[data-' + cfg.prefix + 'bdelcmp]');
+          if (cpBDelCmp) {
+            var pBdc = cpBDelCmp.getAttribute('data-' + cfg.prefix + 'bdelcmp').split(':');
+            pushUndoImmediate();
+            var qBdc = st.questions[Number(pBdc[0])];
+            if (qBdc && qBdc.branchSubs && qBdc.branchSubs[pBdc[1]] && Array.isArray(qBdc.branchSubs[pBdc[1]].cmpRows)) {
+              qBdc.branchSubs[pBdc[1]].cmpRows.splice(Number(pBdc[2]), 1);
+            }
+            saveSubjState(); renderQuestionsEditor(); renderPaper(); return;
+          }
+          /* === [MOD-12.3.5 END] === */
           /* === [MOD-12.2.1 START] Chem/Phys Branch Subpoints Click Handlers === */
           var cpAddSp = e.target.closest('[data-' + cfg.prefix + 'addsp]');
           if (cpAddSp) {
@@ -43056,6 +43578,38 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
               scheduleTextUndo(); saveSubjState(); renderPaper();
             }
           /* === [MOD-12.2.1 END] === */
+          /* === [MOD-12.3.5 START] Chem/Phys Branch Type Extra Inputs === */
+          } else if (t.hasAttribute('data-' + cfg.prefix + 'bch')) {
+            var pBch = t.getAttribute('data-' + cfg.prefix + 'bch').split(':');
+            var qBch = st.questions[Number(pBch[0])];
+            if (qBch && qBch.branchSubs && qBch.branchSubs[pBch[1]]) {
+              qBch.branchSubs[pBch[1]].branchChoices = t.value;
+              scheduleTextUndo(); saveSubjState(); renderPaper();
+            }
+          } else if (t.hasAttribute('data-' + cfg.prefix + 'subch')) {
+            var pSch = t.getAttribute('data-' + cfg.prefix + 'subch').split(':');
+            var qSch = st.questions[Number(pSch[0])];
+            if (qSch && qSch.branchSubs && qSch.branchSubs[pSch[1]]) {
+              qSch.branchSubs[pSch[1]].subChoices = qSch.branchSubs[pSch[1]].subChoices || [];
+              qSch.branchSubs[pSch[1]].subChoices[Number(pSch[2])] = t.value;
+              scheduleTextUndo(); saveSubjState(); renderPaper();
+            }
+          } else if (t.hasAttribute('data-' + cfg.prefix + 'bccol')) {
+            var pBcol = t.getAttribute('data-' + cfg.prefix + 'bccol').split(':');
+            var qBcol = st.questions[Number(pBcol[0])];
+            if (qBcol && qBcol.branchSubs && qBcol.branchSubs[pBcol[1]]) {
+              qBcol.branchSubs[pBcol[1]].cmpCols = qBcol.branchSubs[pBcol[1]].cmpCols || ['', ''];
+              qBcol.branchSubs[pBcol[1]].cmpCols[Number(pBcol[2])] = t.value;
+              scheduleTextUndo(); saveSubjState(); renderPaper();
+            }
+          } else if (t.hasAttribute('data-' + cfg.prefix + 'bcrow')) {
+            var pBrow = t.getAttribute('data-' + cfg.prefix + 'bcrow').split(':');
+            var qBrow = st.questions[Number(pBrow[0])];
+            if (qBrow && qBrow.branchSubs && qBrow.branchSubs[pBrow[1]] && qBrow.branchSubs[pBrow[1]].cmpRows && qBrow.branchSubs[pBrow[1]].cmpRows[Number(pBrow[2])]) {
+              qBrow.branchSubs[pBrow[1]].cmpRows[Number(pBrow[2])][Number(pBrow[3])] = t.value;
+              scheduleTextUndo(); saveSubjState(); renderPaper();
+            }
+          /* === [MOD-12.3.5 END] === */
           } else if (t.hasAttribute('data-' + cfg.prefix + 'ccol')) {
             var qi2 = Number(t.getAttribute('data-qi'));
             var ci2 = Number(t.getAttribute('data-' + cfg.prefix + 'ccol'));
@@ -44103,11 +44657,25 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         obs.observe(paper, { childList: true, subtree: true, characterData: true });
       }
       isUpdating.delete(paper);
-      /* === [MOD-10.0.1 START] Rescale Answers wrapper after multi-page height update === */
-      if (paper.id === 'ans-exam-paper' && typeof window.exaFitAnswersPaperScale === 'function') {
-        try { window.exaFitAnswersPaperScale(); } catch (_) {}
-      }
-      /* === [MOD-10.0.1 END] === */
+      /* === [MOD-12.3.3 START] Sync Scaled Wrapper Height for ALL Studios After Pagination (Fixes Page-2 Bounce-Back) === */
+      try {
+        const wrap = paper.closest('.paper-scale-wrap');
+        const vp = paper.closest('.preview-viewport, .ans-preview-viewport');
+        const savedScroll = vp ? vp.scrollTop : 0;
+        if (paper.id === 'ans-exam-paper' && typeof window.exaFitAnswersPaperScale === 'function') {
+          window.exaFitAnswersPaperScale();
+        } else if (wrap) {
+          const scNow = getScaleFactor(paper);
+          const pwNow = paper.offsetWidth || 794;
+          const phNow = Math.max(paper.offsetHeight || 1123, paper.scrollHeight || 0);
+          wrap.style.width = Math.ceil(pwNow * scNow) + 'px';
+          wrap.style.height = (Math.ceil(phNow * scNow) + 8) + 'px';
+        }
+        if (vp && savedScroll > 0 && Math.abs(vp.scrollTop - savedScroll) > 2) {
+          vp.scrollTop = savedScroll;
+        }
+      } catch (_) {}
+      /* === [MOD-12.3.3 END] === */
     }
   }
 
@@ -44143,7 +44711,15 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     });
     document.addEventListener('input', () => schedulePaginateAll(180));
     document.addEventListener('change', () => schedulePaginateAll(150));
-    window.addEventListener('resize', () => schedulePaginateAll(160));
+    /* === [MOD-12.3.3 START] Ignore Mobile Address-Bar Vertical Resize During Scroll === */
+    let _exaLastInnerW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (Math.abs(window.innerWidth - _exaLastInnerW) > 2) {
+        _exaLastInnerW = window.innerWidth;
+        schedulePaginateAll(160);
+      }
+    });
+    /* === [MOD-12.3.3 END] === */
     window.addEventListener('beforeprint', () => {
       PAPER_IDS.forEach((id) => {
         const el = document.getElementById(id);
@@ -44249,7 +44825,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <div class="vs-app-version" id="vsAppVersion">v12.2</div>
+      <div class="vs-app-version" id="vsAppVersion">v12.3</div>
     </section>
   </div>
   
@@ -44258,7 +44834,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      /* MOD-11.3.5 START */ appVersion: 'v12.2', /* MOD-11.3.5 END */
+      /* MOD-11.3.5 START */ appVersion: 'v12.3', /* MOD-11.3.5 END */
       fields: [
         {
           id: 'whatsapp',
@@ -48030,7 +48606,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     // Settings Archive / Bank / Backup / Clear
     document.getElementById('ef93BtnOpenArchiveSettings')?.addEventListener('click', openArchiveModal);
     document.getElementById('ef93BtnOpenBankSettings')?.addEventListener('click', openBankModal);
-    /* === [MOD-12.0.5 START] Bulletproof Offline JSON Backup & Live In-Memory Restore (v12.2) === */
+    /* === [MOD-12.0.5 START] Bulletproof Offline JSON Backup & Live In-Memory Restore (v12.3) === */
     function reloadAllStudiosFromStorage() {
       const st = getStage();
       try { if (typeof window.exaLoadBasicIsolatedStage === 'function') window.exaLoadBasicIsolatedStage(st); } catch (_) {}
@@ -50331,6 +50907,33 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           });
           ibody.appendChild(inp);
 
+          /* === [MOD-12.3.5 START] Branch Type Custom Picker (Answers Studio) === */
+          if (q.mode === 'branches' && !st.isEn && typeof window.efOpenBranchTypePicker === 'function') {
+            const ansBtMeta = window.efGetBranchTypeMeta(item.branchType || 'direct');
+            const ansBtRow = document.createElement('div');
+            ansBtRow.className = 'ef-branch-type-row';
+            const ansBtBtn = document.createElement('button');
+            ansBtBtn.type = 'button';
+            ansBtBtn.className = 'ef-branch-type-btn';
+            ansBtBtn.innerHTML = '<span class="ef-bt-lbl">نوع الفرع:</span><span class="ef-bt-val">' + esc(ansBtMeta.label) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg>';
+            ansBtBtn.addEventListener('click', () => {
+              window.efOpenBranchTypePicker(item.branchType || 'direct', true, (val, meta) => {
+                const s2 = loadAnsState(); pushAnsUndo(s2);
+                const curItem = s2.questions[qIdx].items[iIdx];
+                curItem.branchType = val;
+                if (val === 'compare') {
+                  openCmpTableBuilder({ mode: 'ans-table-new', qIdx, defaultCaption: curItem.text || '' });
+                } else if (val !== 'direct' && (!Array.isArray(curItem.subpoints) || !curItem.subpoints.length)) {
+                  curItem.subpoints = ['', ''];
+                }
+                saveAnsState(s2); renderAnswersPaper();
+              });
+            });
+            ansBtRow.appendChild(ansBtBtn);
+            ibody.appendChild(ansBtRow);
+          }
+          /* === [MOD-12.3.5 END] === */
+
           // Native Subpoints inside Branch OR Point (1., 2., 3. — identical to Basic Model!)
           if (Array.isArray(item.subpoints) && item.subpoints.length > 0) {
             const subBox = document.createElement('div');
@@ -50629,7 +51232,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       const qNum = fmt(Number(q.num) || (qIdx + 1));
       const qPrefix = st.isEn ? `Q${qNum} / ` : (st.prefixMode === 'gs' ? `ج س${qNum} / ` : `س${qNum} / `);
       /* === [MOD-12.1.4 END] === */
-      const gradeTag = q.grade ? (st.isEn ? `(${fmt(q.grade)} M)` : `(${fmt(q.grade)} درجة)`) : '';
+      /* === [MOD-12.3.2 START] === */ const gradeTag = q.grade ? (st.isEn ? `(${fmt(q.grade)} M)` : `(${window.efFormatArabicGrade(q.grade, fmt)})`) : ''; /* === [MOD-12.3.2 END] === */
       const items = Array.isArray(q.items) ? q.items : [];
       const hasTitle = !!(q.title && q.title.trim().length > 0);
       const customHStyle = (q.customHeight && q.customHeight > 28) ? ` style="height:${Math.round(q.customHeight)}px;"` : '';
@@ -51571,29 +52174,101 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   window.exaOpenAnswersStudio = openAnswersStudio;
   window.openAnswersStudio = openAnswersStudio;
 
+  /* === [MOD-12.3.4 START] Deduplicated In-Place Exam Save & Content Fingerprinting === */
+  function exaGetExamFingerprint(st) {
+    if (!st || !Array.isArray(st.questions)) return '';
+    const qs = st.questions;
+    const parts = [String(qs.length)];
+    for (let i = 0; i < Math.min(qs.length, 4); i++) {
+      const q = qs[i] || {};
+      const t = String(q.title || q.text || q.prompt || '').replace(/\s+/g, ' ').trim().slice(0, 48);
+      let sub = '';
+      if (Array.isArray(q.branches) && q.branches[0]) sub = String(q.branches[0].text || '').slice(0, 32);
+      else if (Array.isArray(q.items) && q.items[0]) sub = String(typeof q.items[0] === 'string' ? q.items[0] : (q.items[0].text || '')).slice(0, 32);
+      parts.push(t + '|' + sub);
+    }
+    return parts.join('||').toLowerCase();
+  }
+  function exaNormSubjKey(s) {
+    return String(s || '').replace(/\s+/g, ' ').trim().replace(/^مادة\s+/, '');
+  }
+  function exaGetStudioStorageKey(studioKey, stg) {
+    if (studioKey === 'basic') return 'axis_exam_builder_state_v3_7__' + stg;
+    if (studioKey === 'math') return 'exaform_math_state_v3_7__' + stg;
+    if (studioKey === 'english') return 'exaform_eng_v3_7__' + stg;
+    if (studioKey === 'science') return 'exaform_science_state_v1__' + stg;
+    if (studioKey === 'chemistry') return 'exaform_chemistry_state_v1';
+    if (studioKey === 'physics') return 'exaform_physics_state_v1';
+    return 'axis_exam_builder_state_v3_7__' + stg;
+  }
+
   window.exaAutoSaveExamToLibrary = function (studioKey) {
     const src = readLiveOrStoredStudio(studioKey);
     if (!src || !Array.isArray(src.questions) || !src.questions.length) return;
     const stg = src.stage || window.EXA_ACTIVE_STAGE || 'primary';
     const ttl = String(src.examTitle || src.title || 'أسئلة امتحانية').trim();
     const sub = String(src.subject || src.subjectName || STUDIO_LABELS_AR[studioKey] || studioKey).trim();
-    const autoId = 'auto_' + studioKey + '_' + stg + '_' + ttl.slice(0, 24);
+    const normSub = exaNormSubjKey(sub);
+    const fp = exaGetExamFingerprint(src);
     const list = readJson(EXAM_ARCHIVE_KEY, []);
+
+    // Match existing record in-place: by _archiveId, or same studio+stage+fingerprint, or same studio+stage+auto+subject
+    let idx = -1;
+    if (src._archiveId) {
+      idx = list.findIndex((x) => x && x.id === src._archiveId);
+    }
+    if (idx < 0) {
+      idx = list.findIndex((x) => x && x.studio === studioKey && (x.stage || 'primary') === stg && exaGetExamFingerprint(x.state) === fp);
+    }
+    if (idx < 0) {
+      idx = list.findIndex((x) => x && x.studio === studioKey && (x.stage || 'primary') === stg && String(x.id || '').indexOf('auto_') === 0 && exaNormSubjKey(x.subject) === normSub);
+    }
+
+    const stableId = (idx >= 0 && list[idx].id) ? list[idx].id : ('auto_' + studioKey + '_' + stg + '_' + Date.now());
+    const stateClone = JSON.parse(JSON.stringify(src));
+    stateClone._archiveId = stableId;
+
     const entry = {
-      id: autoId,
+      id: stableId,
       title: ttl,
       subject: sub,
       stage: stg,
       studio: studioKey,
       qCount: src.questions.length,
       date: new Date().toLocaleDateString('ar-IQ'),
-      state: JSON.parse(JSON.stringify(src))
+      state: stateClone
     };
-    const idx = list.findIndex((x) => x.id === autoId);
-    if (idx >= 0) list[idx] = entry;
-    else list.unshift(entry);
-    writeJson(EXAM_ARCHIVE_KEY, list.slice(0, 120));
+
+    if (idx >= 0) {
+      list[idx] = entry;
+    } else {
+      list.unshift(entry);
+    }
+
+    // Remove any accidental legacy duplicates with identical studio+stage+fingerprint
+    const cleaned = [];
+    const seenFp = new Set();
+    list.forEach((item) => {
+      if (!item) return;
+      const k = (item.studio || 'basic') + '|' + (item.stage || 'primary') + '|' + exaGetExamFingerprint(item.state);
+      if (seenFp.has(k)) return;
+      seenFp.add(k);
+      cleaned.push(item);
+    });
+
+    writeJson(EXAM_ARCHIVE_KEY, cleaned.slice(0, 120));
+
+    // Stamp _archiveId back onto active workspace state so subsequent edits update the same record
+    try {
+      const sk = exaGetStudioStorageKey(studioKey, stg);
+      const curStored = readJson(sk, null);
+      if (curStored && typeof curStored === 'object') {
+        curStored._archiveId = stableId;
+        writeJson(sk, curStored);
+      }
+    } catch (_) {}
   };
+  /* === [MOD-12.3.4 END] === */
 
   document.getElementById('tile-open-answers')?.addEventListener('click', () => {
     window.EXA_RETURN_VIEW = null;
@@ -51644,23 +52319,65 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   };
   let libCurrentCat = null; // null | 'questions' | 'answers'
 
+  /* === [MOD-12.3.4 START] Deduplicated Library Collector (No Duplicate Active/Saved Cards) === */
   function collectAllCreatedQuestions() {
     const items = [];
-    // 1. Archived exams
+    const seenIds = new Set();
+    const seenContentKeys = new Set();
+    const seenStudioStageSubj = new Set();
+
+    // 1. Archived exams (deduplicated by content fingerprint)
     const arch = readJson(EXAM_ARCHIVE_KEY, []);
     arch.forEach((it) => {
+      if (!it) return;
+      const stg = it.stage || 'primary';
+      const stu = it.studio || 'basic';
+      const subj = it.subject || (STUDIO_LABELS_AR[stu] || '');
+      const fp = exaGetExamFingerprint(it.state);
+      const contentKey = stg + '|' + exaNormSubjKey(subj) + '|' + fp;
+      if (fp && seenContentKeys.has(contentKey)) return;
+      if (it.id) seenIds.add(it.id);
+      if (fp) seenContentKeys.add(contentKey);
+      seenStudioStageSubj.add(stu + '|' + stg + '|' + exaNormSubjKey(subj));
       items.push({
         kind: 'archive',
         id: it.id,
         title: it.title || 'أسئلة محفوظة',
-        subject: it.subject || (STUDIO_LABELS_AR[it.studio] || ''),
-        stage: it.stage || 'primary',
-        studio: it.studio || 'basic',
+        subject: subj,
+        stage: stg,
+        studio: stu,
         qCount: it.qCount || (it.state && it.state.questions ? it.state.questions.length : 0),
         date: it.date || '',
         state: it.state || null
       });
     });
+
+    function maybePushActive(sk, stg, d, activeId) {
+      if (!d || !Array.isArray(d.questions) || d.questions.length === 0) return;
+      const subj = d.subject || d.subjectName || STUDIO_LABELS_AR[sk];
+      const normSub = exaNormSubjKey(subj);
+      const fp = exaGetExamFingerprint(d);
+      const contentKey = stg + '|' + normSub + '|' + fp;
+      const ssKey = sk + '|' + stg + '|' + normSub;
+      // Skip if this active workspace is already saved in archive or duplicates another active/saved sheet with same content
+      if (d._archiveId && seenIds.has(d._archiveId)) return;
+      if (fp && seenContentKeys.has(contentKey)) return;
+      if (seenStudioStageSubj.has(ssKey)) return;
+      if (fp) seenContentKeys.add(contentKey);
+      seenStudioStageSubj.add(ssKey);
+      items.push({
+        kind: 'active',
+        id: activeId,
+        title: d.examTitle || d.title || 'أسئلة امتحانية',
+        subject: subj,
+        stage: stg,
+        studio: sk,
+        qCount: d.questions.length,
+        date: 'ورقة نشطة',
+        state: d
+      });
+    }
+
     // 2. Active saved studio states across all 3 stages
     const stages = ['primary', 'inter', 'prep'];
     const isolatedStudios = [
@@ -51672,39 +52389,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     stages.forEach((stg) => {
       isolatedStudios.forEach(([sk, baseK]) => {
         const d = readJson(baseK + '__' + stg, null);
-        if (d && Array.isArray(d.questions) && d.questions.length > 0) {
-          items.push({
-            kind: 'active',
-            id: 'active__' + sk + '__' + stg,
-            title: d.examTitle || d.title || 'أسئلة امتحانية',
-            subject: d.subject || d.subjectName || STUDIO_LABELS_AR[sk],
-            stage: stg,
-            studio: sk,
-            qCount: d.questions.length,
-            date: 'ورقة نشطة',
-            state: d
-          });
-        }
+        maybePushActive(sk, stg, d, 'active__' + sk + '__' + stg);
       });
     });
     [['chemistry', 'exaform_chemistry_state_v1'], ['physics', 'exaform_physics_state_v1']].forEach(([sk, key]) => {
       const d = readJson(key, null);
-      if (d && Array.isArray(d.questions) && d.questions.length > 0) {
-        items.push({
-          kind: 'active',
-          id: 'active__' + sk,
-          title: d.examTitle || d.title || 'أسئلة امتحانية',
-          subject: d.subject || STUDIO_LABELS_AR[sk],
-          stage: d.stage || 'prep',
-          studio: sk,
-          qCount: d.questions.length,
-          date: 'ورقة نشطة',
-          state: d
-        });
-      }
+      maybePushActive(sk, (d && d.stage) || 'prep', d, 'active__' + sk);
     });
     return items;
   }
+  /* === [MOD-12.3.4 END] === */
 
   function collectAllCreatedAnswers() {
     const items = [];
@@ -51997,7 +52691,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
           chemistry: 'exaform_chemistry_state_v1',
           physics: 'exaform_physics_state_v1'
         };
-        writeJson(storageMap[studio] || storageMap.basic, found.state);
+        /* === [MOD-12.3.4 START] Stamp _archiveId on Opened Archive Exam === */
+        const loadedCopy = JSON.parse(JSON.stringify(found.state));
+        loadedCopy._archiveId = found.id;
+        writeJson(storageMap[studio] || storageMap.basic, loadedCopy);
+        /* === [MOD-12.3.4 END] === */
       }
     }
     if (studio === 'basic' && typeof window.exaLoadBasicIsolatedStage === 'function') window.exaLoadBasicIsolatedStage(stage);
@@ -52502,7 +53200,7 @@ body #ans-btn-toggle-sig {
   min-width: 82px !important;
 }
 
-/* 1.6 & 7.3: Safe bottom padding so (v12.2) watermark & VELOQ logo never overlap last card */
+/* 1.6 & 7.3: Safe bottom padding so (v12.3) watermark & VELOQ logo never overlap last card */
 .editor-pane,
 .studio-editor-col,
 .questions-list,
@@ -52920,7 +53618,7 @@ body #view-english .q-editor-card .btn-icon-sm svg {
 /* === [MOD-11.7.1 & MOD-11.7.2 END] === */
 
 
-/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 START] v12.2 Visual & Layout Polish === */
+/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 START] v12.3 Visual & Layout Polish === */
 /* 1.2: Brand purple primary action in Notification Permission Prompt */
 #efNotifPermOverlay .ef-sys-btn-primary {
   background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
