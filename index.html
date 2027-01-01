@@ -14218,7 +14218,7 @@ html[data-theme="dark"] .ans-tbl-mobile-dock {
 }
 /* === [MOD-11.1.2 END] === */
 
-/* === [MOD-11.2.1 & MOD-11.2.5 START] v12.5 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
+/* === [MOD-11.2.1 & MOD-11.2.5 START] v12.6 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
 /* 1.1: Prevent .q-summary-bar actions (+ إضافة سؤال) from overflowing off-screen on 360px/390px in ALL studios */
 .q-summary-bar {
   display: flex !important;
@@ -16134,15 +16134,63 @@ html[data-theme="dark"] .ans-mini-btn.is-sig-on {
   margin: 0 auto;
   box-sizing: border-box;
 }
+/* === [MOD-12.6.1 START] 4-Card Library Hub Grid, Pending Icons & Academic Year Badge === */
 .lib-two-cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
   margin-top: 8px;
 }
 @media (max-width: 560px) {
-  .lib-two-cards { grid-template-columns: 1fr; }
+  .lib-two-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .lib-cat-card {
+    padding: 20px 10px;
+    border-radius: 18px;
+    gap: 8px;
+  }
+  .lib-cat-ico {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+  .lib-cat-ico svg { width: 28px; height: 28px; }
+  .lib-cat-title { font-size: 14.5px; }
+  .lib-cat-count { font-size: 11.5px; padding: 3px 10px; }
 }
+.lib-cat-ico.is-qp { background: rgba(245,158,11,0.14); color: #d97706; }
+.lib-cat-ico.is-ap { background: rgba(139,92,246,0.14); color: #7c3aed; }
+html[data-theme="dark"] .lib-cat-ico.is-qp { background: rgba(245,158,11,0.22); color: #fbbf24; }
+html[data-theme="dark"] .lib-cat-ico.is-ap { background: rgba(139,92,246,0.24); color: #c4b5fd; }
+.lib-item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.lib-year-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.11);
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  white-space: nowrap;
+}
+html[data-theme="dark"] .lib-year-badge {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.38);
+}
+/* === [MOD-12.6.1 END] === */
 .lib-cat-card {
   display: flex;
   flex-direction: column;
@@ -16778,7 +16826,7 @@ html[data-theme="dark"] .ef-branch-cmp-box {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.5)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.6)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -16818,12 +16866,12 @@ html[data-theme="dark"] .ef-branch-cmp-box {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v12.5</span>
+                <span class="brand-sub">v12.6</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -16947,11 +16995,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v12.5</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v12.6</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -17113,11 +17161,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -17357,11 +17405,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -17376,24 +17424,41 @@ html[data-theme="dark"] .ef-branch-cmp-box {
     </div>
 
     <div class="lib-body">
-      <!-- Two main cards: Questions & Answers -->
+      <!-- === [MOD-12.6.1 START] Four Library Hub Cards: Questions Archive, Answers Archive, Pending Questions, Pending Answers === -->
       <div id="lib-hub-cards" class="lib-two-cards">
-        <button type="button" class="lib-cat-card" id="lib-card-questions">
+        <button type="button" class="lib-cat-card" id="lib-card-q-archive">
           <div class="lib-cat-ico is-q">
             <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
           </div>
-          <div class="lib-cat-title">الأسئلة</div>
-          <div class="lib-cat-count" id="lib-count-questions">لا توجد أوراق</div>
+          <div class="lib-cat-title">أرشيف الأسئلة</div>
+          <div class="lib-cat-count" id="lib-count-q-archive">لا توجد أوراق</div>
         </button>
 
-        <button type="button" class="lib-cat-card" id="lib-card-answers">
+        <button type="button" class="lib-cat-card" id="lib-card-a-archive">
           <div class="lib-cat-ico is-a">
             <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           </div>
-          <!-- === [MOD-10.2.6 START] --><div class="lib-cat-title">حلول الأسئلة</div><!-- === [MOD-10.2.6 END] === -->
-          <div class="lib-cat-count" id="lib-count-answers">لا توجد أوراق</div>
+          <div class="lib-cat-title">أرشيف الأجوبة</div>
+          <div class="lib-cat-count" id="lib-count-a-archive">لا توجد أوراق</div>
+        </button>
+
+        <button type="button" class="lib-cat-card" id="lib-card-q-pending">
+          <div class="lib-cat-ico is-qp">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          </div>
+          <div class="lib-cat-title">الأسئلة المعلقة</div>
+          <div class="lib-cat-count" id="lib-count-q-pending">لا توجد أوراق</div>
+        </button>
+
+        <button type="button" class="lib-cat-card" id="lib-card-a-pending">
+          <div class="lib-cat-ico is-ap">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div class="lib-cat-title">الأجوبة المعلقة</div>
+          <div class="lib-cat-count" id="lib-count-a-pending">لا توجد أوراق</div>
         </button>
       </div>
+      <!-- === [MOD-12.6.1 END] === -->
 
       <!-- List sub-view -->
       <div id="lib-list-pane" style="display:none;">
@@ -17416,6 +17481,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <select id="lib-subject-filter" class="lib-subject-select" aria-label="تصفية حسب المادة">
               <option value="all">جميع المواد</option>
             </select>
+            <!-- === [MOD-12.6.1 START] Academic Year Filter for Archives === -->
+            <select id="lib-year-filter" class="lib-subject-select" aria-label="تصفية حسب العام الدراسي" style="display:none;">
+              <option value="all">جميع الأعوام الدراسية</option>
+            </select>
+            <!-- === [MOD-12.6.1 END] === -->
             <span class="lib-filter-count" id="lib-filter-count"></span>
           </div>
         </div>
@@ -17443,11 +17513,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -17847,11 +17917,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -18348,11 +18418,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -18822,11 +18892,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -19274,11 +19344,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-11.6.1 START] Dynamic Science/Biology Topbar Title === --><span class="brand-name" id="science-topbar-title">نموذج العلوم</span><!-- === [MOD-11.6.1 END] === -->
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -19619,11 +19689,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -19958,11 +20028,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.5</span>
+                <span class="brand-sub">ExaForm &bull; v12.6</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.5</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
               </div>
             </div>
           </div>
@@ -44840,7 +44910,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <div class="vs-app-version" id="vsAppVersion">v12.5</div>
+      <div class="vs-app-version" id="vsAppVersion">v12.6</div>
     </section>
   </div>
   
@@ -44849,7 +44919,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      /* MOD-11.3.5 START */ appVersion: 'v12.5', /* MOD-11.3.5 END */
+      /* MOD-11.3.5 START */ appVersion: 'v12.6', /* MOD-11.3.5 END */
       fields: [
         {
           id: 'whatsapp',
@@ -45571,7 +45641,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.5'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
+  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.6'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -48628,7 +48698,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     // Settings Archive / Bank / Backup / Clear
     document.getElementById('ef93BtnOpenArchiveSettings')?.addEventListener('click', openArchiveModal);
     document.getElementById('ef93BtnOpenBankSettings')?.addEventListener('click', openBankModal);
-    /* === [MOD-12.0.5 START] Bulletproof Offline JSON Backup & Live In-Memory Restore (v12.5) === */
+    /* === [MOD-12.0.5 START] Bulletproof Offline JSON Backup & Live In-Memory Restore (v12.6) === */
     function reloadAllStudiosFromStorage() {
       const st = getStage();
       try { if (typeof window.exaLoadBasicIsolatedStage === 'function') window.exaLoadBasicIsolatedStage(st); } catch (_) {}
@@ -52384,7 +52454,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       // Skip if this active workspace is already saved in archive or duplicates another active/saved sheet with same content
       if (d._archiveId && seenIds.has(d._archiveId)) return;
       if (fp && seenContentKeys.has(contentKey)) return;
-      if (seenStudioStageSubj.has(ssKey)) return;
+      /* [MOD-12.6.2] Deduplicate by _archiveId & content fingerprint only so new pending drafts in same subject appear */
       if (fp) seenContentKeys.add(contentKey);
       seenStudioStageSubj.add(ssKey);
       items.push({
@@ -52483,16 +52553,74 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     return items;
   }
 
-  function refreshLibraryCounts() {
-    const qCnt = collectAllCreatedQuestions().length;
-    const aCnt = collectAllCreatedAnswers().length;
-    const qEl = document.getElementById('lib-count-questions');
-    const aEl = document.getElementById('lib-count-answers');
-    /* === [MOD-12.0.4 START] Clean Zero State for Library Counts === */
-    if (qEl) qEl.textContent = qCnt === 0 ? 'لا توجد أوراق' : efArCount(qCnt, ['ورقة واحدة','ورقتان','أوراق','ورقة'], toAr);
-    if (aEl) aEl.textContent = aCnt === 0 ? 'لا توجد أوراق' : efArCount(aCnt, ['ورقة واحدة','ورقتان','أوراق','ورقة'], toAr);
-    /* === [MOD-12.0.4 END] === */
+  /* === [MOD-12.6.2 START] Academic Year Extractor & 4-Category Library Collectors === */
+  function extractAcademicYear(it) {
+    const normDigitsToEn = (s) => String(s || '')
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+      .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)));
+    const st = (it && it.state) ? it.state : {};
+    if (st.yearStart && st.yearEnd) {
+      const y1 = normDigitsToEn(st.yearStart).replace(/[^0-9]/g, '');
+      const y2 = normDigitsToEn(st.yearEnd).replace(/[^0-9]/g, '');
+      if (y1.length === 4 && y2.length === 4) return toAr(y1) + ' - ' + toAr(y2);
+    }
+    const yrStr = normDigitsToEn(st.yearRound || st.academicYear || it.academicYear || '');
+    const mPair = yrStr.match(/(20\d{2})\s*[-–—\/]\s*(20\d{2})/);
+    if (mPair) return toAr(mPair[1]) + ' - ' + toAr(mPair[2]);
+    const mSingle = yrStr.match(/(20\d{2})/);
+    if (mSingle) {
+      const n = parseInt(mSingle[1], 10);
+      return toAr(String(n)) + ' - ' + toAr(String(n + 1));
+    }
+    const dStr = normDigitsToEn(st.examDate || it.date || '');
+    const mDate = dStr.match(/(20\d{2})/);
+    if (mDate) {
+      const n = parseInt(mDate[1], 10);
+      return toAr(String(n - 1)) + ' - ' + toAr(String(n));
+    }
+    return '';
   }
+
+  function getLibraryItemsByCat(cat) {
+    if (cat === 'q-archive') {
+      return collectAllCreatedQuestions()
+        .filter((it) => it && it.kind === 'archive')
+        .map((it) => Object.assign({}, it, { academicYear: extractAcademicYear(it) }));
+    }
+    if (cat === 'q-pending') {
+      return collectAllCreatedQuestions()
+        .filter((it) => it && it.kind === 'active')
+        .map((it) => Object.assign({}, it, { academicYear: extractAcademicYear(it) }));
+    }
+    if (cat === 'a-archive') {
+      return collectAllCreatedAnswers()
+        .filter((it) => it && it.kind === 'archive' && it.status !== 'pending')
+        .map((it) => Object.assign({}, it, { academicYear: extractAcademicYear(it) }));
+    }
+    if (cat === 'a-pending') {
+      return collectAllCreatedAnswers()
+        .filter((it) => it && (it.status === 'pending' || it.kind === 'active'))
+        .map((it) => Object.assign({}, it, { academicYear: extractAcademicYear(it) }));
+    }
+    return [];
+  }
+
+  function refreshLibraryCounts() {
+    const qaCnt = getLibraryItemsByCat('q-archive').length;
+    const aaCnt = getLibraryItemsByCat('a-archive').length;
+    const qpCnt = getLibraryItemsByCat('q-pending').length;
+    const apCnt = getLibraryItemsByCat('a-pending').length;
+    const fmtCnt = (n) => n === 0 ? 'لا توجد أوراق' : efArCount(n, ['ورقة واحدة', 'ورقتان', 'أوراق', 'ورقة'], toAr);
+    const elQA = document.getElementById('lib-count-q-archive');
+    const elAA = document.getElementById('lib-count-a-archive');
+    const elQP = document.getElementById('lib-count-q-pending');
+    const elAP = document.getElementById('lib-count-a-pending');
+    if (elQA) elQA.textContent = fmtCnt(qaCnt);
+    if (elAA) elAA.textContent = fmtCnt(aaCnt);
+    if (elQP) elQP.textContent = fmtCnt(qpCnt);
+    if (elAP) elAP.textContent = fmtCnt(apCnt);
+  }
+  /* === [MOD-12.6.2 END] === */
 
   function showLibraryHubCards() {
     libCurrentCat = null;
@@ -52506,6 +52634,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   /* === [MOD-10.0.2 - MOD-10.0.5 START] Library Stage/Subject Filters, Quick Print/Delete, Clone Variant & Marks Audit === */
   let libStageFilter = 'all';
   let libSubjectFilter = 'all';
+  let libYearFilter = 'all';
   let pendingConfirmFn = null;
   let pendingCloneTarget = null;
   let pendingCloneCallback = null;
@@ -52623,81 +52752,113 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     }
   }
 
+  /* === [MOD-12.6.3 START] 4-Category Library List Renderer with Academic Year Tagging & Filtering === */
+  function syncYearDropdown(items, isArchiveCat) {
+    const sel = document.getElementById('lib-year-filter');
+    if (!sel) return;
+    if (!isArchiveCat) {
+      sel.style.display = 'none';
+      libYearFilter = 'all';
+      return;
+    }
+    const years = Array.from(new Set(items.map((x) => x.academicYear).filter(Boolean))).sort().reverse();
+    sel.style.display = '';
+    const prev = libYearFilter;
+    sel.innerHTML = '<option value="all">جميع الأعوام الدراسية</option>' + years.map((y) => `<option value="${esc(y)}">العام الدراسي: ${esc(y)}</option>`).join('');
+    if (prev !== 'all' && years.includes(prev)) {
+      sel.value = prev;
+    } else {
+      libYearFilter = 'all';
+      sel.value = 'all';
+    }
+  }
+
   function renderLibraryList() {
     const host = document.getElementById('lib-items-host');
     const search = (document.getElementById('lib-search-input')?.value || '').trim().toLowerCase();
+    const normSearch = search.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
     const countBadge = document.getElementById('lib-filter-count');
-    if (!host) return;
-    if (libCurrentCat === 'questions') {
-      const rawAll = collectAllCreatedQuestions();
-      syncSubjectDropdown(rawAll);
-      const all = rawAll.filter((it) => {
-        if (libStageFilter !== 'all' && (it.stage || 'primary') !== libStageFilter) return false;
-        if (libSubjectFilter !== 'all' && normalizeSubjLabel(it.subject) !== libSubjectFilter) return false;
-        if (search && !(it.title + ' ' + it.subject + ' ' + (STAGE_NAMES_AR[it.stage] || '') + ' ' + (it.date || '')).toLowerCase().includes(search)) return false;
-        return true;
-      });
-      if (countBadge) countBadge.textContent = `عرض ${toAr(all.length)} من ${toAr(rawAll.length)}`;
-      if (!all.length) {
-        host.innerHTML = '<div class="lib-item-card" style="text-align:center;color:var(--text-secondary);">لا توجد أوراق أسئلة مطابقة للتصفية الحالية.</div>';
-        return;
+    if (!host || !libCurrentCat) return;
+
+    const isArchiveCat = (libCurrentCat === 'q-archive' || libCurrentCat === 'a-archive');
+    const isQCat = (libCurrentCat === 'q-archive' || libCurrentCat === 'q-pending');
+    const rawAll = getLibraryItemsByCat(libCurrentCat);
+    syncSubjectDropdown(rawAll);
+    syncYearDropdown(rawAll, isArchiveCat);
+
+    const all = rawAll.filter((it) => {
+      if (libStageFilter !== 'all' && (it.stage || 'primary') !== libStageFilter) return false;
+      if (libSubjectFilter !== 'all' && normalizeSubjLabel(it.subject) !== libSubjectFilter) return false;
+      if (isArchiveCat && libYearFilter !== 'all' && (it.academicYear || '') !== libYearFilter) return false;
+      if (search) {
+        const hay = (it.title + ' ' + it.subject + ' ' + (it.grade || '') + ' ' + (STAGE_NAMES_AR[it.stage] || '') + ' ' + (it.date || '') + ' ' + (it.academicYear || '')).toLowerCase();
+        const hayEn = hay.replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+        if (!hay.includes(search) && !hayEn.includes(normSearch)) return false;
       }
+      return true;
+    });
+
+    if (countBadge) countBadge.textContent = `عرض ${toAr(all.length)} من ${toAr(rawAll.length)}`;
+
+    const emptyMsgMap = {
+      'q-archive': 'لا توجد أسئلة محفوظة في الأرشيف مطابقة للتصفية الحالية.',
+      'a-archive': 'لا توجد أجوبة محفوظة في الأرشيف مطابقة للتصفية الحالية.',
+      'q-pending': 'لا توجد أسئلة معلقة قيد العمل حالياً.',
+      'a-pending': 'لا توجد أجوبة معلقة قيد الإكمال حالياً.'
+    };
+    if (!all.length) {
+      host.innerHTML = `<div class="lib-item-card" style="text-align:center;color:var(--text-secondary);">${emptyMsgMap[libCurrentCat] || 'لا توجد أوراق.'}</div>`;
+      return;
+    }
+
+    if (isQCat) {
+      const isPend = (libCurrentCat === 'q-pending');
       host.innerHTML = all.map((it, i) => `
         <div class="lib-item-card" data-lib-q-idx="${i}">
           <div class="lib-item-top">
             <div>
               <div class="lib-item-title">${esc(it.title)}</div>
-              <div class="lib-item-meta">${esc(it.subject)} • ${esc(STAGE_NAMES_AR[it.stage] || '')} • ${toAr(it.qCount)} أسئلة • ${esc(it.date)}</div>
+              <div class="lib-item-meta">${esc(it.subject)} • ${esc(STAGE_NAMES_AR[it.stage] || '')} • ${toAr(it.qCount)} أسئلة${it.date && !isPend ? ' • ' + esc(it.date) : ''}</div>
             </div>
-            <span class="ef93-badge">${it.kind === 'archive' ? 'محفوظة' : 'نشطة'}</span>
+            <div class="lib-item-badges">
+              ${!isPend && it.academicYear ? `<span class="lib-year-badge">العام ${esc(it.academicYear)}</span>` : ''}
+              <span class="ef93-badge${isPend ? ' is-pending-badge' : ''}">${isPend ? 'قيد العمل' : 'محفوظة'}</span>
+            </div>
           </div>
           <div class="lib-item-actions">
-            <button type="button" class="ef93-btn is-primary" data-lib-act="open-q" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">فتح الورقة</button>
+            <button type="button" class="ef93-btn is-primary" data-lib-act="open-q" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">${isPend ? 'إكمال الأسئلة' : 'فتح الورقة'}</button>
             <button type="button" class="ef93-btn" data-lib-act="print-q" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">طباعة / مشاركة</button>
             <button type="button" class="ef93-btn" data-lib-act="make-ans" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">إنشاء أجوبة</button>
-            ${it.kind === 'archive' ? `<button type="button" class="ef93-btn is-danger" data-lib-act="del-q" data-lib-id="${esc(it.id)}" style="min-height:32px;padding:4px 10px;font-size:12px;">حذف</button>` : ''}
+            <button type="button" class="ef93-btn is-danger" data-lib-act="del-q" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-studio="${it.studio}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 10px;font-size:12px;">حذف</button>
           </div>
         </div>`).join('');
-    } else if (libCurrentCat === 'answers') {
-      const rawAll = collectAllCreatedAnswers();
-      syncSubjectDropdown(rawAll);
-      const all = rawAll.filter((it) => {
-        if (libStageFilter !== 'all' && (it.stage || 'primary') !== libStageFilter) return false;
-        if (libSubjectFilter !== 'all' && normalizeSubjLabel(it.subject) !== libSubjectFilter) return false;
-        if (search && !(it.title + ' ' + it.subject + ' ' + (it.grade || '') + ' ' + (STAGE_NAMES_AR[it.stage] || '') + ' ' + (it.date || '')).toLowerCase().includes(search)) return false;
-        return true;
-      });
-      if (countBadge) countBadge.textContent = `عرض ${toAr(all.length)} من ${toAr(rawAll.length)}`;
-      if (!all.length) {
-        host.innerHTML = '<div class="lib-item-card" style="text-align:center;color:var(--text-secondary);">لا توجد أوراق أجوبة مطابقة للتصفية الحالية.</div>';
-        return;
-      }
-      /* === [MOD-11.0.3 START] Render Pending Answers Badge & Resume Action in Library === */
+    } else {
+      const isPend = (libCurrentCat === 'a-pending');
       host.innerHTML = all.map((it) => {
-        const isPend = it.status === 'pending';
         const progTxt = isPend ? ` • مكتمل ${toAr(it.answeredCount || 0)}/${toAr(it.qCount)}` : '';
         return `
         <div class="lib-item-card">
           <div class="lib-item-top">
             <div>
               <div class="lib-item-title">${esc(it.title)}</div>
-              <div class="lib-item-meta">${esc(it.subject)} ${it.grade ? '• ' + esc(it.grade) : ''} • ${esc(STAGE_NAMES_AR[it.stage] || '')} • ${toAr(it.qCount)} أسئلة${progTxt} ${it.date ? '• ' + esc(it.date) : ''}</div>
+              <div class="lib-item-meta">${esc(it.subject)} ${it.grade ? '• ' + esc(it.grade) : ''} • ${esc(STAGE_NAMES_AR[it.stage] || '')} • ${toAr(it.qCount)} أسئلة${progTxt}${it.date && !isPend ? ' • ' + esc(it.date) : ''}</div>
             </div>
-            <span class="ef93-badge${isPend ? ' is-pending-badge' : ''}">${isPend ? 'أجوبة معلقة' : 'محفوظة'}</span>
+            <div class="lib-item-badges">
+              ${!isPend && it.academicYear ? `<span class="lib-year-badge">العام ${esc(it.academicYear)}</span>` : ''}
+              <span class="ef93-badge${isPend ? ' is-pending-badge' : ''}">${isPend ? 'أجوبة معلقة' : 'محفوظة'}</span>
+            </div>
           </div>
           <div class="lib-item-actions">
             <button type="button" class="ef93-btn is-primary" data-lib-act="open-a" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">${isPend ? 'إكمال الأجوبة' : 'فتح الورقة'}</button>
             <button type="button" class="ef93-btn" data-lib-act="print-a" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">طباعة / مشاركة</button>
             <button type="button" class="ef93-btn" data-lib-act="clone-a" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 11px;font-size:12px;">نسخ دور ثانٍ / B</button>
-            <!-- === [MOD-10.1.3 START] Allow Confirmed Delete on Both Archived & Active Answer Cards === -->
             <button type="button" class="ef93-btn is-danger" data-lib-act="del-a" data-lib-id="${esc(it.id)}" data-lib-kind="${it.kind}" data-lib-stage="${it.stage}" style="min-height:32px;padding:4px 10px;font-size:12px;">حذف</button>
-            <!-- === [MOD-10.1.3 END] === -->
           </div>
         </div>`;
       }).join('');
-      /* === [MOD-11.0.3 END] === */
     }
   }
+  /* === [MOD-12.6.3 END] === */
 
   function loadQuestionItemIntoStudio(id, kind, studio, stage) {
     window.EXA_ACTIVE_STAGE = stage;
@@ -52726,10 +52887,13 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     else if (studio === 'science' && typeof window.exaLoadSciIsolatedStage === 'function') window.exaLoadSciIsolatedStage(stage);
   }
 
+  /* === [MOD-12.6.3 START] Open 4-Category Library Views === */
   function openLibraryCategory(cat) {
-    libCurrentCat = cat;
+    const mapped = cat === 'questions' ? 'q-archive' : (cat === 'answers' ? 'a-archive' : cat);
+    libCurrentCat = mapped;
     libStageFilter = 'all';
     libSubjectFilter = 'all';
+    libYearFilter = 'all';
     document.querySelectorAll('#lib-stage-filters .lib-stage-chip').forEach((c) => {
       c.classList.toggle('is-active', c.getAttribute('data-lib-stage-filter') === 'all');
     });
@@ -52739,10 +52903,17 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     const searchEl = document.getElementById('lib-search-input');
     if (hub) hub.style.display = 'none';
     if (listPane) listPane.style.display = 'block';
-    if (titleEl) titleEl.textContent = cat === 'questions' ? 'جميع الأسئلة المنشأة' : 'جميع حلول الأسئلة المنشأة';
+    const catTitles = {
+      'q-archive': 'أرشيف الأسئلة',
+      'a-archive': 'أرشيف الأجوبة',
+      'q-pending': 'الأسئلة المعلقة',
+      'a-pending': 'الأجوبة المعلقة'
+    };
+    if (titleEl) titleEl.textContent = catTitles[mapped] || 'المكتبة';
     if (searchEl) searchEl.value = '';
     renderLibraryList();
   }
+  /* === [MOD-12.6.3 END] === */
 
   document.getElementById('tile-open-library')?.addEventListener('click', () => {
     showLibraryHubCards();
@@ -52757,8 +52928,16 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     if (typeof window.exaToggleTheme === 'function') window.exaToggleTheme(ev);
   });
   /* === [MOD-10.1.8 END] === */
-  document.getElementById('lib-card-questions')?.addEventListener('click', () => openLibraryCategory('questions'));
-  document.getElementById('lib-card-answers')?.addEventListener('click', () => openLibraryCategory('answers'));
+  /* === [MOD-12.6.3 START] Bind 4 Library Hub Cards & Year Filter === */
+  document.getElementById('lib-card-q-archive')?.addEventListener('click', () => openLibraryCategory('q-archive'));
+  document.getElementById('lib-card-a-archive')?.addEventListener('click', () => openLibraryCategory('a-archive'));
+  document.getElementById('lib-card-q-pending')?.addEventListener('click', () => openLibraryCategory('q-pending'));
+  document.getElementById('lib-card-a-pending')?.addEventListener('click', () => openLibraryCategory('a-pending'));
+  document.getElementById('lib-year-filter')?.addEventListener('change', (e) => {
+    libYearFilter = e.target.value || 'all';
+    renderLibraryList();
+  });
+  /* === [MOD-12.6.3 END] === */
   document.getElementById('lib-btn-back-cats')?.addEventListener('click', showLibraryHubCards);
   document.getElementById('lib-search-input')?.addEventListener('input', renderLibraryList);
   document.getElementById('lib-stage-filters')?.addEventListener('click', (e) => {
@@ -52811,16 +52990,30 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       return;
     }
 
+    /* === [MOD-12.6.3 START] Support Confirmed Delete on Both Archived & Pending Question Cards === */
     if (act === 'del-q') {
       openEf10Confirm('هل أنت متأكد من حذف ورقة الأسئلة هذه من المكتبة؟', () => {
-        const arch = readJson(EXAM_ARCHIVE_KEY, []).filter((x) => x.id !== id);
-        writeJson(EXAM_ARCHIVE_KEY, arch);
+        if (kind === 'active' || String(id || '').startsWith('active__')) {
+          const storageMap = {
+            basic: 'axis_exam_builder_state_v3_7__' + stage,
+            math: 'exaform_math_state_v3_7__' + stage,
+            english: 'exaform_eng_v3_7__' + stage,
+            science: 'exaform_science_state_v1__' + stage,
+            chemistry: 'exaform_chemistry_state_v1',
+            physics: 'exaform_physics_state_v1'
+          };
+          try { if (storageMap[studio]) localStorage.removeItem(storageMap[studio]); } catch (_) {}
+        } else {
+          const arch = readJson(EXAM_ARCHIVE_KEY, []).filter((x) => x.id !== id);
+          writeJson(EXAM_ARCHIVE_KEY, arch);
+        }
         renderLibraryList();
         refreshLibraryCounts();
         toast('تم حذف ورقة الأسئلة من المكتبة');
       });
       return;
     }
+    /* === [MOD-12.6.3 END] === */
 
     if (act === 'open-a') {
       window.EXA_ACTIVE_STAGE = stage;
@@ -53222,7 +53415,7 @@ body #ans-btn-toggle-sig {
   min-width: 82px !important;
 }
 
-/* 1.6 & 7.3: Safe bottom padding so (v12.5) watermark & VELOQ logo never overlap last card */
+/* 1.6 & 7.3: Safe bottom padding so (v12.6) watermark & VELOQ logo never overlap last card */
 .editor-pane,
 .studio-editor-col,
 .questions-list,
@@ -53640,7 +53833,7 @@ body #view-english .q-editor-card .btn-icon-sm svg {
 /* === [MOD-11.7.1 & MOD-11.7.2 END] === */
 
 
-/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 START] v12.5 Visual & Layout Polish === */
+/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 START] v12.6 Visual & Layout Polish === */
 /* 1.2: Brand purple primary action in Notification Permission Prompt */
 #efNotifPermOverlay .ef-sys-btn-primary {
   background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
