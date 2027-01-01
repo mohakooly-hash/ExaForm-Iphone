@@ -16953,6 +16953,115 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
 }
 /* === [MOD-12.7.2 END] === */
 
+/* === [MOD-12.8.2 START] Account Cloud Sync Status Card Styling === */
+.ef128-sync-box {
+  background: var(--surface-2, rgba(0, 0, 0, 0.03));
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.09));
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html[data-theme="dark"] .ef128-sync-box,
+body.dark-mode .ef128-sync-box {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+.ef128-sync-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ef128-sync-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+}
+html[data-theme="dark"] .ef128-sync-title,
+body.dark-mode .ef128-sync-title {
+  color: #f1f5f9;
+}
+.ef128-sync-title svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+}
+.ef128-sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+html[data-theme="dark"] .ef128-sync-pill,
+body.dark-mode .ef128-sync-pill {
+  background: rgba(16, 185, 129, 0.18);
+  color: #34d399;
+}
+.ef128-sync-pill.is-syncing {
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+}
+html[data-theme="dark"] .ef128-sync-pill.is-syncing,
+body.dark-mode .ef128-sync-pill.is-syncing {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+.ef128-sync-pill.is-pending {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+html[data-theme="dark"] .ef128-sync-pill.is-pending,
+body.dark-mode .ef128-sync-pill.is-pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+.ef128-sync-pill.is-error {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+html[data-theme="dark"] .ef128-sync-pill.is-error,
+body.dark-mode .ef128-sync-pill.is-error {
+  background: rgba(220, 38, 38, 0.2);
+  color: #f87171;
+}
+.ef128-sync-meta {
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #475569;
+}
+html[data-theme="dark"] .ef128-sync-meta,
+body.dark-mode .ef128-sync-meta {
+  color: #cbd5e1;
+}
+.ef128-sync-note {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #64748b;
+  opacity: 0.95;
+}
+html[data-theme="dark"] .ef128-sync-note,
+body.dark-mode .ef128-sync-note {
+  color: #94a3b8;
+}
+.ef128-sync-btn {
+  width: 100%;
+  margin-top: 2px;
+}
+/* === [MOD-12.8.2 END] === */
+
 </style>
 </head>
 <body class="is-splash-active">
@@ -17036,7 +17145,7 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.7)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.8)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -17076,12 +17185,12 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v12.7</span>
+                <span class="brand-sub">v12.8</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -17205,11 +17314,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v12.7</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v12.8</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -17371,11 +17480,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -17586,6 +17695,23 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
               <button type="button" class="ef93-btn is-primary" id="ef93BtnOpenArchiveSettings">الأرشيف</button>
               <button type="button" class="ef93-btn" id="ef93BtnOpenBankSettings">بنك الأسئلة</button>
 
+              <!-- === [MOD-12.8.2 START] Account Cloud Sync Card in Settings === -->
+              <div class="ef97-set-divider">المزامنة السحابية بالحساب</div>
+              <div class="ef128-sync-box" id="ef128SyncBox">
+                <div class="ef128-sync-head">
+                  <span class="ef128-sync-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                    </svg>
+                    <span>حفظ البيانات بالحساب</span>
+                  </span>
+                  <span class="ef128-sync-pill" id="ef128SyncStatus">جاهز للمزامنة</span>
+                </div>
+                <div class="ef128-sync-meta" id="ef128SyncTime">آخر مزامنة: لم تتم بعد</div>
+                <div class="ef128-sync-note">تتم مزامنة الأسئلة والأجوبة والمسودات والإعدادات تلقائياً مع حسابك عند توفر الإنترنت، بينما تبقى صور الأسئلة محلية على الجهاز.</div>
+                <button type="button" class="ef93-btn is-primary ef128-sync-btn" id="ef128BtnSyncNow">مزامنة الآن</button>
+              </div>
+              <!-- === [MOD-12.8.2 END] === -->
               <div class="ef97-set-divider">النسخ الاحتياطي</div>
               <button type="button" class="ef93-btn is-primary" id="ef93BtnExportBackup">تصدير نسخة احتياطية</button>
               <button type="button" class="ef93-btn" id="ef93BtnImportBackup">استيراد نسخة احتياطية</button>
@@ -17615,11 +17741,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -17724,11 +17850,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -18128,11 +18254,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -18629,11 +18755,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -19103,11 +19229,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -19555,11 +19681,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-11.6.1 START] Dynamic Science/Biology Topbar Title === --><span class="brand-name" id="science-topbar-title">نموذج العلوم</span><!-- === [MOD-11.6.1 END] === -->
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -19900,11 +20026,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -20239,11 +20365,11 @@ html[data-theme="dark"] .ef-cselect-item.is-selected {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.7</span>
+                <span class="brand-sub">ExaForm &bull; v12.8</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.8</span>
               </div>
             </div>
           </div>
@@ -45121,7 +45247,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <div class="vs-app-version" id="vsAppVersion">v12.7</div>
+      <div class="vs-app-version" id="vsAppVersion">v12.8</div>
     </section>
   </div>
   
@@ -45130,7 +45256,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      /* MOD-11.3.5 START */ appVersion: 'v12.7', /* MOD-11.3.5 END */
+      /* MOD-11.3.5 START */ appVersion: 'v12.8', /* MOD-11.3.5 END */
       fields: [
         {
           id: 'whatsapp',
@@ -45852,7 +45978,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.7'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
+  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.8'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -46077,6 +46203,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
   }
 
   function signOutAndSwitchAccount() {
+    /* === [MOD-12.8.1 START] Flush Pending Sync & Isolate Local Account Data on Logout === */
+    try { if (typeof window.exaCloudSyncOnLogout === 'function') window.exaCloudSyncOnLogout(); } catch (_) {}
+    /* === [MOD-12.8.1 END] === */
     if (subPollTimer) { clearInterval(subPollTimer); subPollTimer = null; }
     activeAccountData = null;
     saveSession(null);
@@ -46186,6 +46315,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       refreshSettingsUI();
       startSubscriptionMonitor();
       syncNativeUser(sessionObj.username);
+      /* === [MOD-12.8.1 START] Trigger Account Cloud Sync on Login === */
+      try { if (typeof window.exaCloudSyncOnLogin === 'function') window.exaCloudSyncOnLogin(sessionObj.username); } catch (_) {}
+      /* === [MOD-12.8.1 END] === */
       maybePromptNotificationPermission(true);
       checkBroadcastNotification(sessionObj.username);
       checkAndroidAppUpdate();
@@ -46828,6 +46960,9 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       if (efLoginGate) efLoginGate.classList.remove('show');
       startSubscriptionMonitor();
       syncNativeUser(sess.username);
+      /* === [MOD-12.8.1 START] Trigger Account Cloud Sync on App Boot === */
+      try { if (typeof window.exaCloudSyncOnBoot === 'function') window.exaCloudSyncOnBoot(sess.username); } catch (_) {}
+      /* === [MOD-12.8.1 END] === */
       maybePromptNotificationPermission(false);
       checkBroadcastNotification(sess.username);
       checkAndroidAppUpdate();
@@ -48929,6 +49064,10 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
         try { if (typeof window.exaRefreshMultiPagePreview === 'function') window.exaRefreshMultiPagePreview(); } catch (_) {}
       }, 120);
     }
+    /* === [MOD-12.8.1 START] Expose Studio & Settings Reload Hooks for Cloud Sync === */
+    window.exaReloadAllStudiosFromStorage = reloadAllStudiosFromStorage;
+    window.exaSyncSettingsUI = syncSettingsUI;
+    /* === [MOD-12.8.1 END] === */
     document.getElementById('ef93BtnExportBackup')?.addEventListener('click', () => {
       const dump = {};
       let itemCount = 0;
@@ -54879,6 +55018,595 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
 })();
 </script>
 <!-- === [MOD-12.7.2 END] === -->
+
+<!-- === [MOD-12.8.1 START] Account Cloud Sync Engine (Offline-First, Excludes Question Images) === -->
+<script>
+(function initExaFormCloudSyncMod128() {
+  'use strict';
+
+  const __EF_CLOUD_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
+  const SESSION_KEY = 'exaform_auth_session_v1';
+  const META_KEY = 'exaform_cloud_sync_meta_v1';
+  const MAX_INLINE_IMG_CHARS = 45000;
+  const PUSH_DEBOUNCE_MS = 2500;
+  const MAX_TOMBSTONES = 200;
+
+  const EXACT_SYNC_KEYS = new Set([
+    'exaform_v93_archive_v1',
+    'exaform_v98_answers_archive_v1',
+    'exaform_v93_answerkeys_v1',
+    'exaform_v93_qbank_v1',
+    'exaform_v93_groups_v1',
+    'exaform_v93_orig_order_v1',
+    'exaform_v10_target_marks_v1',
+    'exaform_v93_defaults_v1',
+    'exaform_answers_studio_v1',
+    'exaform_shared_profile_v1',
+    'exaform_v93_settings_v1',
+    'exaform_active_stage',
+    'exaform_prep_track_basic'
+  ]);
+
+  const PREFIX_SYNC_KEYS = [
+    'axis_exam_builder_state_',
+    'exaform_basic_state_',
+    'exaform_math_state_',
+    'exaform_eng_',
+    'exaform_english_state_',
+    'exaform_science_state_',
+    'exaform_chem_state_',
+    'exaform_chemistry_state_',
+    'exaform_phys_state_',
+    'exaform_physics_state_'
+  ];
+
+  const MERGE_ARRAY_KEYS = new Set([
+    'exaform_v93_archive_v1',
+    'exaform_v98_answers_archive_v1',
+    'exaform_v93_qbank_v1'
+  ]);
+
+  const EXCLUDED_KEYS = new Set([
+    'exaform_v93_qimages_v1',
+    'exaform_auth_session_v1',
+    'exaform_cloud_sync_meta_v1',
+    'exambuilder_theme',
+    'apphub_theme',
+    'exaform_export_quality_v1',
+    'exaform_notif_prompted_v1',
+    'exaform_last_notif_id_v1',
+    'exaform_seen_notifs_v2',
+    'exaform_notif_store_v1',
+    'exaform_upd_dismissed_ver_v1'
+  ]);
+
+  let isApplyingCloudPull = false;
+  let isSyncInFlight = false;
+  let pushTimer = null;
+  let currentUiState = 'idle';
+
+  function getCloudBase() {
+    try { return atob(__EF_CLOUD_NODE_B64).replace(/\/+$/, ''); } catch (_) { return ''; }
+  }
+
+  function normUserKey(u) {
+    return String(u || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '');
+  }
+
+  function getActiveUsername() {
+    try {
+      const s = JSON.parse(rawGetItem(SESSION_KEY) || 'null');
+      return (s && s.username) ? normUserKey(s.username) : '';
+    } catch (_) { return ''; }
+  }
+
+  function isSyncableKey(k) {
+    if (!k || typeof k !== 'string') return false;
+    if (EXCLUDED_KEYS.has(k)) return false;
+    if (EXACT_SYNC_KEYS.has(k)) return true;
+    for (let i = 0; i < PREFIX_SYNC_KEYS.length; i++) {
+      if (k.indexOf(PREFIX_SYNC_KEYS[i]) === 0) return true;
+    }
+    return false;
+  }
+
+  const rawGetItem = Storage.prototype.getItem.bind(localStorage);
+  const rawSetItem = Storage.prototype.setItem.bind(localStorage);
+  const rawRemoveItem = Storage.prototype.removeItem.bind(localStorage);
+
+  function loadMeta() {
+    try {
+      const m = JSON.parse(rawGetItem(META_KEY) || 'null');
+      if (m && typeof m === 'object') {
+        if (!Array.isArray(m.deletedIds)) m.deletedIds = [];
+        return m;
+      }
+    } catch (_) {}
+    return { user: '', dirty: false, lastSyncAt: 0, deletedIds: [] };
+  }
+
+  function saveMeta(m) {
+    try { rawSetItem(META_KEY, JSON.stringify(m)); } catch (_) {}
+  }
+
+  function formatSyncClock(ts) {
+    if (!ts) return 'لم تتم بعد';
+    try {
+      const d = new Date(ts);
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return dd + ' / ' + mm + ' / ' + yyyy + ' — ' + hh + ':' + mi;
+    } catch (_) { return 'الآن'; }
+  }
+
+  function updateSyncUI(state, customMsg) {
+    currentUiState = state || currentUiState;
+    const pill = document.getElementById('ef128SyncStatus');
+    const timeEl = document.getElementById('ef128SyncTime');
+    const btn = document.getElementById('ef128BtnSyncNow');
+    const meta = loadMeta();
+
+    if (pill) {
+      pill.classList.remove('is-syncing', 'is-pending', 'is-error');
+      if (state === 'syncing') {
+        pill.classList.add('is-syncing');
+        pill.textContent = customMsg || 'جارٍ المزامنة...';
+      } else if (state === 'pending') {
+        pill.classList.add('is-pending');
+        pill.textContent = customMsg || 'بانتظار الاتصال';
+      } else if (state === 'error') {
+        pill.classList.add('is-error');
+        pill.textContent = customMsg || 'تعذرت المزامنة';
+      } else if (state === 'synced') {
+        pill.textContent = customMsg || 'تمت المزامنة';
+      } else {
+        pill.textContent = customMsg || (meta.dirty ? 'تعديلات بانتظار الرفع' : (meta.lastSyncAt ? 'تمت المزامنة' : 'جاهز للمزامنة'));
+        if (meta.dirty) pill.classList.add('is-pending');
+      }
+    }
+    if (timeEl) {
+      timeEl.textContent = 'آخر مزامنة: ' + formatSyncClock(meta.lastSyncAt);
+    }
+    if (btn) {
+      btn.disabled = (state === 'syncing');
+      btn.textContent = (state === 'syncing') ? 'جارٍ المزامنة...' : 'مزامنة الآن';
+    }
+  }
+
+  function stripOversizedImagesForCloud(obj) {
+    if (obj === null || obj === undefined) return obj;
+    if (typeof obj === 'string') {
+      if (obj.indexOf('data:image/') === 0 && obj.length > MAX_INLINE_IMG_CHARS) {
+        return '__EF_LOCAL_IMG_OMITTED__';
+      }
+      return obj;
+    }
+    if (Array.isArray(obj)) {
+      return obj.map(stripOversizedImagesForCloud);
+    }
+    if (typeof obj === 'object') {
+      const out = {};
+      const ks = Object.keys(obj);
+      for (let i = 0; i < ks.length; i++) {
+        out[ks[i]] = stripOversizedImagesForCloud(obj[ks[i]]);
+      }
+      return out;
+    }
+    return obj;
+  }
+
+  function restoreLocalOmittedImages(cloudObj, localObj) {
+    if (cloudObj === '__EF_LOCAL_IMG_OMITTED__') {
+      return (typeof localObj === 'string' && localObj.indexOf('data:image/') === 0) ? localObj : '';
+    }
+    if (Array.isArray(cloudObj)) {
+      return cloudObj.map((item, idx) => restoreLocalOmittedImages(item, Array.isArray(localObj) ? localObj[idx] : undefined));
+    }
+    if (cloudObj && typeof cloudObj === 'object') {
+      const out = {};
+      const ks = Object.keys(cloudObj);
+      for (let i = 0; i < ks.length; i++) {
+        const k = ks[i];
+        out[k] = restoreLocalOmittedImages(cloudObj[k], (localObj && typeof localObj === 'object') ? localObj[k] : undefined);
+      }
+      return out;
+    }
+    return cloudObj;
+  }
+
+  function sanitizeValueForCloud(rawStr) {
+    if (typeof rawStr !== 'string') return '';
+    if (rawStr.indexOf('data:image/') === -1) return rawStr;
+    try {
+      const parsed = JSON.parse(rawStr);
+      const cleaned = stripOversizedImagesForCloud(parsed);
+      return JSON.stringify(cleaned);
+    } catch (_) {
+      return rawStr.length > MAX_INLINE_IMG_CHARS ? '' : rawStr;
+    }
+  }
+
+  function restoreValueFromCloud(cloudStr, localStr) {
+    if (typeof cloudStr !== 'string') return '';
+    if (cloudStr.indexOf('__EF_LOCAL_IMG_OMITTED__') === -1) return cloudStr;
+    try {
+      const cParsed = JSON.parse(cloudStr);
+      let lParsed = null;
+      try { lParsed = localStr ? JSON.parse(localStr) : null; } catch (_) {}
+      return JSON.stringify(restoreLocalOmittedImages(cParsed, lParsed));
+    } catch (_) {
+      return cloudStr;
+    }
+  }
+
+  function extractItemTs(item) {
+    if (!item || typeof item !== 'object') return 0;
+    const candidates = [item.updatedAt, item.savedAt, item.createdAt, item.ts, item.timestamp];
+    for (let i = 0; i < candidates.length; i++) {
+      const v = candidates[i];
+      if (typeof v === 'number' && isFinite(v)) return v;
+      if (typeof v === 'string' && v) {
+        const parsed = Date.parse(v);
+        if (isFinite(parsed)) return parsed;
+      }
+    }
+    return 0;
+  }
+
+  function mergeArrayJsonStrings(localStr, cloudStr, tombstoneSet) {
+    let localArr = [];
+    let cloudArr = [];
+    try { const p = JSON.parse(localStr || '[]'); if (Array.isArray(p)) localArr = p; } catch (_) {}
+    try { const p = JSON.parse(cloudStr || '[]'); if (Array.isArray(p)) cloudArr = p; } catch (_) {}
+
+    const byId = new Map();
+    const order = [];
+
+    function upsert(item) {
+      if (!item || typeof item !== 'object') return;
+      const id = item.id != null ? String(item.id) : '';
+      if (id && tombstoneSet.has(id)) return;
+      if (!id) {
+        order.push({ key: null, item: item });
+        return;
+      }
+      if (!byId.has(id)) {
+        byId.set(id, item);
+        order.push({ key: id, item: item });
+      } else {
+        const prev = byId.get(id);
+        if (extractItemTs(item) >= extractItemTs(prev)) {
+          byId.set(id, item);
+        }
+      }
+    }
+
+    cloudArr.forEach(upsert);
+    localArr.forEach(upsert);
+
+    const merged = [];
+    const seen = new Set();
+    for (let i = 0; i < order.length; i++) {
+      const entry = order[i];
+      if (entry.key === null) {
+        merged.push(entry.item);
+      } else if (!seen.has(entry.key)) {
+        seen.add(entry.key);
+        merged.push(byId.get(entry.key));
+      }
+    }
+    return JSON.stringify(merged);
+  }
+
+  function trackArrayDeletions(key, prevStr, nextStr) {
+    if (!MERGE_ARRAY_KEYS.has(key) || !prevStr) return;
+    try {
+      const prevArr = JSON.parse(prevStr);
+      const nextArr = JSON.parse(nextStr || '[]');
+      if (!Array.isArray(prevArr) || !Array.isArray(nextArr)) return;
+      const nextIds = new Set(nextArr.map((x) => (x && x.id != null ? String(x.id) : '')).filter(Boolean));
+      const removed = [];
+      for (let i = 0; i < prevArr.length; i++) {
+        const id = prevArr[i] && prevArr[i].id != null ? String(prevArr[i].id) : '';
+        if (id && !nextIds.has(id)) removed.push(id);
+      }
+      if (removed.length) {
+        const meta = loadMeta();
+        const combined = Array.from(new Set((meta.deletedIds || []).concat(removed))).slice(-MAX_TOMBSTONES);
+        meta.deletedIds = combined;
+        saveMeta(meta);
+      }
+    } catch (_) {}
+  }
+
+  function collectLocalSyncPayload() {
+    const data = {};
+    let keysCount = 0;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!isSyncableKey(k)) continue;
+      const val = rawGetItem(k);
+      if (typeof val === 'string') {
+        data[k] = sanitizeValueForCloud(val);
+        keysCount++;
+      }
+    }
+    const meta = loadMeta();
+    return {
+      schema: 1,
+      appVersion: (typeof window.EF_APP_VERSION === 'string' && window.EF_APP_VERSION) ? window.EF_APP_VERSION : '12.8',
+      updatedAt: Date.now(),
+      keysCount: keysCount,
+      deletedIds: (meta.deletedIds || []).slice(-MAX_TOMBSTONES),
+      data: data
+    };
+  }
+
+  function refreshLiveAppUI() {
+    try { if (typeof window.exaReloadAllStudiosFromStorage === 'function') window.exaReloadAllStudiosFromStorage(); } catch (_) {}
+    try { if (typeof window.exaSyncSettingsUI === 'function') window.exaSyncSettingsUI(); } catch (_) {}
+    try { if (typeof window.exaRefreshLibraryCounts === 'function') window.exaRefreshLibraryCounts(); } catch (_) {}
+    try { if (typeof window.exaRefreshSignatures === 'function') window.exaRefreshSignatures(); } catch (_) {}
+    try { if (typeof window.exaRefreshLibraryList === 'function') window.exaRefreshLibraryList(); } catch (_) {}
+  }
+
+  function showBriefToast(msg) {
+    try {
+      if (typeof window.toast === 'function') { window.toast(msg); return; }
+      const t = document.getElementById('toast') || document.getElementById('ef93Toast');
+      if (t) {
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2600);
+      }
+    } catch (_) {}
+  }
+
+  async function syncAccountCloud(opts) {
+    const options = opts || {};
+    const userKey = normUserKey(options.username || getActiveUsername());
+    const base = getCloudBase();
+    if (!userKey || !base) {
+      updateSyncUI('idle', 'سجّل الدخول للمزامنة');
+      return false;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      updateSyncUI('pending', 'بانتظار الاتصال');
+      if (options.manual) showBriefToast('لا يوجد اتصال بالإنترنت — ستتم المزامنة تلقائياً عند عودة الاتصال');
+      return false;
+    }
+    if (isSyncInFlight) return false;
+    isSyncInFlight = true;
+    updateSyncUI('syncing', 'جارٍ المزامنة...');
+
+    const url = base + '/exaformUserData/' + encodeURIComponent(userKey) + '.json';
+    const meta = loadMeta();
+    const isFreshLogin = !!options.isLogin || (meta.user && meta.user !== userKey);
+
+    try {
+      let cloudRecord = null;
+      if (options.direction !== 'push-only') {
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        cloudRecord = await res.json();
+      }
+
+      const cloudData = (cloudRecord && cloudRecord.data && typeof cloudRecord.data === 'object') ? cloudRecord.data : null;
+      const cloudTs = (cloudRecord && typeof cloudRecord.updatedAt === 'number') ? cloudRecord.updatedAt : 0;
+      const cloudTombstones = (cloudRecord && Array.isArray(cloudRecord.deletedIds)) ? cloudRecord.deletedIds : [];
+      const mergedTombstones = Array.from(new Set((meta.deletedIds || []).concat(cloudTombstones))).slice(-MAX_TOMBSTONES);
+      const tombstoneSet = new Set(mergedTombstones);
+
+      let localChangedFromCloud = false;
+      if (cloudData) {
+        isApplyingCloudPull = true;
+        try {
+          const cKeys = Object.keys(cloudData);
+          for (let i = 0; i < cKeys.length; i++) {
+            const k = cKeys[i];
+            if (!isSyncableKey(k) || typeof cloudData[k] !== 'string') continue;
+            const localVal = rawGetItem(k);
+            if (MERGE_ARRAY_KEYS.has(k)) {
+              const mergedStr = isFreshLogin && !localVal
+                ? cloudData[k]
+                : mergeArrayJsonStrings(localVal, cloudData[k], tombstoneSet);
+              if (mergedStr !== localVal) {
+                rawSetItem(k, mergedStr);
+                localChangedFromCloud = true;
+              }
+            } else {
+              const shouldTakeCloud = isFreshLogin || !localVal || (!meta.dirty && cloudTs >= (meta.lastSyncAt || 0)) || (cloudTs > (meta.lastSyncAt || 0) && options.preferCloud);
+              if (shouldTakeCloud) {
+                const restored = restoreValueFromCloud(cloudData[k], localVal);
+                if (restored !== localVal) {
+                  rawSetItem(k, restored);
+                  localChangedFromCloud = true;
+                }
+              }
+            }
+          }
+        } finally {
+          isApplyingCloudPull = false;
+        }
+      }
+
+      if (localChangedFromCloud) {
+        refreshLiveAppUI();
+      }
+
+      const shouldPush = options.direction === 'push-only' || meta.dirty || !cloudData || options.manual || localChangedFromCloud;
+      if (shouldPush) {
+        const nextMeta = loadMeta();
+        nextMeta.user = userKey;
+        nextMeta.deletedIds = mergedTombstones;
+        saveMeta(nextMeta);
+
+        const payload = collectLocalSyncPayload();
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!putRes.ok) throw new Error('PUT ' + putRes.status);
+        saveMeta({
+          user: userKey,
+          dirty: false,
+          lastSyncAt: payload.updatedAt,
+          deletedIds: mergedTombstones
+        });
+      } else {
+        saveMeta({
+          user: userKey,
+          dirty: false,
+          lastSyncAt: Math.max(Date.now(), cloudTs),
+          deletedIds: mergedTombstones
+        });
+      }
+
+      updateSyncUI('synced', 'تمت المزامنة');
+      if (options.manual) showBriefToast('تمت مزامنة بيانات حسابك بنجاح');
+      return true;
+    } catch (_) {
+      const m = loadMeta();
+      m.user = userKey;
+      m.dirty = true;
+      saveMeta(m);
+      updateSyncUI('pending', 'بانتظار الاتصال');
+      if (options.manual) showBriefToast('تعذرت المزامنة حالياً — تم حفظ بياناتك محلياً');
+      return false;
+    } finally {
+      isSyncInFlight = false;
+    }
+  }
+
+  function scheduleDebouncedPush() {
+    if (!getActiveUsername()) return;
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => {
+      pushTimer = null;
+      syncAccountCloud({ direction: 'push-only' });
+    }, PUSH_DEBOUNCE_MS);
+  }
+
+  // Intercept localStorage writes/removes to detect changes across all 7 studios automatically
+  Storage.prototype.setItem = function(key, value) {
+    const prevVal = (this === localStorage && !isApplyingCloudPull && isSyncableKey(key)) ? rawGetItem(key) : null;
+    rawSetItem.call(this, key, value);
+    if (this === localStorage && !isApplyingCloudPull && isSyncableKey(key)) {
+      const strVal = String(value);
+      if (strVal !== prevVal) {
+        trackArrayDeletions(key, prevVal, strVal);
+        const userKey = getActiveUsername();
+        if (userKey) {
+          const meta = loadMeta();
+          meta.user = userKey;
+          meta.dirty = true;
+          saveMeta(meta);
+          updateSyncUI(navigator.onLine === false ? 'pending' : 'idle', navigator.onLine === false ? 'بانتظار الاتصال' : 'تعديلات بانتظار الرفع');
+          scheduleDebouncedPush();
+        }
+      }
+    }
+  };
+
+  Storage.prototype.removeItem = function(key) {
+    rawRemoveItem.call(this, key);
+    if (this === localStorage && !isApplyingCloudPull && isSyncableKey(key)) {
+      const userKey = getActiveUsername();
+      if (userKey) {
+        const meta = loadMeta();
+        meta.user = userKey;
+        meta.dirty = true;
+        saveMeta(meta);
+        scheduleDebouncedPush();
+      }
+    }
+  };
+
+  function wipeLocalSyncableDataForAccountIsolation() {
+    isApplyingCloudPull = true;
+    try {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (isSyncableKey(k)) toRemove.push(k);
+      }
+      toRemove.forEach((k) => { try { rawRemoveItem(k); } catch (_) {} });
+      try { rawRemoveItem(META_KEY); } catch (_) {}
+    } finally {
+      isApplyingCloudPull = false;
+    }
+    refreshLiveAppUI();
+    updateSyncUI('idle', 'سجّل الدخول للمزامنة');
+  }
+
+  window.exaCloudSyncOnLogin = function(username) {
+    const u = normUserKey(username);
+    if (!u) return;
+    const meta = loadMeta();
+    if (meta.user && meta.user !== u) {
+      wipeLocalSyncableDataForAccountIsolation();
+    }
+    syncAccountCloud({ username: u, isLogin: true, preferCloud: true });
+  };
+
+  window.exaCloudSyncOnBoot = function(username) {
+    const u = normUserKey(username);
+    if (!u) return;
+    updateSyncUI('idle');
+    syncAccountCloud({ username: u, isLogin: false });
+  };
+
+  window.exaCloudSyncOnLogout = function() {
+    if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+    const userKey = getActiveUsername();
+    const meta = loadMeta();
+    const base = getCloudBase();
+    if (userKey && meta.dirty && base && navigator.onLine !== false) {
+      try {
+        const payload = collectLocalSyncPayload();
+        fetch(base + '/exaformUserData/' + encodeURIComponent(userKey) + '.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+    wipeLocalSyncableDataForAccountIsolation();
+  };
+
+  window.exaCloudSyncNow = function() {
+    return syncAccountCloud({ manual: true });
+  };
+
+  document.getElementById('ef128BtnSyncNow')?.addEventListener('click', () => {
+    syncAccountCloud({ manual: true });
+  });
+
+  window.addEventListener('online', () => {
+    const meta = loadMeta();
+    if (getActiveUsername() && meta.dirty) {
+      syncAccountCloud({ direction: 'both' });
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      const meta = loadMeta();
+      if (getActiveUsername() && meta.dirty && navigator.onLine !== false) {
+        syncAccountCloud({ direction: 'both' });
+      }
+    }
+  });
+
+  updateSyncUI('idle');
+})();
+</script>
+<!-- === [MOD-12.8.1 END] === -->
 
 </body>
 </html>
