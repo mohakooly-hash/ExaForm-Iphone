@@ -14218,7 +14218,7 @@ html[data-theme="dark"] .ans-tbl-mobile-dock {
 }
 /* === [MOD-11.1.2 END] === */
 
-/* === [MOD-11.2.1 & MOD-11.2.5 START] v12.6 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
+/* === [MOD-11.2.1 & MOD-11.2.5 START] v12.7 Comprehensive 10-Round Audit UI, Touch & Visual Polish === */
 /* 1.1: Prevent .q-summary-bar actions (+ إضافة سؤال) from overflowing off-screen on 360px/390px in ALL studios */
 .q-summary-bar {
   display: flex !important;
@@ -16744,6 +16744,216 @@ html[data-theme="dark"] .ef-branch-cmp-box {
 /* === [MOD-12.3.5 END] === */
 
 </style>
+<style>
+
+/* === [MOD-12.7.2 START] Global App-Themed Custom Dropdown Menus (Light & Dark) === */
+select.ef-cselect-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+button.ef-cselect-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: start;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+button.ef-cselect-trigger.ef93-select,
+button.ef-cselect-trigger.axis-select {
+  display: flex;
+  width: 100%;
+}
+#view-english .field button.ef-cselect-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm, 10px);
+  border: 1px solid var(--border-soft, rgba(15, 23, 42, 0.14));
+  background: var(--surface-subtle, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+html[data-theme="dark"] #view-english .field button.ef-cselect-trigger {
+  background: var(--surface-subtle, #1e293b);
+  color: var(--text-primary, #f8fafc);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+button.ef-cselect-trigger:focus-visible,
+button.ef-cselect-trigger.is-open {
+  outline: none;
+  border-color: #e61a2e !important;
+  box-shadow: 0 0 0 3px rgba(230, 26, 46, 0.16) !important;
+}
+html[data-theme="dark"] button.ef-cselect-trigger:focus-visible,
+html[data-theme="dark"] button.ef-cselect-trigger.is-open {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22) !important;
+}
+button.ef-cselect-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ef-cselect-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ef-cselect-chev {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  opacity: 0.72;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+button.ef-cselect-trigger.is-open .ef-cselect-chev {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+#ef-cselect-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: rgba(15, 23, 42, 0.24);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+html[data-theme="dark"] #ef-cselect-backdrop {
+  background: rgba(2, 6, 23, 0.52);
+}
+#ef-cselect-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+#ef-cselect-menu {
+  position: fixed;
+  z-index: 99999;
+  min-width: 210px;
+  max-width: min(340px, calc(100vw - 24px));
+  max-height: min(330px, 58vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 16px;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.24), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+html[data-theme="dark"] #ef-cselect-menu {
+  background: #141c2c;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+#ef-cselect-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.ef-cselect-menu-head {
+  padding: 6px 10px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text-secondary, #64748b);
+}
+html[data-theme="dark"] .ef-cselect-menu-head {
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+  color: #94a3b8;
+}
+.ef-cselect-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  margin: 2px 0;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.13s ease, border-color 0.13s ease, color 0.13s ease;
+  box-sizing: border-box;
+}
+.ef-cselect-item:hover {
+  background: rgba(15, 23, 42, 0.055);
+}
+html[data-theme="dark"] .ef-cselect-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.ef-cselect-item.is-selected {
+  background: rgba(230, 26, 46, 0.10);
+  border-color: rgba(230, 26, 46, 0.25);
+  color: #c8102e;
+  font-weight: 800;
+}
+html[data-theme="dark"] .ef-cselect-item.is-selected {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.36);
+  color: #fca5a5;
+  font-weight: 800;
+}
+.ef-cselect-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.ef-cselect-item-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  word-break: break-word;
+}
+.ef-cselect-item-check {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+}
+.ef-cselect-item.is-selected .ef-cselect-item-check {
+  opacity: 1;
+}
+/* === [MOD-12.7.2 END] === */
+
+</style>
 </head>
 <body class="is-splash-active">
 <!-- === [MOD-1.4.2 START] ExaForm Paper Fold & Compose Splash Screen === -->
@@ -16826,7 +17036,7 @@ html[data-theme="dark"] .ef-branch-cmp-box {
     </div>
   </div>
 </div>
-<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.6)</div>
+<div id="efGlobalVersionWatermark" class="ef-global-version-wm" aria-hidden="true">(v12.7)</div>
 <!-- === [MOD-7.9.6 END] === -->
 
 <!-- === [MOD-8.2.2 START] In-Place Mobile Floating Editor Backdrop & Sticky Header Bar === -->
@@ -16866,12 +17076,12 @@ html[data-theme="dark"] .ef-branch-cmp-box {
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name" style="font-family:'Montserrat','Cairo',sans-serif;letter-spacing:0.1em;direction:ltr;text-align:right;">ExaForm</span>
                 <!-- === [MOD-10.1.2 START] Single ExaForm Brand Name (No Duplicate Subtitle) === -->
-                <span class="brand-sub">v12.6</span>
+                <span class="brand-sub">v12.7</span>
                 <!-- === [MOD-10.1.2 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -16995,11 +17205,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-10.2.1 START] Root-Cause Fix Duplicate ExaForm Subtitle === --><span class="brand-name" id="stage-hub-header-title">ExaForm</span>
-                <span class="brand-sub">v12.6</span><!-- === [MOD-10.2.1 END] === -->
+                <span class="brand-sub">v12.7</span><!-- === [MOD-10.2.1 END] === -->
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -17161,11 +17371,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">الإعدادات والتنظيم</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -17405,11 +17615,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">المكتبة</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -17464,10 +17674,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
       <div id="lib-list-pane" style="display:none;">
         <!-- === [MOD-10.0.5 START] Library Search, Stage & Subject Filter Bar === -->
         <div class="lib-list-head">
+          <!-- === [MOD-12.7.1 START] Remove Duplicate Back Button in Library Sub-Views === -->
           <div style="display:flex;align-items:center;gap:8px;">
-            <button type="button" class="ef93-btn" id="lib-btn-back-cats" style="min-height:34px;padding:4px 12px;font-size:12px;">رجوع</button>
             <strong id="lib-list-title" style="font-size:15px;">الأسئلة</strong>
           </div>
+          <!-- === [MOD-12.7.1 END] === -->
           <input type="text" class="ef93-input" id="lib-search-input" placeholder="ابحث بالمادة أو العنوان أو الصف..." style="max-width:280px;min-height:34px;padding:6px 10px;" />
         </div>
         <div class="lib-filter-bar" id="lib-filter-bar">
@@ -17513,11 +17724,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">حلول الأسئلة</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -17917,11 +18128,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">النموذج الأساسي</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -18418,11 +18629,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الرياضيات</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -18892,11 +19103,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">English</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -19344,11 +19555,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <!-- === [MOD-11.6.1 START] Dynamic Science/Biology Topbar Title === --><span class="brand-name" id="science-topbar-title">نموذج العلوم</span><!-- === [MOD-11.6.1 END] === -->
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -19689,11 +19900,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الكيمياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -20028,11 +20239,11 @@ html[data-theme="dark"] .ef-branch-cmp-box {
             <div class="em-slide-viewport">
               <div class="em-slide-panel em-panel-name is-active">
                 <span class="brand-name">نموذج الفيزياء</span>
-                <span class="brand-sub">ExaForm &bull; v12.6</span>
+                <span class="brand-sub">ExaForm &bull; v12.7</span>
               </div>
               <div class="em-slide-panel em-panel-clock" aria-hidden="true">
                 <div class="em-digital-clock"><span class="em-clk-hh">12</span><span class="em-clk-colon">:</span><span class="em-clk-mm">00</span><span class="em-clk-period">AM</span></div>
-                <span class="em-clk-sub">EXAFORM &bull; v12.6</span>
+                <span class="em-clk-sub">EXAFORM &bull; v12.7</span>
               </div>
             </div>
           </div>
@@ -44910,7 +45121,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       </div>
 
       <!-- رقم إصدار التطبيق — أسفل يسار النافذة -->
-      <div class="vs-app-version" id="vsAppVersion">v12.6</div>
+      <div class="vs-app-version" id="vsAppVersion">v12.7</div>
     </section>
   </div>
   
@@ -44919,7 +45130,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
 
     /* === [MOD-3.3 START] Developer WhatsApp set to @mrat9 === */
     const VELOQ_SUPPORT_CONFIG = {
-      /* MOD-11.3.5 START */ appVersion: 'v12.6', /* MOD-11.3.5 END */
+      /* MOD-11.3.5 START */ appVersion: 'v12.7', /* MOD-11.3.5 END */
       fields: [
         {
           id: 'whatsapp',
@@ -45641,7 +45852,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
  */
 (function initExaFormMod74() {
   const __EF_NODE_B64 = 'aHR0cHM6Ly9leGFmb3JtLWFkY2ZlLWRlZmF1bHQtcnRkYi5ldXJvcGUtd2VzdDEuZmlyZWJhc2VkYXRhYmFzZS5hcHA=';
-  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.6'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
+  const /* === [MOD-12.5.2 START] === */ EF_APP_VERSION = '12.7'; window.EF_APP_VERSION = EF_APP_VERSION; /* === [MOD-12.5.2 END] === */
   const EF_SESSION_KEY = 'exaform_auth_session_v1';
   const EF_DEV_WA = 'mrat9';
   const LS_NOTIF_PROMPTED = 'exaform_notif_prompted_v1';
@@ -46506,6 +46717,11 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
       }
     }
 
+    /* === [MOD-12.7.2 START] Close Themed Custom Dropdown on Hardware Back === */
+    if (typeof window.efCloseThemedSelect === 'function' && window.efCloseThemedSelect()) {
+      return true;
+    }
+    /* === [MOD-12.7.2 END] === */
     /* 3. Close any open internal ExaForm modal/studio backdrop */
     const internalModals = [
       'confirm-modal-backdrop',
@@ -48698,7 +48914,7 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     // Settings Archive / Bank / Backup / Clear
     document.getElementById('ef93BtnOpenArchiveSettings')?.addEventListener('click', openArchiveModal);
     document.getElementById('ef93BtnOpenBankSettings')?.addEventListener('click', openBankModal);
-    /* === [MOD-12.0.5 START] Bulletproof Offline JSON Backup & Live In-Memory Restore (v12.6) === */
+    /* === [MOD-12.0.5 START] Bulletproof Offline JSON Backup & Live In-Memory Restore (v12.7) === */
     function reloadAllStudiosFromStorage() {
       const st = getStage();
       try { if (typeof window.exaLoadBasicIsolatedStage === 'function') window.exaLoadBasicIsolatedStage(st); } catch (_) {}
@@ -52938,7 +53154,8 @@ MOD-6.8.3: Stage 2 — 3rd Intermediate Biology split & rebuild (8 diagrams).
     renderLibraryList();
   });
   /* === [MOD-12.6.3 END] === */
-  document.getElementById('lib-btn-back-cats')?.addEventListener('click', showLibraryHubCards);
+  /* === [MOD-12.7.1 START] Topbar btn-back-from-library already returns to Library Hub === */
+  /* === [MOD-12.7.1 END] === */
   document.getElementById('lib-search-input')?.addEventListener('input', renderLibraryList);
   document.getElementById('lib-stage-filters')?.addEventListener('click', (e) => {
     const chip = e.target.closest('[data-lib-stage-filter]');
@@ -53415,7 +53632,7 @@ body #ans-btn-toggle-sig {
   min-width: 82px !important;
 }
 
-/* 1.6 & 7.3: Safe bottom padding so (v12.6) watermark & VELOQ logo never overlap last card */
+/* 1.6 & 7.3: Safe bottom padding so (v12.7) watermark & VELOQ logo never overlap last card */
 .editor-pane,
 .studio-editor-col,
 .questions-list,
@@ -53833,7 +54050,7 @@ body #view-english .q-editor-card .btn-icon-sm svg {
 /* === [MOD-11.7.1 & MOD-11.7.2 END] === */
 
 
-/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 START] v12.6 Visual & Layout Polish === */
+/* === [MOD-12.0.1, MOD-12.0.2, MOD-12.0.3, MOD-12.0.8 START] v12.7 Visual & Layout Polish === */
 /* 1.2: Brand purple primary action in Notification Permission Prompt */
 #efNotifPermOverlay .ef-sys-btn-primary {
   background: linear-gradient(135deg, #6366f1, #7c3aed) !important;
@@ -54350,6 +54567,318 @@ body #view-physics .q-editor-card .btn-icon-sm svg {
 })();
 </script>
 <!-- === [MOD-12.2.6 END] === -->
+
+
+<!-- === [MOD-12.7.2 START] Global App-Themed Custom Dropdown Menu Controller === -->
+<div id="ef-cselect-backdrop" aria-hidden="true"></div>
+<div id="ef-cselect-menu" role="listbox" aria-hidden="true"></div>
+<script>
+(function initExaFormThemedSelects() {
+  if (window.__efThemedSelectsInit) return;
+  window.__efThemedSelectsInit = true;
+
+  var backdrop = document.getElementById('ef-cselect-backdrop');
+  var menu = document.getElementById('ef-cselect-menu');
+  if (!backdrop || !menu) return;
+
+  var activeSelect = null;
+  var activeTrigger = null;
+
+  var CHEV_SVG = '<svg class="ef-cselect-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+  var CHECK_SVG = '<svg class="ef-cselect-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  var nativeValueDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  var nativeIndexDesc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'selectedIndex');
+
+  function getSelectedLabel(sel) {
+    if (!sel || !sel.options || !sel.options.length) return '';
+    var idx = sel.selectedIndex;
+    if (idx < 0 || idx >= sel.options.length) idx = 0;
+    var opt = sel.options[idx];
+    return opt ? (opt.textContent || opt.label || opt.value || '') : '';
+  }
+
+  function syncTrigger(sel) {
+    if (!sel || !sel._efCSelectTrigger) return;
+    var btn = sel._efCSelectTrigger;
+    var lbl = btn.querySelector('.ef-cselect-label');
+    if (lbl) lbl.textContent = getSelectedLabel(sel);
+    btn.disabled = !!sel.disabled;
+    var selDir = sel.getAttribute('dir');
+    if (selDir) btn.setAttribute('dir', selDir);
+    else btn.removeAttribute('dir');
+    var hidden = sel.hidden || sel.style.display === 'none';
+    btn.style.display = hidden ? 'none' : '';
+    var ariaLbl = sel.getAttribute('aria-label');
+    if (ariaLbl) btn.setAttribute('aria-label', ariaLbl);
+  }
+
+  function closeMenu() {
+    var wasOpen = backdrop.classList.contains('is-open') || menu.classList.contains('is-open');
+    backdrop.classList.remove('is-open');
+    menu.classList.remove('is-open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    menu.setAttribute('aria-hidden', 'true');
+    if (activeTrigger) {
+      activeTrigger.classList.remove('is-open');
+      activeTrigger.setAttribute('aria-expanded', 'false');
+    }
+    activeSelect = null;
+    activeTrigger = null;
+    return wasOpen;
+  }
+  window.efCloseThemedSelect = closeMenu;
+
+  function positionMenu(trigger, isLtr) {
+    var rect = trigger.getBoundingClientRect();
+    var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    var margin = 12;
+    var menuW = Math.min(Math.max(rect.width, 215), vw - margin * 2);
+    menu.style.width = menuW + 'px';
+
+    var left = isLtr ? rect.left : (rect.right - menuW);
+    if (left < margin) left = margin;
+    if (left + menuW > vw - margin) left = Math.max(margin, vw - margin - menuW);
+    menu.style.left = Math.round(left) + 'px';
+
+    var menuH = Math.min(menu.scrollHeight || 220, Math.min(330, Math.floor(vh * 0.58)));
+    var spaceBelow = vh - rect.bottom - margin;
+    var spaceAbove = rect.top - margin;
+    var top;
+    if (spaceBelow >= menuH + 6 || spaceBelow >= spaceAbove) {
+      top = Math.min(rect.bottom + 6, vh - margin - Math.min(menuH, spaceBelow));
+      if (top < margin) top = margin;
+    } else {
+      top = Math.max(margin, rect.top - menuH - 6);
+    }
+    menu.style.top = Math.round(top) + 'px';
+  }
+
+  function openMenu(sel, trigger) {
+    if (!sel || sel.disabled) return;
+    if (activeSelect === sel && menu.classList.contains('is-open')) {
+      closeMenu();
+      return;
+    }
+    closeMenu();
+    activeSelect = sel;
+    activeTrigger = trigger;
+
+    var isLtr = (sel.getAttribute('dir') || '').toLowerCase() === 'ltr';
+    menu.setAttribute('dir', isLtr ? 'ltr' : 'rtl');
+    menu.innerHTML = '';
+
+    var titleText = sel.getAttribute('aria-label') || sel.getAttribute('title') || '';
+    if (titleText) {
+      var head = document.createElement('div');
+      head.className = 'ef-cselect-menu-head';
+      head.textContent = titleText;
+      menu.appendChild(head);
+    }
+
+    var opts = Array.prototype.slice.call(sel.options || []);
+    var currentVal = sel.value;
+    var selectedBtn = null;
+
+    opts.forEach(function (opt, idx) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'ef-cselect-item';
+      item.setAttribute('role', 'option');
+      var isSel = (idx === sel.selectedIndex) || (sel.selectedIndex < 0 && opt.value === currentVal);
+      if (isSel) {
+        item.classList.add('is-selected');
+        item.setAttribute('aria-selected', 'true');
+        selectedBtn = item;
+      } else {
+        item.setAttribute('aria-selected', 'false');
+      }
+      if (opt.disabled) item.disabled = true;
+
+      var span = document.createElement('span');
+      span.className = 'ef-cselect-item-text';
+      span.textContent = opt.textContent || opt.label || opt.value || '';
+      item.appendChild(span);
+      item.insertAdjacentHTML('beforeend', CHECK_SVG);
+
+      item.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (opt.disabled) return;
+        var changed = sel.value !== opt.value || sel.selectedIndex !== idx;
+        if (nativeIndexDesc && nativeIndexDesc.set) {
+          nativeIndexDesc.set.call(sel, idx);
+        } else {
+          sel.selectedIndex = idx;
+        }
+        if (nativeValueDesc && nativeValueDesc.set) {
+          nativeValueDesc.set.call(sel, opt.value);
+        } else {
+          sel.value = opt.value;
+        }
+        syncTrigger(sel);
+        closeMenu();
+        if (changed) {
+          try { sel.dispatchEvent(new Event('input', { bubbles: true })); } catch (_) {}
+          try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (_) {}
+        }
+      });
+
+      menu.appendChild(item);
+    });
+
+    positionMenu(trigger, isLtr);
+    trigger.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+    backdrop.classList.add('is-open');
+    menu.classList.add('is-open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    menu.setAttribute('aria-hidden', 'false');
+
+    if (selectedBtn && typeof selectedBtn.scrollIntoView === 'function') {
+      try { selectedBtn.scrollIntoView({ block: 'nearest' }); } catch (_) {}
+    }
+  }
+
+  function enhanceSelect(sel) {
+    if (!sel || sel.nodeName !== 'SELECT') return;
+    if (sel.getAttribute('data-native-select') === '1') return;
+    if (sel.multiple || (sel.size && sel.size > 1)) return;
+    if (sel._efCSelectTrigger && sel._efCSelectTrigger.isConnected) {
+      syncTrigger(sel);
+      return;
+    }
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    var copiedClasses = Array.prototype.slice.call(sel.classList || []).filter(function (c) {
+      return c !== 'ef-cselect-native';
+    });
+    btn.className = ('ef-cselect-trigger ' + copiedClasses.join(' ')).trim();
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    if (sel.id) btn.setAttribute('data-for-select', sel.id);
+    btn.innerHTML = '<span class="ef-cselect-label"></span>' + CHEV_SVG;
+
+    sel.classList.add('ef-cselect-native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    sel._efCSelectTrigger = btn;
+
+    if (sel.parentNode) {
+      sel.insertAdjacentElement('afterend', btn);
+    }
+    syncTrigger(sel);
+
+    btn.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      openMenu(sel, btn);
+    });
+
+    sel.addEventListener('change', function () { syncTrigger(sel); });
+    sel.addEventListener('input', function () { syncTrigger(sel); });
+
+    if (typeof MutationObserver !== 'undefined') {
+      var selMo = new MutationObserver(function () {
+        syncTrigger(sel);
+      });
+      selMo.observe(sel, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['style', 'hidden', 'disabled', 'class', 'dir', 'aria-label']
+      });
+      sel._efCSelectObserver = selMo;
+    }
+  }
+
+  function scanSelects(root) {
+    if (!root) return;
+    if (root.nodeName === 'SELECT') {
+      enhanceSelect(root);
+      return;
+    }
+    if (typeof root.querySelectorAll === 'function') {
+      var list = root.querySelectorAll('select');
+      for (var i = 0; i < list.length; i++) {
+        enhanceSelect(list[i]);
+      }
+    }
+  }
+  window.efRefreshThemedSelects = function () { scanSelects(document); };
+
+  if (nativeValueDesc && nativeValueDesc.configurable && nativeValueDesc.set && nativeValueDesc.get) {
+    Object.defineProperty(HTMLSelectElement.prototype, 'value', {
+      configurable: true,
+      enumerable: nativeValueDesc.enumerable,
+      get: function () { return nativeValueDesc.get.call(this); },
+      set: function (v) {
+        nativeValueDesc.set.call(this, v);
+        if (this._efCSelectTrigger) syncTrigger(this);
+      }
+    });
+  }
+  if (nativeIndexDesc && nativeIndexDesc.configurable && nativeIndexDesc.set && nativeIndexDesc.get) {
+    Object.defineProperty(HTMLSelectElement.prototype, 'selectedIndex', {
+      configurable: true,
+      enumerable: nativeIndexDesc.enumerable,
+      get: function () { return nativeIndexDesc.get.call(this); },
+      set: function (v) {
+        nativeIndexDesc.set.call(this, v);
+        if (this._efCSelectTrigger) syncTrigger(this);
+      }
+    });
+  }
+
+  backdrop.addEventListener('click', function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    closeMenu();
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && menu.classList.contains('is-open')) {
+      ev.preventDefault();
+      closeMenu();
+    }
+  });
+  window.addEventListener('resize', function () {
+    if (menu.classList.contains('is-open')) closeMenu();
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { scanSelects(document); });
+  } else {
+    scanSelects(document);
+  }
+
+  if (typeof MutationObserver !== 'undefined' && document.body) {
+    var bodyMo = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var m = mutations[i];
+        if (m.addedNodes && m.addedNodes.length) {
+          for (var j = 0; j < m.addedNodes.length; j++) {
+            var n = m.addedNodes[j];
+            if (n && n.nodeType === 1) scanSelects(n);
+          }
+        }
+        if (m.removedNodes && m.removedNodes.length) {
+          for (var k = 0; k < m.removedNodes.length; k++) {
+            var rn = m.removedNodes[k];
+            if (rn && rn.nodeType === 1 && rn.nodeName === 'SELECT' && rn._efCSelectTrigger) {
+              if (rn._efCSelectTrigger.parentNode) rn._efCSelectTrigger.parentNode.removeChild(rn._efCSelectTrigger);
+              if (rn._efCSelectObserver) try { rn._efCSelectObserver.disconnect(); } catch (_) {}
+            }
+          }
+        }
+      }
+    });
+    bodyMo.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
+<!-- === [MOD-12.7.2 END] === -->
 
 </body>
 </html>
